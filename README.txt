@@ -1,7 +1,5 @@
-CANDLE AI v0.1.4 | CAN-05 Advanced Technical Indicators
-PATCH: index.html, app.js, indicators.js (new), README.txt.
-Requires working v0.1.3. Keep engine.js and patterns.js unchanged. Upload all four files to the same GitHub Pages directory.
-MACD(12,26,9): EMA seeded at first close, MACD shown from bar 26, signal EMA seeded at first displayed MACD and shown from bar 34; histogram = MACD - signal. Early estimates depend on initialization. Indicator panels follow the main chart window and selected candle; latest values in technical metrics always refer to the latest candle. Toggle panels independently.
-CSV optional volume column, blank = missing, zero is valid, negative/non-finite rejected. Old CSVs remain compatible. Volume is plotted only from supplied data; source and units are not verified. Demo has separate deterministic synthetic volume, explicitly labeled; exported sample CSV is synthetic. Bar colors denote candle direction, not buy/sell volume. No market data or verified probabilities.
-Tested Node: price series unchanged, forecast and backtest identical, MACD warmup and prefix consistency, constant-price zero, histogram identity, CSV roundtrips, blanks, zero and invalid volume. Chromium inline HTML/JS at 1180x820, 820x1180, 390x844, 1440x1000: panel alignment, zoom/pan buttons, selection, toggles, old CSV import, demo reload, backtest, no page errors or horizontal overflow. Engine and patterns byte-identical. Backtest synthetic 33/74 (44.6%), baseline 44.6%. Safari/iPad real touch and GitHub deployment not tested this release. MACD/Volume are not used in forecast.
-Commit: feat: CAN-05 Advanced Technical Indicators v0.1.4
+CANDLE AI v0.1.5 | CAN-06 Intelligent Support & Resistance Engine
+PATCH สำหรับฐาน v0.1.4: อัปโหลด index.html, app.js, levels.js, README.txt ทับ/เพิ่มใน root; เก็บ engine.js, patterns.js, indicators.js เดิม
+แนวรับ/ต้านอิงแท่งท้ายมุมมอง; ค้นหา pivot ยืนยัน 2+2 แท่งใน 180 แท่ง, รวมโซนด้วย ATR 14; จำนวน pivot ไม่ใช่ความน่าจะเป็น
+Break ใช้โซนก่อนแท่งปัจจุบัน (>=2 pivot); retest ภายใน 10 แท่ง; แสดง 20 แท่งล่าสุด สูงสุด 6 รายการ
+ผลสถิติด้านขวายังอ้างอิงแท่งล่าสุดของข้อมูลและสูตรเดิม ไม่ใช่ข้อมูลตลาดจริงหรือคำแนะนำซื้อขาย
