@@ -1,6 +1,14 @@
-CANDLE AI v0.1.17 | NEWS-07 Advanced News Impact Analysis
-Requires accepted v0.1.16. Upload only index.html, news.js, company-news.js and README.txt to GitHub main; keep every other file. News Worker revision 16 remains unchanged. No OpenAI API or paid service required for this patch. MyMemory remains subject to free quota.
-Test URL: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.17
+CANDLE AI v0.1.18 | NEWS-08 News Importance & Priority Engine
+ฐาน: v0.1.17 ที่ผู้ใช้ตรวจรับแล้ว
+ติดตั้ง: แตก ZIP แล้วอัปโหลด index.html, news.js, news-priority.js, README.txt ลง GitHub root ทับไฟล์เดิม เก็บไฟล์อื่นทั้งหมดไว้
+Worker ข่าวใช้ revision 16 เดิม ไม่ต้องแก้ Cloudflare, ไม่ต้องใช้ API Key หรือ Token
+Commit: feat: NEWS-08 News Importance & Priority Engine v0.1.18
+Demo: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.18
 Worker: https://candle-news.paiboonwaritsara.workers.dev/
-Commit: feat: NEWS-07 Advanced News Impact Analysis v0.1.17
-New rules for AAPL, MSFT, TSLA, AMD, GOOGL, AMZN, META: compare earnings with estimates, guidance, product demand, market share, selected regulatory events; conservative subject and uncertainty checks. Full headline templates are intentionally narrow. Unsupported headlines remain unclear. Thai explanations, not price probabilities. Original headline analyzed, translation unchanged. No live feed or Safari test performed. Node: 35 assertions/checks; Chromium mock tests for 9 asset selections, translation/history and 4 viewport sizes. Actual market impact not validated. No change to chart/ML or existing gold/NVIDIA classifiers. News history storage retained. No stock price feeds added.
+ทดสอบ: ข่าวตลาดรายวัน > เลือกทองคำ > กรอก Worker > โหลดข่าว > จัดลำดับความสำคัญ > เลือกทุกระดับ/สูง/กลาง/ต่ำ และสำคัญก่อน/ล่าสุดก่อน
+ระดับสูง: พาดหัวมีปัจจัยสำคัญที่เกี่ยวข้องและเวลาตามแหล่งไม่เกิน 24 ชม.; กลาง: เกี่ยวข้องและไม่เกิน 72 ชม.; ต่ำ: เก่า/ไม่พบความเกี่ยวข้องชัด/เวลาไม่ถูกต้อง
+เป็นกฎจัดลำดับการอ่าน ไม่ใช่ความน่าเชื่อถือหรือความน่าจะเป็นของราคา ข่าวคาดการณ์อาจมีความสำคัญสูงแม้ผลกระทบยังไม่ชัดเจน เวลา GDELT คือเวลาที่พบข่าว และ RSS คือเวลาตามฟีด ไม่ใช่เวลาเหตุการณ์ที่ยืนยัน
+ตัวกรองเปลี่ยนเฉพาะรายการที่แสดง ไม่เปลี่ยนผลรวมข่าวหรือผลวิเคราะห์กราฟ ML การแปลและประวัติข่าวใช้ระบบเดิม
+ตรวจด้วย Node: 20 กรณีจำแนก + 6 กรณีจัดลำดับ/กรอง/ตรวจข้อมูล; Chromium ใช้ข้อมูลและ storage จำลอง สลับ 9 สินทรัพย์ ทดสอบแปล/ประวัติ/ตัวกรอง ตรวจกรอบข่าว 1473,820,390,320px ไม่มี pageerror ในการทดสอบนี้
+ยังไม่ได้ทดสอบ API ภายนอกจริง, GitHub deployment, Safari iPad จริง. จำนวนข่าวขึ้นกับแหล่งข่าว ไม่มีการเรียก OpenAI API เพิ่ม
+แผนต่อไป v0.1.19 RT-01–03 Real-Time Trading Dashboard (กราฟฝังเพื่อดูราคา ไม่ใช่ฟีด OHLCV สำหรับฝึก ML)
