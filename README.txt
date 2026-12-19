@@ -1,10 +1,8 @@
-CANDLE AI v0.1.13 | NEWS-04 Gold News Impact Engine
-Base: v0.1.12 (all prior files required).
-Upload index.html, news.js, gold-news.js, README.txt to the existing GitHub repository root. Keep all other files.
-Commit: feat: NEWS-04 Gold News Impact Engine v0.1.13
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.13
-No Worker changes, token, or paid AI API.
+CANDLE AI v0.1.13a | News Connection Recovery
+Base: v0.1.13, retain all existing files. Upload index.html, news.js, README.txt to repository root.
+Commit: fix: v0.1.13a News Connection Recovery & RSS Fallback
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.13a
 
-Open daily market news, select gold, choose today (Thai time) or last 24h, load news. Check the three impact counts and reasons, open original news. Select NVIDIA: gold panel must disappear. Return to gold: cached news returns. The older chart and calibration remain unchanged.
-Rules: FED rate changes, USD, US Treasury yields, geopolitics, central bank gold demand, inflation. Conditional, negated, conflicting and unrecognized headlines are unclear. Inflation is not given a directional sign. Counts are headlines, not independent events, probabilities or trading signals. GDELT seen time is not verified publication or event time. Headlines only, not full article; limited English/Thai rules may misclassify. No news score enters the price model.
-Tested: 20 synthetic headline cases; Chromium 1280x900, 820x1180, 390x844 with mocked GDELT response, duplicate, asset switch and cache. No real GDELT, GitHub Pages or Safari test in this release. Screenshot uses synthetic headlines. No prediction performance evaluated.
+Direct GDELT remains available with Worker URL blank. For recurring Load failed, deploy the separate candle-news Worker using the Cloudflare ZIP. Do not overwrite candle-ai-vision. Use Free plan only. No variables, API key, or token required. Copy actual Worker URL into the news panel and test connection, then load news. Refresh cooldown is 60 seconds. Worker caches successful responses for five minutes where Cache API works. Worker URL is not saved; re-enter after page reload.
+Worker tries GDELT then Google News RSS when GDELT fails or returns empty articles. RSS links may redirect via Google News; timestamps are from RSS, not verified event times. Both providers may fail or change, RSS is not a guaranteed official API. Manual Google News search and existing official source links remain available. No invented news, no forecast changes, no paid AI API.
+Tests: Node mock health, origin, allowlist, GDELT, RSS fallback, combined failure; Chromium mock direct success/failure, RSS headline classification, asset switching, 1280/820/390 width, no page errors in RSS test. Live external fetch, Cloudflare deployment and iPad Safari not verified. CORS origin filtering is not authentication; monitor Worker usage and keep it on Free plan.
