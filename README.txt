@@ -1,8 +1,6 @@
-CANDLE AI v0.1.2 | CAN-03 Interactive Candlestick Chart
-PATCH: replace index.html, app.js and README.txt over v0.1.1. Keep engine.js unchanged.
-- Drag right for older candles, left for newer. Pinch on the chart to zoom. Buttons and keyboard alternatives are available.
-- Tap a candle to inspect its exact OHLC and time. Clear selection or reset view.
-- View limits: 10–500 candles, bounded by dataset length. Reset returns to last 60 (or fewer if unavailable).
-- Scroll the page outside the chart; Ctrl/Cmd + wheel zooms on desktop.
-- Forecast and indicators still refer to the latest data, not selected historical candles. No changes to engine or data format.
-- Synthetic data is not a market forecast; CSV provenance is unverified. No live feed or image AI yet.
+CANDLE AI v0.1.3 | CAN-04 Candlestick Pattern Recognition Engine
+PATCH: index.html, app.js, patterns.js (new), README.txt
+Requires working v0.1.2. Keep engine.js unchanged. Upload all four files to the same GitHub Pages directory.
+Nine rule-based patterns, chart markers, selected candle details, visible-window list (latest 8 matches), and Thai explanations. Patterns use closed OHLC candles, previous 4 closes for trend context (except Doji), and no future candles. Morning/Evening Star do not require price gaps. Multiple patterns may share an ending candle. Markers are thinned when zoomed out. No matches is valid. Pattern detection does not alter the existing historical frequency engine.
+Tested: 9 positive fixtures, zero range/wrong trend/no context negatives, prefix consistency over 1,000 synthetic candles (197 matches), Chromium inline HTML/JS: 4 viewports, pattern list/selection, marker toggle, pan/zoom buttons, CSV import, demo reload, backtest. Engine byte-identical, 33/74 (44.6%) vs baseline 44.6%. Not a validated market forecast or trading signal. Safari/iPad and GitHub deployment not tested.
+Commit: feat: CAN-04 Candlestick Pattern Recognition Engine v0.1.3
