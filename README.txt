@@ -1,8 +1,9 @@
-CANDLE AI v0.1.15a | News History & Connection Stability
-Base: v0.1.15. Upload index.html, news.js, README.txt only to GitHub main. Keep all other files.
-Deploy corresponding News Worker revision 15a to existing candle-news Worker. No API Key or Token.
-Choose today, 24h, 3d, 7d, 30d, or latest 10 available; latest button reads existing local history. Press load to fetch.
-News history stores up to 150 entries per asset, max age 30 days, browser localStorage. Empty or failed results preserve eligible history. Clear history button removes stored news, not translations. Translation cache stays unchanged (7 days).
-Source timestamps are GDELT seen dates or RSS feed dates, not confirmed event times. Search ranges are requested, not guaranteed coverage; RSS archives may be shorter. No news used for price probabilities.
-Tests: Chromium with inline scripts and mocked fetch/storage; Node mocked Worker requests. Live provider connection and actual Safari not verified.
-Commit: fix: v0.1.15a News History & Connection Stability
+CANDLE AI v0.1.16 | NEWS-06 Multi-Company News Intelligence
+ฐาน v0.1.15a ที่ผู้ใช้ตรวจรับ
+อัปโหลด index.html, news.js, README.txt เท่านั้น ทับไฟล์เดิม ไม่ลบไฟล์อื่น
+ต้อง Deploy candle-news Worker revision 16 ด้วย ZIP แยก
+เพิ่มข่าว AAPL MSFT TSLA AMD GOOGL AMZN META (ไม่มีกราฟราคาหุ้นหรือคะแนนผลกระทบสำหรับ 7 บริษัทใหม่)
+ยังใช้ MyMemory แบบยินยอม ประวัติเดิมไม่ถูกลบ
+RSS ผู้เผยแพร่สำรองสำหรับหุ้นใหม่ใช้ CNBC ฟีดรวม มีข้อจำกัดเรื่องจำนวนและความเกี่ยวข้อง ไม่รับประกันข่าวในทุกช่วงเวลา
+ทดสอบด้วยข้อมูลจำลอง ไม่ใช่ข่าวจริง
+Commit: feat: NEWS-06 Multi-Company News Intelligence v0.1.16
