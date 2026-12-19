@@ -1,9 +1,6 @@
-CANDLE AI v0.1.16 | NEWS-06 Multi-Company News Intelligence
-ฐาน v0.1.15a ที่ผู้ใช้ตรวจรับ
-อัปโหลด index.html, news.js, README.txt เท่านั้น ทับไฟล์เดิม ไม่ลบไฟล์อื่น
-ต้อง Deploy candle-news Worker revision 16 ด้วย ZIP แยก
-เพิ่มข่าว AAPL MSFT TSLA AMD GOOGL AMZN META (ไม่มีกราฟราคาหุ้นหรือคะแนนผลกระทบสำหรับ 7 บริษัทใหม่)
-ยังใช้ MyMemory แบบยินยอม ประวัติเดิมไม่ถูกลบ
-RSS ผู้เผยแพร่สำรองสำหรับหุ้นใหม่ใช้ CNBC ฟีดรวม มีข้อจำกัดเรื่องจำนวนและความเกี่ยวข้อง ไม่รับประกันข่าวในทุกช่วงเวลา
-ทดสอบด้วยข้อมูลจำลอง ไม่ใช่ข่าวจริง
-Commit: feat: NEWS-06 Multi-Company News Intelligence v0.1.16
+CANDLE AI v0.1.17 | NEWS-07 Advanced News Impact Analysis
+Requires accepted v0.1.16. Upload only index.html, news.js, company-news.js and README.txt to GitHub main; keep every other file. News Worker revision 16 remains unchanged. No OpenAI API or paid service required for this patch. MyMemory remains subject to free quota.
+Test URL: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.17
+Worker: https://candle-news.paiboonwaritsara.workers.dev/
+Commit: feat: NEWS-07 Advanced News Impact Analysis v0.1.17
+New rules for AAPL, MSFT, TSLA, AMD, GOOGL, AMZN, META: compare earnings with estimates, guidance, product demand, market share, selected regulatory events; conservative subject and uncertainty checks. Full headline templates are intentionally narrow. Unsupported headlines remain unclear. Thai explanations, not price probabilities. Original headline analyzed, translation unchanged. No live feed or Safari test performed. Node: 35 assertions/checks; Chromium mock tests for 9 asset selections, translation/history and 4 viewport sizes. Actual market impact not validated. No change to chart/ML or existing gold/NVIDIA classifiers. News history storage retained. No stock price feeds added.
