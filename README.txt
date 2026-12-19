@@ -1,7 +1,8 @@
-CANDLE AI v0.1.1 | Research prototype
-Upload index.html, engine.js, app.js to the root of a new GitHub repository (e.g. Candle-AI). Enable Settings > Pages > Deploy from a branch > main / (root). Open the Pages URL shown by GitHub. No API or credentials needed.
-Demo is synthetic, NOT live market data. CSV: time,open,high,low,close; ascending timestamp, positive OHLC, completed regularly spaced candles only. Minimum 40 rows; at least 30 matching historical outcomes required to show percentages. No real-market accuracy claimed. Past frequencies are not calibrated future probabilities. No actual orders, no investment signals. No cloud upload. CSV parsing supports basic comma/semicolon-separated fields (not arbitrary quoted delimiters). Data resets on reload.
-Commit: feat: initialize CANDLE AI v0.1.1 with candle chart and historical direction analysis
-
-CAN-02 Professional Trading Dashboard UI. PATCH: replace index.html, app.js, README.txt; keep engine.js from v0.1.0 unchanged. Dashboard uses responsive columns, historical frequency summary, functional section navigation. No new forecasting method. CAN-03 touch zoom/pan is not implemented.
-Commit: feat: CAN-02 professional trading dashboard v0.1.1
+CANDLE AI v0.1.2 | CAN-03 Interactive Candlestick Chart
+PATCH: replace index.html, app.js and README.txt over v0.1.1. Keep engine.js unchanged.
+- Drag right for older candles, left for newer. Pinch on the chart to zoom. Buttons and keyboard alternatives are available.
+- Tap a candle to inspect its exact OHLC and time. Clear selection or reset view.
+- View limits: 10–500 candles, bounded by dataset length. Reset returns to last 60 (or fewer if unavailable).
+- Scroll the page outside the chart; Ctrl/Cmd + wheel zooms on desktop.
+- Forecast and indicators still refer to the latest data, not selected historical candles. No changes to engine or data format.
+- Synthetic data is not a market forecast; CSV provenance is unverified. No live feed or image AI yet.
