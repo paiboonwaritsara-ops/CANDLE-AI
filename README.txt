@@ -1,6 +1,7 @@
-CANDLE AI v0.1.13b | Publisher RSS Recovery & Rate Limit Backoff
-GitHub: upload index.html, news.js, README.txt on top of 0.1.13a.
-Cloudflare: replace code of candle-news with worker.txt from separate Worker ZIP, Deploy. No secrets or paid AI. Do not modify candle-ai-vision.
-Worker URL unchanged. Test connection, then load news. Existing price analysis untouched.
-Publisher RSS is a fallback after GDELT and Google News. Gold: Fed monetary, BLS, CNBC; NVDA: NVIDIA Newsroom, CNBC; crypto: CoinDesk. Headlines only, not complete coverage. Time from feed, not verified event time. Respect provider terms and limits; intended for personal use. No news is not evidence of no market events.
-429/503 backoff at least 5 minutes per provider per Cloudflare cache location; all-failure UI cooldown 5 minutes. Cache availability is best effort; not global.
+CANDLE AI v0.1.14 | NEWS-05 NVIDIA News Impact Engine
+PATCH ONLY. Base required: v0.1.13b (including deployed candle-news Worker).
+Upload index.html, news.js, nvda-news.js, README.txt to repository root; keep all other files. No Worker change, no OpenAI API, no token, no paid plan required within free service limits.
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.14
+News > NVIDIA > Worker URL (existing candle-news HTTPS URL) > health test > load news. Select 24h or today (Thailand). Check the NVIDIA summary and Thai reasons; switch to gold and verify separate results. If reload cooldown appears, follow the displayed time.
+Rules are conservative headline heuristics (English and limited Thai), not full article analysis, not probabilities or trading signals. Product launches alone are unclear. No live NVDA price chart yet. The gold rules, market engine, ML, calibration and Worker are unchanged.
+QA: Node 24 headline cases + summary; Chromium at 1280, 820, 390 widths, mock publisher RSS, gold/NVDA switching, no page errors. No live news fetch or iPad test in this release.
