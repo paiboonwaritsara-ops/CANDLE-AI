@@ -1,6 +1,10 @@
-CANDLE AI v0.1.10 | CAN-11 Intelligent Probability Engine
-PATCH requires v0.1.9. Upload index.html, app.js, ml.js, README.txt to the existing GitHub repository root, retain all other files. No paid API, Cloudflare changes or tokens. AI Vision remains paused.
-Commit: feat: CAN-11 Intelligent Probability Engine v0.1.10
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.10
-Load gold chart (not just reference quote), select horizon and threshold, leave refresh off while testing, open Probability Lab via top navigation. Click train and calculate. The model trained on first 70% is evaluated on last 30% and used for latest features without refitting on test data. Outputs are uncalibrated softmax scores, rounded to total 100%, displayed separately from original historical frequencies. No model selection or blending. Warnings flag simulated/unverified data, weak paired evidence and conflicting metrics. The panel requires 60 training, 20 test, 5 per class in training, and 21 continuous recent candles. Live result is hidden when data stale, selected market differs or market state is not OK. Refresh or changed horizon/threshold resets model. Legacy comparator retains legacy method including count-by-bars over gaps; ML training/test target intervals skip time gaps. Scores from synthetic data do not validate real markets. Gold provider and supported frames unchanged; 4H/1D not available for gold. No live market or physical Safari/iPad verification in this release. Training is synchronous and may briefly block UI. Calibration is CAN-12, no trading advice or guaranteed probabilities.
-QA: Node probability sum, bounds, deterministic result, 80-bar insufficiency, recent gap rejection, regression 38/74. Chromium 1366x1024, 820x1180, 390x844 loaded all scripts inline and verified results, reset, no page errors or horizontal overflow; simulated stale market blocks output. Demo latest ML 27/8/65 vs legacy 44/10/46; accuracy 51.4 vs 44.6; paired Brier .620 vs .612. These are synthetic test figures.
+CANDLE AI v0.1.11 | CAN-12 Probability Calibration & Accuracy Validation
+PATCH จาก v0.1.10: index.html, app.js, calibration.js, README.txt
+อัปโหลดทับใน root ของ GitHub repository; เก็บ engine.js, indicators.js, patterns.js, levels.js, market.js, ml.js, vision.js เดิมไว้
+Commit: feat: CAN-12 Probability Calibration & Accuracy Validation v0.1.11
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.11
+ใช้เมนูสอบเทียบ แล้วกดเริ่มสอบเทียบและทดสอบ; ปิด auto refresh ระหว่างทดลอง
+โมเดลฝึก 60% สอบเทียบ temperature 20% ทดสอบ 20%; ไม่ใช้ชุดทดสอบเลือก temperature; ไม่ใช้ช่วงผลลัพธ์ข้ามขอบเขต; ข้ามช่วงเวลาขาด; จำกัด 5000 แท่ง
+เกณฑ์ฝึก 60 ตัวอย่างและแต่ละทิศ >=5, สอบเทียบ 20 และแต่ละทิศ >=3, ทดสอบ 20; ช่วง confidence ที่ n<10 มีป้ายเตือน; ECE แบบ top-label 5 bins
+ผลทดสอบย้อนหลังไม่รับประกันอนาคต; ผลสอบเทียบแยกจาก CAN-11 ไม่เปลี่ยนผลหลัก; ไม่ส่งคำสั่งซื้อขาย; ไม่เรียก OpenAI API
+NEWS SERIES ถัดไป v0.1.12 NEWS-01–03 หน้าข่าวรายวัน แหล่งข่าวฟรี คัดตามสินทรัพย์ (ทองคำก่อน, NVIDIA ข่าวแยก); ยังไม่ได้พัฒนาในรุ่นนี้
