@@ -1,11 +1,10 @@
-CANDLE AI v0.1.12 | Daily Market News Intelligence (NEWS-01–03)
-ฐาน: v0.1.11 ผ่านตรวจรับตามผู้ใช้
-อัปโหลด index.html, news.js, README.txt ทับไฟล์เดิมใน root ของ GitHub CANDLE-AI ห้ามลบไฟล์เดิม
-Commit: feat: NEWS-01-03 Daily Market News Intelligence v0.1.12
-ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.12
-กด ข่าวตลาดรายวัน -> เลือกสินทรัพย์ -> โหลดข่าว / รีเฟรช
-เลือกวันนี้เวลาไทยหรือ 24 ชั่วโมงล่าสุด แสดงเวลาที่ GDELT พบข่าว ไม่ใช่เวลาเผยแพร่จริง เปิดต้นฉบับเพื่อตรวจสอบ
-ไม่ต้องตั้ง Cloudflare หรือ API key ไม่เรียก OpenAI; ใช้ GDELT DOC ArtList โดยตรง; จำกัดคำขอในหน้าทุก 15 วินาที
-ผลลัพธ์อาจไม่ครบ ข่าวซ้ำต่างพาดหัวอาจหลงเหลือ; มีลิงก์แหล่งทางการ Fed, BLS, NVIDIA สำหรับอ่านเพิ่มเติม ไม่ใช่ RSS ที่นำเข้าแล้ว
-ระบบจำแนกหัวข้อเบื้องต้นตามคำในพาดหัว ไม่วิเคราะห์ผลกระทบหรือเปอร์เซ็นต์จากข่าว ยังไม่มีกราฟหุ้น NVDA; ไม่เปลี่ยนระบบ ML/กราฟเดิม
-กรณี API ล้มเหลว แสดงข้อความ และคงข่าวเก่าเฉพาะสินทรัพย์นั้นหากมี ไม่สร้างข่าวปลอม
+CANDLE AI v0.1.13 | NEWS-04 Gold News Impact Engine
+Base: v0.1.12 (all prior files required).
+Upload index.html, news.js, gold-news.js, README.txt to the existing GitHub repository root. Keep all other files.
+Commit: feat: NEWS-04 Gold News Impact Engine v0.1.13
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.13
+No Worker changes, token, or paid AI API.
+
+Open daily market news, select gold, choose today (Thai time) or last 24h, load news. Check the three impact counts and reasons, open original news. Select NVIDIA: gold panel must disappear. Return to gold: cached news returns. The older chart and calibration remain unchanged.
+Rules: FED rate changes, USD, US Treasury yields, geopolitics, central bank gold demand, inflation. Conditional, negated, conflicting and unrecognized headlines are unclear. Inflation is not given a directional sign. Counts are headlines, not independent events, probabilities or trading signals. GDELT seen time is not verified publication or event time. Headlines only, not full article; limited English/Thai rules may misclassify. No news score enters the price model.
+Tested: 20 synthetic headline cases; Chromium 1280x900, 820x1180, 390x844 with mocked GDELT response, duplicate, asset switch and cache. No real GDELT, GitHub Pages or Safari test in this release. Screenshot uses synthetic headlines. No prediction performance evaluated.
