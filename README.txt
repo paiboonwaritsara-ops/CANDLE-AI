@@ -1,3 +1,14 @@
+CANDLE AI v0.1.30c — Probability Lab Stability Fix
+PATCH สำหรับ v0.1.30b: index.html, app.js, README.txt
+Commit: fix: v0.1.30c preserve ML results during refresh
+ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.30c
+ไม่ต้องแก้ Cloudflare หรือ API key
+- รักษาผลฝึกเมื่อข้อมูลแท่งปิดทุกค่าเหมือนเดิมและตลาดตรงกัน
+- ตารางไม่ถูกซ่อนระหว่างฝึก; ผลรอบก่อนมีป้ายกำกับระหว่างฝึกหรือรีเฟรช
+- ถ้าข้อมูลใหม่/เปลี่ยนกรอบ/ล่าช้า/ผิดพลาด ให้แสดงขีดหรือรอผลใหม่ ไม่ส่งผลเก่าเข้าคลัง
+- ไม่เปลี่ยนสูตร ML, คลังประสบการณ์หรือการตั้งค่า Auto Learning
+- ต้องตรวจรับบน iPad และตลาดจริง
+
 CANDLE AI v0.1.30 — Experience-Based Machine Learning
 PATCH สำหรับ v0.1.29 เท่านั้น: index.html, experience-train.js, README.txt
 อัปโหลดทับ index.html และเพิ่ม experience-train.js ที่ root ของ repo; อย่าลบไฟล์เดิม
