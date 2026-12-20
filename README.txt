@@ -1,10 +1,16 @@
-CANDLE AI v0.1.19d | Desktop & iPad Native Paste Fix
-Base: v0.1.19c with all previous patches installed.
-Upload index.html, chart-capture.js and README.txt to GitHub main. Do not delete old files. Cloudflare unchanged.
-Commit: fix: v0.1.19d Native Paste & Desktop Capture Compatibility
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.19d
-
-Windows: Open Live Chart, press Win+Shift+S, select chart, then open capture panel and press Ctrl+V. Alternatively drag a PNG/JPEG/WebP into the drop area or choose a file.
-iPad: Copy image/link in TradingView if available. Open capture panel, tap and hold text area, choose Paste. If text appears, press Import link. If clipboard is unavailable, take an iPad screenshot and select the image.
-The capture panel shows its own script version and clipboard MIME type (not the contents). Clipboard read is optional. No automatic file picker. Link import accepts only supported public TradingView snapshot formats. Image hosting may block requests; use screenshot as fallback. No AI calls; image only, no change to OHLCV or forecasts. Local history does not sync across devices.
-Testing: Chromium loaded HTML/scripts directly due to navigation restriction; simulated native paste/drag events, mocked TradingView image, mock storage. Eight functional cases passed, responsive widths 1440/820/390/320 inspected for capture panel overflow, no page errors. Actual iPad Safari and Windows clipboard, live TradingView, deployed site not verified.
+CANDLE AI v0.1.19e | CAP-10 Local Chart Vision (ทดลอง)
+ฐานที่ต้องมี: v0.1.19d ครบทุกไฟล์
+อัปโหลดเฉพาะ index.html, chart-capture.js, chart-vision.js, README.txt ลง GitHub main; ห้ามลบไฟล์อื่น
+Commit: feat: CAP-10 Local Chart Vision v0.1.19e
+Demo: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.19e
+ไม่ต้องแก้ Cloudflare, ไม่ใช้ AI API หรือบริการ OCR ภายนอก
+ทดสอบ: เข้า Live Chart > เลือกภาพที่บันทึก หรือถ่ายกราฟของเรา > อ่านภาพกราฟในเครื่อง > ตรวจกรอบสีเหลืองและลากเฉพาะแท่งเทียน (ไม่รวม volume, EMA, ป้ายราคา) > วิเคราะห์ภาพกราฟ
+ผลคือแนวโน้มย้อนหลังในกรอบ ไม่ใช่การทำนายราคา; สีที่ตรวจพบอาจไม่ใช่แท่งเทียนทั้งหมด
+โซนจุดกลับตัวเป็นตำแหน่งสัมพัทธ์ของกลุ่มสี ไม่ใช่แนวรับ/แนวต้านที่ยืนยัน
+หากต้องการประมาณขอบเขตราคา ให้กรอกค่าที่ตรงขอบกรอบบนและล่างเอง ใช้ได้กับสเกลเชิงเส้นเท่านั้น
+ยังไม่รองรับ OCR อัตโนมัติ ชื่อ/กรอบเวลาจากตัวเลือกแอป ไม่ได้ตรวจจากภาพ
+ลิงก์ TradingView ต้องแปลงเป็นไฟล์ในเครื่องได้ก่อนจึงอ่านพิกเซลได้ หากไม่ได้ให้เลือกภาพหน้าจอ
+การอ่านคลิปบอร์ดอัตโนมัติ iPad ยังพัก; Windows และ Safari จริงยังไม่ได้ทดสอบ
+ทดสอบ Chromium โดยโหลด HTML/JS ในเครื่องและจำลอง localStorage: 4 ภาพสังเคราะห์และภาพกราฟจากผู้ใช้, กรอบลาก, คำนวณสเกล, ล้างผล; 375/820/1440px ไม่ล้นแนวนอน; ไม่พบ pageerror ในชุดทดสอบ
+Node: ตรวจ syntax และทดสอบจุดกลับตัวซ้ำของภาพสังเคราะห์
+ไม่มีการรับรองความแม่นยำต่อราคาตลาดจริง ไม่ใช่สัญญาณซื้อขาย
