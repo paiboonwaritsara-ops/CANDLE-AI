@@ -64,3 +64,6 @@ let goldLast=null,goldLastRequest=0; $('goldQuoteLoad').onclick=async()=>{if(Dat
 
 /* INT-01/02: read-only snapshot; never modifies chart/model. */
 window.CandleAnalysisSnapshot=()=>({mode:isDemo?'demo':liveMode?'market':'csv',pair:activeMarket?.pair||null,frame:activeMarket?.frame||null,provider:activeMarket?.provider||null,closedAt:liveMode?rows.at(-1).time+activeMarket.interval:rows.at(-1).time,fetchAt:lastFetch,blocked:probabilityBlocked(),state:marketState,horizon:p.horizon,threshold:p.threshold,trend:p.cur.trend,rsi:p.cur.rsi,counts:{...p.counts},pct:p.pct?{...p.pct}:null,total:p.total,ml:probReport?.ok&&probReport.latest?{pct:roundedProb(probReport.latest),raw:[...probReport.latest],test:probReport.test,accuracy:probReport.accuracy,paired:probReport.paired,pairedML:probReport.pairedML,pairedOld:probReport.pairedOld,pairedMLBrier:probReport.pairedMLBrier,pairedOldBrier:probReport.pairedOldBrier}:null});
+
+/* Read-only journal context. No change to model or forecast. */
+window.CandleJournalSnapshot=()=>{const a=window.CandleAnalysisSnapshot();return {...a,interval:liveMode?activeMarket.interval:null,close:rows.at(-1).close,candles:liveMode?rows.map(r=>({time:r.time,close:r.close})):[]};};
