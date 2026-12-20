@@ -82,3 +82,6 @@ window.CandleMarketBridgeLoad=async (pair,minutes)=>{
  if(marketState!=='ok'||!liveMode||!sameMarket(activeMarket,cfg)||!sameMarket(choice(),cfg))return {ok:false,reason:marketError||'ยังไม่ได้รับข้อมูลตลาดที่เลือก'};
  return {ok:true,blocked:probabilityBlocked(),pair:cfg.pair,frame:cfg.frame,provider:cfg.provider,count:rows.length,closedAt:rows.at(-1).time+cfg.interval};
 };
+
+/* Read-only chronological training dataset; model lab never mutates production state. */
+window.CandleAdaptiveSnapshot=()=>({...window.CandleAnalysisSnapshot(),revision:mlRevision,interval:liveMode?activeMarket.interval:undefined,candles:rows.slice(-3000).map(r=>({...r}))});
