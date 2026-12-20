@@ -1,12 +1,13 @@
-CANDLE AI v0.1.36 | Complete Backup & Migration
-PATCH requires full v0.1.35 installed. Upload index.html, complete-backup.js, README.txt.
-Commit: feat: v0.1.36 Complete Backup & Migration
+CANDLE AI | v0.1.37 — Unified Intelligence Dashboard
+Commit: feat: v0.1.37 Unified Intelligence Dashboard
+Requires complete v0.1.36 (all previous files already deployed).
+Upload exactly these files to the repository root: index.html, unified-dashboard.css, unified-dashboard.js, README.txt.
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.37
 
-เมนู สำรองข้อมูล: ตรวจคลังปัจจุบัน > สำรองข้อมูลทั้งหมด JSON > เก็บไฟล์ส่วนตัว > เปิด CANDLE AI รุ่นเดียวกันในเครื่องใหม่ > เลือกไฟล์ > ตรวจรายการ > เลือกกู้คืนการตั้งค่าหากต้องการ > ยืนยันกู้คืนและเปิดหน้าใหม่
-หยุดเรียนรู้อัตโนมัติและรีเฟรชก่อนกู้คืน ปิดแท็บอื่น แนะนำสำรองข้อมูลปลายทางก่อนเสมอ
-กู้คืนเฉพาะคลังว่าง/ไม่มีข้อมูล ข้ามคลังเดิมที่มีข้อมูลต่างกัน ไม่รวมคลังอัตโนมัติ ไม่ลบคลังเดิม
-ข้อมูลประสบการณ์จากไฟล์ติด imported และไม่นำไปฝึกตามเกณฑ์เดิม โมเดลที่นำเข้าต้องทดสอบใหม่ ไม่เปิดใช้ตัวเลือกโมเดลเดิมโดยอัตโนมัติ
-ไฟล์ JSON ไม่เข้ารหัส ขนาดสูงสุด 8 MiB ไม่รวม Token, URL Worker, consent, กราฟใน RAM หรือการเปิดระบบอัตโนมัติ
-ข่าวและคำแปลยังเป็นไปตามอายุข้อมูลเดิมในแอป พื้นที่ localStorage ขึ้นอยู่กับเบราว์เซอร์
-ทดสอบ Node 14 กรณี และ Chromium ขนาด 1440/820/390 ด้วยข้อมูลและ localStorage จำลอง; ทดสอบส่งออก JSON, preview, คลังขัดแย้ง, กู้คืนค่าหน้าจอจากการจำลองเปิดหน้าใหม่ ไม่ได้ทดสอบ migration จริงบน iPad/Windows หรือเว็บ GitHub Pages
-รายการทดลองทองคำจริง 10 ข้อยังไม่ผ่านการตรวจรับ
+DASH-01–08: additive home dashboard, four supported market selectors, supported timeframes, 60 closed candles with EMA 9/21, nearest pivot levels if available, ATR, ML probabilities, auto-learning status, selected asset news and economic calendar, local experience stats, manual forward evaluation ranking. Existing screens stay in place. No clinic branding. No new API/key, no new persistent storage or model changes.
+
+Use: choose market/timeframe and press load; then train ML when ready. If auto-learning is running, stop it before loading/training from Home. Home selection does not switch the running collector. Start/stop and change collector settings in its control center. The home chart is a summary, not the full interactive chart. Stock raw data still unavailable; use Live Chart for viewing.
+
+Safety: mismatched/demo/CSV data excluded; old market candles may display with historical label, ML hidden if stale/blocked. Accuracy excludes ties and unverified/imported records; samples can overlap. Ranking requires >=20 non-overlapping new eligible samples after saved model dates and same group; log loss is primary. No change to production model. News fetched only by explicit action using existing news loader. Market status is schedule, not confirmation of feed.
+
+Testing: Node 15 rule checks; Chromium inlined page with mocked storage/API, actual existing training and forward evaluation code, synthetic 21-record ranking fixture, market/timeframe switching, demo rejection, active lock, news routing and 3 viewport sizes. No actual live endpoint/iPad/Windows test. GOLD-TEST-01–10 remain pending; do not count as passed.
