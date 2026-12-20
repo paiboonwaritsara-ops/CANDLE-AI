@@ -1,0 +1,2 @@
+/* Splash is optional, short and fail-open. No storage, network or ML changes. */
+(()=>{'use strict';const splash=document.getElementById('brandSplash'),skip=document.getElementById('brandSkip');if(!splash||!skip)return;let timer;function close(){clearTimeout(timer);splash.hidden=true;document.removeEventListener('keydown',key);if(document.activeElement===skip)skip.blur();}function key(e){if(e.key==='Escape')close();}skip.addEventListener('click',close);document.addEventListener('keydown',key);splash.hidden=false;timer=setTimeout(close,1600);})();
