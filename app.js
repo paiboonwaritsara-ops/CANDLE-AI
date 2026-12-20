@@ -70,3 +70,15 @@ window.CandleJournalSnapshot=()=>{const a=window.CandleAnalysisSnapshot();return
 
 /* RISK: copy closed OHLC only; never mutate the forecast or journal. */
 window.CandleRiskSnapshot=()=>({...window.CandleAnalysisSnapshot(),interval:liveMode?activeMarket.interval:null,candles:liveMode?rows.slice(-719).map(({time,open,high,low,close})=>({time,open,high,low,close})):[]});
+
+/* DATA bridge: validated selection, awaited REST load, no simulated fallback. */
+window.CandleMarketBridgeLoad=async (pair,minutes)=>{
+ const cfg=M.config(pair,minutes); // throws before changing state on unsupported choice
+ leaveMarket(); // cancel pending requests and pause auto refresh
+ if($('marketPair').value!==cfg.pair){$('marketPair').value=cfg.pair;$('marketPair').dispatchEvent(new Event('change',{bubbles:true}));}
+ if($('marketFrame').value!==String(cfg.minutes)){$('marketFrame').value=String(cfg.minutes);$('marketFrame').dispatchEvent(new Event('change',{bubbles:true}));}
+ const pending=loadMarket(),gen=marketGeneration;await pending;
+ if(gen!==marketGeneration)return {ok:false,canceled:true,reason:'ยกเลิกหรือเปลี่ยนชุดข้อมูลระหว่างโหลด'};
+ if(marketState!=='ok'||!liveMode||!sameMarket(activeMarket,cfg)||!sameMarket(choice(),cfg))return {ok:false,reason:marketError||'ยังไม่ได้รับข้อมูลตลาดที่เลือก'};
+ return {ok:true,blocked:probabilityBlocked(),pair:cfg.pair,frame:cfg.frame,provider:cfg.provider,count:rows.length,closedAt:rows.at(-1).time+cfg.interval};
+};
