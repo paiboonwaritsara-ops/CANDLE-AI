@@ -1,14 +1,13 @@
-CANDLE AI v0.1.27 — Adaptive Machine Learning
-ฐาน v0.1.26 ที่ผู้ใช้ยืนยันผ่านแล้ว
-อัปโหลด 4 ไฟล์ index.html, app.js, adaptive-ml.js, README.txt ทับ/เพิ่มที่ root เดิม
-Commit: feat: v0.1.27 Adaptive Machine Learning Lab
-ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.27
-ไม่ต้องแก้ Cloudflare ไม่ใช้ API เพิ่ม ไม่เปลี่ยนโมเดลหลักหรือสถิติเดิม
+CANDLE AI v0.1.28 — ML Model Comparison & Management
+Prerequisite: complete v0.1.27 already uploaded.
+Upload index.html, adaptive-ml.js, model-manager.js, README.txt to the repository root. Do not delete other files.
+Commit: feat: v0.1.28 ML Model Comparison & Management
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.28
 
-วิธีใช้: โหลดชุดข้อมูลที่ต้องการจากหน้ากราฟ (ข้อมูลจริง/CSV/จำลองแยกป้ายชัดเจน) > ตั้ง horizon/threshold > ฝึกโมเดลใหม่ > ฝึกและเปรียบเทียบโมเดล > ดูผล > เก็บโมเดลทดลอง > ส่งออก JSON หากต้องการสำรอง
-
-อัลกอริทึม: multiclass logistic regression 18 features เดิม, 160 epochs, regularization อ้างอิง 0.025 และทดลอง 0.005 / 0.10 / 0.25 บนข้อมูลฝึก 60% เท่ากัน เลือกผู้ทดลองจาก log loss บนชุดตรวจสอบ 20% และประเมินทั้งสองบนชุดทดสอบ 20% เดียวกัน โดยตัดตัวอย่างที่ป้ายผลล้ำขอบหรือช่วงเวลาขาด ไม่ใช้ชุดทดสอบเลือกค่า regularization; ห้ามใช้ผลชุดทดสอบซ้ำเพื่อเลือกโมเดลในการใช้งานจริง ต้องประเมินบนข้อมูลใหม่เพิ่มเติม
-
-ทดสอบ Node จากข้อมูลจำลอง 1000 แท่ง horizon 4 threshold 0.15: ฝึก 139 ตรวจสอบ 49 ทดสอบ 49. อ้างอิงและทดลอง Accuracy 55.1% (27/49); Brier 0.593/0.581, Log loss 0.995/0.951; เลือก lambda 0.25. เปลี่ยนข้อมูลช่วงทดสอบแล้วน้ำหนักโมเดลทั้งคู่และผลชุดตรวจสอบไม่เปลี่ยน. ทดสอบข้อมูลไม่พอ กรอบเวลาผิด ช่องว่าง และผลรวมความน่าจะเป็น. Chromium ทดสอบโดยโหลด HTML และ JS จากไฟล์ภายในเครื่อง ใช้ localStorage จำลอง เนื่องจาก navigation ถูกบล็อก; ปุ่มฝึก/บันทึก/กันซ้ำ/เปลี่ยนเงื่อนไขและหน้าจอ 390, 820, 1440 ผ่าน ไม่พบ pageerror ในชุดทดสอบนี้.
-
-ข้อจำกัด: ใช้แท่งที่โหลดแล้วสูงสุด 3000 แท่ง; ตัวอย่างฝึก >=60 ตรวจสอบ >=20 ทดสอบ >=20 และแต่ละทิศในชุดฝึก >=5. ยังไม่ฝึกจากประวัติผลผิด (ไม่มี features ครบ) ยังไม่ใช่ online learning และยังไม่แทนโมเดลหลัก. โมเดลอ้างอิงคือสูตรเดิมที่ฝึกใหม่บนชุดเดียวกัน ไม่ใช่โมเดลเดิมที่ใช้งานอยู่. ประวัติ 6 ชุดใน localStorage แยกจาก journal, ส่งออก JSON แต่ยังไม่รองรับนำกลับมาใช้/นำเข้า. ยังไม่ได้ทดสอบตลาดจริง, Safari iPad, Windows จริง หรือการจัดเก็บข้ามการเปิดเว็บจริง. การฝึกอาจทำให้หน้าเว็บหน่วงชั่วคราว. ผลย้อนหลังไม่รับประกันอนาคต.
+Open ฝึกโมเดลใหม่, train and save a model, then open คลังโมเดล ML.
+The library uses the same localStorage key as v0.1.27 (max 6 entries).
+Export using the existing Adaptive ML export button. Import the adaptive-v1 JSON via the new library. File max 1 MB; schema, ordered features, weights, metrics, time ranges checked. Duplicate identity ignored. Existing records preserved; importing an over-capacity or invalid file writes nothing. Imported records are not authenticated.
+Group by mode, pair, provider, frame, interval, horizon and threshold. Existing scores may originate from different datasets and are not ranked.
+Retest with actual market OHLC matching the selected group. All candidates and their saved reference weights are evaluated on common samples strictly after the newest previous test end, with closed bars, at least 20 samples, continuous recent 21 bars and nonoverlapping outcome windows. Ranking by ascending Log loss then Brier. Never retrains or changes the primary model or its forecast. Imported provenance cannot be verified; results are research only. Demo and unverified CSV models can be stored but not retested in this panel.
+No Cloudflare, new API key or paid AI API needed.
+Tests: Node 18/18 on synthetic fixtures, Chromium inline DOM / scripts with mocked storage, import & duplicate & ranking & deletion, widths 390/820/1440, zero page errors. Direct navigation blocked by environment; real iPad/Windows and market data not verified. No performance claims about real markets.
