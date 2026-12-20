@@ -22,3 +22,32 @@ Commit: feat: v0.1.30 Experience-Based Machine Learning
 QA: Node 18 assertions (valid schema, imported/pending exclusion, duplicate/malformed rejection, group, split, overlap, late labels, class minimum, fit, metrics, test feature/label change leaves weights unchanged, recorded baseline, no mutation).
 Chromium 1440/820/390: โหลด HTML และ JS ภายในเครื่องพร้อม storage shim และ fixture 150 records; ทดสอบฝึก/ตาราง/บันทึก/กันซ้ำ/ดาวน์โหลด JSON/กล่องล้น. 0 page errors.
 สภาพแวดล้อมบล็อก navigation; ไม่ได้ทดสอบตลาดจริงหรือ storage จริงบน iPad/Windows. ภาพหน้าจอใช้ข้อมูลประดิษฐ์สำหรับทดสอบเท่านั้น
+
+v0.1.30a — Auto Learning Assistant (AUTO-01–05)
+Prerequisite: complete v0.1.30. Replace index.html, prediction-stats.js,
+ml-experience.js, auto-learning.js, README.txt. No Worker/API key changes.
+Choose supported market and timeframe in the original analysis settings, then
+open เรียนรู้อัตโนมัติ and press start. Off by default on every page load.
+The assistant reuses the existing 60-second market refresh and 1-second foreground
+status check. It uses the existing ML-v0.1.10 evaluator and captures only the
+latest closed, fresh, matching market bar before its prediction target.
+Both existing local stores are retained; their existing settlement checks evaluate
+later closed bars. No changes to adaptive/experience-trained model weights or
+main-model selection. No automatic training from accumulated experiences.
+Stops on user stop, settings or source changes, storage errors or full stores.
+Pauses on hidden page, unavailable or stale market data. No missed-bar backfill.
+Each store holds 500 entries. If either already contains a matching record,
+the assistant skips the bar to avoid mismatching existing manual records.
+If the second store fails after the first saves, it stops without deleting the
+first entry. Counters reset each start; stored records persist.
+Use only one tab; existing local stores are not transactional across tabs.
+The stop button disables auto-refresh and future automatic captures; any already
+started request/training can finish. Existing manual functions and automatic
+settlement remain available. Training may briefly block the UI on slower devices.
+Tests: Node 20 decision/key assertions; Chromium full UI with in-memory storage
+and synthetic XAUS responses: save both, duplicate skip, settlement, stop,
+stale/error cases, settings/source stop, panel widths 1440/820/390, 0 page errors.
+No live-market, iPad, Windows or real persistence verification in this build.
+For tomorrow: XAUUSD 15m, horizon 4, threshold 0.15 as an experimental setting.
+100 non-overlapping resolved examples minimum for experience training; actual
+requirements may be higher after filtering and class checks.
