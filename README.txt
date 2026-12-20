@@ -1,13 +1,33 @@
-CANDLE AI | v0.1.37 — Unified Intelligence Dashboard
-Commit: feat: v0.1.37 Unified Intelligence Dashboard
-Requires complete v0.1.36 (all previous files already deployed).
-Upload exactly these files to the repository root: index.html, unified-dashboard.css, unified-dashboard.js, README.txt.
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.37
+CANDLE AI v0.1.38 | Interactive Dashboard
+PATCH for v0.1.37 (all earlier patches required).
 
-DASH-01–08: additive home dashboard, four supported market selectors, supported timeframes, 60 closed candles with EMA 9/21, nearest pivot levels if available, ATR, ML probabilities, auto-learning status, selected asset news and economic calendar, local experience stats, manual forward evaluation ranking. Existing screens stay in place. No clinic branding. No new API/key, no new persistent storage or model changes.
+Upload exactly these files to the root of the existing CANDLE-AI GitHub repo:
+ index.html
+ unified-dashboard.css
+ unified-dashboard.js
+ interactive-chart.js
+ README.txt
+Commit: feat: v0.1.38 Interactive Dashboard
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.38
+No Cloudflare / API key / storage migration needed.
 
-Use: choose market/timeframe and press load; then train ML when ready. If auto-learning is running, stop it before loading/training from Home. Home selection does not switch the running collector. Start/stop and change collector settings in its control center. The home chart is a summary, not the full interactive chart. Stock raw data still unavailable; use Live Chart for viewing.
+INT-01–08: Home chart viewport 15–180 visible closed candles (or all if fewer);
+all loaded candles (max 719) accessible via panning; anchored historical viewport
+on refresh; latest and reset controls; crosshair snaps to selected candle close;
+OHLC in USD with candle opening timestamp in Bangkok; tap/click pins, clear unpins;
+EMA9, EMA21, current support/resistance toggles; expandable in-page focus;
+pointer drag, pinch, focused-wheel zoom, focused keyboard arrows/+/-/Home/End/F/Esc.
+Touch gestures apply to chart surface only; scroll page outside chart.
+Indicator history uses full loaded data, not just viewport. Display only; no ML,
+market provider, model, journal, alert, or backup data changes. Current support/
+resistance and ML always refer to latest loaded analysis, not selected historical bar.
+Market/frame change resets viewport and pin. Panning cannot fetch older history.
 
-Safety: mismatched/demo/CSV data excluded; old market candles may display with historical label, ML hidden if stale/blocked. Accuracy excludes ties and unverified/imported records; samples can overlap. Ranking requires >=20 non-overlapping new eligible samples after saved model dates and same group; log loss is primary. No change to production model. News fetched only by explicit action using existing news loader. Market status is schedule, not confirmation of feed.
-
-Testing: Node 15 rule checks; Chromium inlined page with mocked storage/API, actual existing training and forward evaluation code, synthetic 21-record ranking fixture, market/timeframe switching, demo rejection, active lock, news routing and 3 viewport sizes. No actual live endpoint/iPad/Windows test. GOLD-TEST-01–10 remain pending; do not count as passed.
+Tests: Node viewport 15/15 + existing unified-dashboard guard tests 15/15.
+Chromium in-page mock API/storage test: load gold, train ML, pan/zoom, pointer hover,
+pin/clear OHLC, refresh retention, EMA toggles, mouse drag, keyboard, wheel,
+focus/Esc, unchanged original analysis snapshot, CDP simulated two-finger pinch,
+frame reset, no overflow at 1440/820/390px, no uncaught page errors.
+Actual iPad/Windows gestures, live gold feed, long running performance not verified.
+No claim of market prediction accuracy. All UI screenshots use synthetic API data.
+Keep GOLD-TEST-01–10 pending until tested with real data; do not count them passed.
