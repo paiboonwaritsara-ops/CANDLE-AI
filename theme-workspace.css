@@ -1,0 +1,155 @@
+/* v0.1.41: navy workspace + accessible light theme */
+:root{--bg:#080f1c;--card:#101e31;--line:#2b4059;--blue:#6edbff;--purple:#9bbdff}
+body{background:radial-gradient(ellipse at 75% 0,#12304a 0,transparent 50%),var(--bg)}
+header{background:#0c192b;border-color:#355878}.logo{background:#143452;color:#6edbff;box-shadow:0 0 20px #54c9ff25}.primary{background:linear-gradient(110deg,#145b80,#244d81);border-color:#4b95c9}.ud-home{background:#0a1526;border-color:#355877}.ud-box{background:linear-gradient(145deg,#152942,#101c30);border-color:#36526d;box-shadow:0 5px 18px #0002}.ud-assets button[aria-pressed=true]{border-color:#64d5fc;box-shadow:inset 3px 0 #64d5fc;background:#183f59}.ud-price{letter-spacing:.4px}.ud-box h3{letter-spacing:.2px}.ws-nav a[aria-current="location"],.ws-group:has(a[aria-current="location"])>summary{background:#183d59;border-color:#6bd7ff;color:#e2f7ff}#themeToggle{order:1;min-height:44px;font-size:13px;background:#19334b;border-color:#4b7595;white-space:nowrap}#udChart{border-color:#365675}.ud-grid{gap:12px}@media(min-width:1080px){.ud-grid{grid-template-columns:minmax(168px,.60fr) minmax(0,2.3fr) minmax(245px,1fr)}}
+html[data-theme="light"] body{background:radial-gradient(ellipse at 75% 0,#f2f0f8 0,transparent 42%),var(--bg);color:#1f3d8f;}
+html[data-theme="light"] .logo{background:#eeebf7;box-shadow:0 0 24px #1e355028;}
+html[data-theme="light"] .version{background:#eeebf7;color:#42129b;}
+html[data-theme="light"] .topnav a,html[data-theme="light"] .navlink{color:#354c78;background:#f0f3f8;}
+html[data-theme="light"] .topnav a:first-child{background:#ede9f6;color:#40129b;}
+html[data-theme="light"] .notice{border:1px solid #d6c7ae;background:#f1efef;color:#9b6e12;}
+html[data-theme="light"] .card{background:linear-gradient(145deg,#f0f2f8,#f1f4f9 75%);box-shadow:0 8px 26px #1e355022;}
+html[data-theme="light"] button,html[data-theme="light"] .file,html[data-theme="light"] select{border:1px solid #b3bdd1;background:#eef1f6;}
+html[data-theme="light"] .primary{background:linear-gradient(110deg,#e8e2f4,#eae7f5);border-color:#b6a4df;}
+html[data-theme="light"] canvas{background:#f2f4fa;border:1px solid #afbcd5;}
+html[data-theme="light"] .track{background:#edeff5;}
+html[data-theme="light"] .metric{background:#f1f4f9;}
+html[data-theme="light"] summary{color:#22548c;}
+html[data-theme="light"] .forecast{border-color:#b8abd9;}
+html[data-theme="light"] .hero{background:#f1f4fa;border:1px solid #b5b5cf;}
+html[data-theme="light"] .forecast h2{color:#3b129b;}
+@media(min-width:680px){}
+@media(min-width:1080px){}
+@media(min-width:1450px){}
+@media(max-width:679px){}
+html[data-theme="light"] .ohlc{background:#f1f4fa;}
+@media(max-width:400px){}
+html[data-theme="light"] .pattern-item[aria-current=true]{background:#efedf6;}
+html[data-theme="light"] .pattern-summary{background:#f1f4fa;}
+html[data-theme="light"] .sr-item{background:#f1f4fa;}
+html[data-theme="light"] .vision{border-color:#b8abd9;}
+@media(min-width:820px){}
+html[data-theme="light"] .vision-box{background:#f1f4f9;}
+html[data-theme="light"] .vision-box input[type=url],html[data-theme="light"] .vision-box input[type=password]{border:1px solid #b3bdd1;background:#eff3f9;}
+html[data-theme="light"] .vision-preview{background:#f2f5fa;border:1px dashed #b3bdd1;}
+html[data-theme="light"] .vision-warning{color:#9b6e12;}
+html[data-theme="light"] .gold-box{border:1px solid #d9caaa;background:#f2efee;}
+html[data-theme="light"] .gold-box .price{color:#9b7112;}
+html[data-theme="light"] #newsSection{border-color:#b8aed6;}
+html[data-theme="light"] .news-item{background:#f1f4f9;}
+html[data-theme="light"] .news-link{color:#12529b;}
+html[data-theme="light"] .news-topic{color:#3b129b;background:#efecf6;}
+html[data-theme="light"] .news-summary{background:#f1f4f9;}
+html[data-theme="light"] .gold-impact-grid>div{background:#f0f3f9;}
+html[data-theme="light"] .th-translated{color:#32129b;}
+html[data-theme="light"] #newsSection input[type=url]{background:#eff2f8;color:#12329b;}
+@media(max-width:600px){}
+html[data-theme="light"] .priority-tag{color:#3a129b;}
+@media(max-width:520px){}
+html[data-theme="light"] .live-host{background:#f2f4fa;}
+html[data-theme="light"] .live-host iframe{background:#f2f4fa;}
+html[data-theme="light"] .live-placeholder strong{color:#42129b;}
+html[data-theme="light"] .live-link{border:1px solid #b3bdd1;}
+@media(max-width:640px){}
+html[data-theme="light"] .cap-drop{border:1px dashed #b8c0cc;color:#3f556e;}
+html[data-theme="light"] .cap-drop.dragging{background:#ebf0f6;border-color:#6b4ec1;}
+html[data-theme="light"] .cap-paste:focus,html[data-theme="light"] .cap-drop:focus{outline:2px solid #6b4ec1;}
+@media(max-width:680px){}
+html[data-theme="light"] .exp-grid>div{background:#f0f3f9;border:1px solid #afbdd4;}
+html[data-theme="light"] #autoLearnSection .stats-source{border:1px solid #bbb2d1;background:#f1f1f7;}
+html[data-theme="light"] #autoLearnSection .stats-actions a{color:#33129b;background:#eff2f7;}
+html[data-theme="light"] #autoLearnSection #alStart:not(:disabled){background:#e8e4f4;border-color:#704ec1;color:#575757;}
+html[data-theme="light"] #autoLearnSection #alStatus{color:#9b7113;}
+html[data-theme="light"] #autoLearnSection .al-progress{background:#f0f3f9;}
+html[data-theme="light"] #autoLearnSection progress{accent-color:#37129b;}
+html[data-theme="light"] .cap-preview{background:#f2f5fa;}
+html[data-theme="light"] .cap-paste{background:#f1f4f9;}
+@media(max-width:740px){}
+html[data-theme="light"] .lv-panel canvas{border:1px solid #b6bfce;}
+html[data-theme="light"] .lv-results>div{background:#f0f3f9;border:1px solid #b2bcd1;}
+html[data-theme="light"] .lv-prices input{background:#f1f3f9;color:#4b5362;border:1px solid #b6c0ce;}
+@media(max-width:650px){}
+html[data-theme="light"] .ocr-panel canvas{border:1px solid #b6bfce;}
+html[data-theme="light"] .ocr-panel input:not([type=checkbox]),html[data-theme="light"] .ocr-panel textarea,html[data-theme="light"] .ocr-panel select{background:#f0f3f9;border:1px solid #b6bfce;}
+html[data-theme="light"] .ocr-panel progress{accent-color:#35129b;}
+html[data-theme="light"] .ocr-review{border:1px solid #b6bfce;}
+@media(max-width:600px){}
+html[data-theme="light"] .eco-next{background:linear-gradient(115deg,#f0eff6,#f0f4f9);border:1px solid #bbb2d2;}
+html[data-theme="light"] .eco-item{background:#f0f3f9;}
+html[data-theme="light"] .eco-mini{border:1px solid #b4bcd0;}
+html[data-theme="light"] .sum-grid>div,html[data-theme="light"] .sum-entry{border:1px solid #b2bdd1;background:#f0f3f9;}
+@media(max-width:700px){}
+html[data-theme="light"] #integratedSection .int-box{background:#f1f4f9;}
+html[data-theme="light"] #integratedSection .int-overview{border:1px solid #b7acd8;background:#f1f1f8;}
+@media(max-width:650px){}
+html[data-theme="light"] #statsSection .stats-grid>div,html[data-theme="light"] .stats-record{background:#f1f4f9;}
+html[data-theme="light"] #statsSection .stats-source{border:1px solid #bbb2d1;background:#f1f1f7;}
+html[data-theme="light"] .risk-grid article,html[data-theme="light"] .risk-block{background:#f0f3f9;border:1px solid #b2bcd1;}
+@media(max-width:650px){}
+html[data-theme="light"] #advChart svg{background:#f1f4fa;}
+html[data-theme="light"] .adv-table th,html[data-theme="light"] .adv-table td{border-bottom:1px solid #b2bfd1;}
+html[data-theme="light"] .adv-table th{color:#2f129b;}
+html[data-theme="light"] #modelSection .mm-card{background:#f0f3f9;}
+html[data-theme="light"] #goldDashboard{border-color:#d1c7b2;background:linear-gradient(145deg,#eff2f8,#f1f4f9);}
+html[data-theme="light"] .gd-box{border:1px solid #b1bed3;background:#f0f4f9;}
+html[data-theme="light"] .gd-box h3{color:#13499a;}
+html[data-theme="light"] .gd-chart{background:#f2f4fa;border:1px solid #adbed7;}
+html[data-theme="light"] .gd-metrics div{background:#eef2f8;}
+html[data-theme="light"] .gd-news p{border-top:1px solid #b0bed4;}
+@media(max-width:900px){}
+@media(max-width:560px){}
+html[data-theme="light"] header{background:#f1f4f9;box-shadow:0 8px 24px #1e355044;}
+html[data-theme="light"] .ws-nav>a,html[data-theme="light"] .ws-group>summary{border:1px solid #b1bdd2;background:#eef2f8;color:#214c8d;}
+html[data-theme="light"] .ws-nav>a:first-child{background:#eef2f8;color:#214c8d;}
+html[data-theme="light"] .ws-nav a[aria-current="location"],html[data-theme="light"] .ws-group:has(a[aria-current="location"])>summary{background:#edebf6;border-color:#6a4ec1;color:#3e129b;}
+html[data-theme="light"] .ws-icon{color:#30129b;}
+html[data-theme="light"] .ws-group[open]>summary{background:#efedf5;}
+html[data-theme="light"] .ws-menu{background:#f0f3f9;border:1px solid #b6bfcd;box-shadow:0 14px 32px #1e355099;}
+html[data-theme="light"] .ws-nav .ws-menu a{background:#edf1f7;}
+html[data-theme="light"] .ws-nav .ws-menu a:hover,html[data-theme="light"] .ws-nav>a:hover,html[data-theme="light"] .ws-group>summary:hover{background:#efedf5;}
+html[data-theme="light"] .ws-chart-head button,html[data-theme="light"] #wsGoldFocus{border-color:#b8aed6;background:#efedf6;}
+html[data-theme="light"] .ws-chart-head button[aria-pressed=true],html[data-theme="light"] #wsGoldFocus[aria-pressed=true]{background:#e8e3f4;border-color:#6d4ec1;}
+@media(min-width:1080px){}
+@media(min-width:1450px){}
+@media(min-width:680px) and (max-width:1079px){}
+@media(max-width:679px){}
+html[data-theme="light"] .ud-home{background:#f0f4f9;border-color:#afbdd5;}
+html[data-theme="light"] .ud-box{background:#eff3f9;border:1px solid #b0bed3;}
+html[data-theme="light"] .ud-box h3{color:#12459b;}
+html[data-theme="light"] .ud-box a{color:#12479b;}
+html[data-theme="light"] .ud-assets button{background:#edf2f8;border-color:#aebfd6;}
+html[data-theme="light"] .ud-assets button[aria-pressed=true]{background:#e9eef6;border-color:#4e82c1;box-shadow:inset 3px 0 #1e355018;}
+html[data-theme="light"] .ud-assets small{color:#41516d;}
+html[data-theme="light"] .ud-price{color:#12449b;}
+html[data-theme="light"] .ud-metrics>div{background:#f0f3f9;border:1px solid #afbdd5;}
+html[data-theme="light"] .ud-metrics span{color:#41516d;}
+html[data-theme="light"] .ud-prob i{background:#ecf0f6;}
+html[data-theme="light"] .ud-prob b{background:#36e0a0;}
+html[data-theme="light"] .ud-prob #udDownBar{background:#ff728a;}
+html[data-theme="light"] .ud-prob #udFlatBar{background:#f4ce78;}
+html[data-theme="light"] #udChart{background:#f1f4fa;border:1px solid #adbed7;}
+html[data-theme="light"] #udNewsList p{border-top:1px solid #b0bed4;}
+@media(max-width:1079px){}
+@media(max-width:679px){}
+html[data-theme="light"] .ud-chart-options input{accent-color:#31129b;}
+html[data-theme="light"] #udChart:focus-visible{outline:2px solid #4e7ac1;}
+html[data-theme="light"] .ud-ohlc{background:#f0f3f9;border:1px solid #afbdd5;}
+html[data-theme="light"] .ud-ohlc-grid>div{color:#41516d;}
+html[data-theme="light"] .ud-ohlc-grid strong{color:#124f9b;}
+@media(max-width:679px){}
+html[data-theme="light"] .ct-panel{background:#f0f3f9;border:1px solid #afbed5;}
+html[data-theme="light"] .ct-panel h3{color:#12459b;}
+html[data-theme="light"] .ct-panel label{color:#41516d;}
+html[data-theme="light"] .ct-check input{accent-color:#31129b;}
+html[data-theme="light"] .ct-library #ctDelete{border-color:#d0b4bf;}
+html[data-theme="light"] #udChart.ct-drawing{outline:1px solid #6d4ec1;}
+html[data-theme="light"] .ms-sections article{background:#f0f3f9;border:1px solid #afbdd5;}
+html[data-theme="light"] .ms-sections h4{color:#23498b;}
+html[data-theme="light"] .ms-panel textarea{background:#f0f3f9;color:#13449b;border:1px solid #b2bfd1;}
+html[data-theme="light"] .ms-panel summary{color:#12439b;}
+@media(max-width:679px){}
+html[data-theme="light"]{color-scheme:light;--bg:#eef3f9;--card:#fff;--line:#c7d4e2;--muted:#475a72;--green:#087b50;--red:#b82b48;--yellow:#856007;--blue:#125d91;--purple:#394f9b}
+html[data-theme="light"] body{color:#172b42;background:radial-gradient(ellipse at 75% 0,#dcecf9 0,transparent 55%),var(--bg)}
+html[data-theme="light"] header,html[data-theme="light"] .ud-home{background:#f4f8fd;border-color:#b9ccdf}html[data-theme="light"] .card,html[data-theme="light"] .ud-box{background:linear-gradient(145deg,#fff,#f5f8fc);border-color:#c1d0df;box-shadow:0 4px 14px #294a6b0d}html[data-theme="light"] button,html[data-theme="light"] select,html[data-theme="light"] .file{color:#223952}html[data-theme="light"] .primary{background:linear-gradient(110deg,#d1e9f8,#dce5fb);border-color:#81a7cf;color:#16436b}html[data-theme="light"] #themeToggle{background:#e4eef9;border-color:#97b1cc;color:#254765}html[data-theme="light"] .ud-assets button[aria-pressed=true]{background:#dceefa;border-color:#4583b0;box-shadow:inset 3px 0 #277db2}html[data-theme="light"] .ud-price{color:#16334d}html[data-theme="light"] .ud-box h3{color:#254765}html[data-theme="light"] .ws-nav a[aria-current="location"],html[data-theme="light"] .ws-group:has(a[aria-current="location"])>summary{background:#dceefa;color:#17466b;border-color:#619bc6}
+/* Existing raster charts use a dark palette. Invert luminance while preserving hue; never affect imported screenshots. */
+html[data-theme="light"] canvas:not(#lvCanvas):not(#ocrCanvas),html[data-theme="light"] #udChart,html[data-theme="light"] .gd-chart{filter:invert(1) hue-rotate(180deg);background:#0b1322}html[data-theme="light"] [style*="color:#36e0a0"]{color:var(--green)!important}html[data-theme="light"] [style*="color:#75baff"]{color:var(--blue)!important}html[data-theme="light"] [style*="color:#b397ff"]{color:var(--purple)!important}html[data-theme="light"] [style*="color:#f4ce78"]{color:var(--yellow)!important}

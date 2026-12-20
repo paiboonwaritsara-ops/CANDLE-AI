@@ -41,5 +41,5 @@ function draw(){const key=$('intAsset').value,a=root.CandleRiskSnapshot?.(),now=
  text('riskEco',r.relevant.length?r.relevant.map(e=>`${e.title} • ${stamp(Date.parse(e.at))} น. (${e.delta<0?'พ้นกำหนดตามตาราง':e.delta<=2*H?'ภายใน 2 ชม.':'ภายใน 24 ชม.'})`).join(' | '):'ไม่มีเหตุการณ์ในช่วง −1 ถึง +24 ชม. จากตารางที่มี');
  $('riskAlerts').replaceChildren(...r.alerts.map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));if(!r.alerts.length){let li=document.createElement('li');li.textContent='ไม่พบคำเตือนตามเกณฑ์ที่ตรวจได้ ไม่ได้หมายถึงไม่มีความเสี่ยง';$('riskAlerts').append(li);}
  text('riskTime','ตรวจ ณ '+stamp(now)+' • ไม่เรียก API เพิ่ม');}
- $('riskRefresh').onclick=draw;$('riskChart').onclick=()=> $('intChart').click();$('riskCalendar').onclick=()=> $('ecoNav').click();$('intAsset').addEventListener('change',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});setInterval(()=>{if(!document.hidden)draw()},3000);draw();
+ $('riskRefresh').onclick=draw;$('riskChart').onclick=()=> $('intChart').click();$('riskCalendar').onclick=()=> $('ecoNav').click();$('intAsset').addEventListener('change',draw);document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});root.CandlePerformance.watch('riskSection',draw,3000);draw();
 })(typeof globalThis!=='undefined'?globalThis:this);
