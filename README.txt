@@ -1,5 +1,12 @@
-CANDLE AI | v0.1.35 Desktop Workspace
-PATCH: apply on top of v0.1.34. Upload index.html, desktop-workspace.css, desktop-workspace.js, README.txt at repository root.
-UI-01–08: desktop sticky grouped navigation; retain 20 original links and all 584 existing element IDs; chart workspace immediately below gold overview; wider desktop grid; reversible focus mode on analysis chart and gold mini chart; existing keyboard shortcuts plus F/Escape for focus; responsive layout for desktop/tablet/mobile. Chart focus moves data/capture controls below the chart temporarily and restores their position on exit; no browser fullscreen request. No change to data providers, storage, model formulas, or existing feature JS. No clinic branding.
-Checks: Node syntax; static ID and link preservation; Chromium mocked XAUS load/ML, menu exclusive open and Escape, live panel open/close (not external widget), gold focus, chart focus F/Escape, navigation restores hidden panels, no document/menu horizontal overflow at 1440/820/390, no page errors. Not real iPad/Windows, no live API validation. Gold live checklist remains pending.
-Commit: feat: v0.1.35 Desktop Workspace
+CANDLE AI v0.1.36 | Complete Backup & Migration
+PATCH requires full v0.1.35 installed. Upload index.html, complete-backup.js, README.txt.
+Commit: feat: v0.1.36 Complete Backup & Migration
+
+เมนู สำรองข้อมูล: ตรวจคลังปัจจุบัน > สำรองข้อมูลทั้งหมด JSON > เก็บไฟล์ส่วนตัว > เปิด CANDLE AI รุ่นเดียวกันในเครื่องใหม่ > เลือกไฟล์ > ตรวจรายการ > เลือกกู้คืนการตั้งค่าหากต้องการ > ยืนยันกู้คืนและเปิดหน้าใหม่
+หยุดเรียนรู้อัตโนมัติและรีเฟรชก่อนกู้คืน ปิดแท็บอื่น แนะนำสำรองข้อมูลปลายทางก่อนเสมอ
+กู้คืนเฉพาะคลังว่าง/ไม่มีข้อมูล ข้ามคลังเดิมที่มีข้อมูลต่างกัน ไม่รวมคลังอัตโนมัติ ไม่ลบคลังเดิม
+ข้อมูลประสบการณ์จากไฟล์ติด imported และไม่นำไปฝึกตามเกณฑ์เดิม โมเดลที่นำเข้าต้องทดสอบใหม่ ไม่เปิดใช้ตัวเลือกโมเดลเดิมโดยอัตโนมัติ
+ไฟล์ JSON ไม่เข้ารหัส ขนาดสูงสุด 8 MiB ไม่รวม Token, URL Worker, consent, กราฟใน RAM หรือการเปิดระบบอัตโนมัติ
+ข่าวและคำแปลยังเป็นไปตามอายุข้อมูลเดิมในแอป พื้นที่ localStorage ขึ้นอยู่กับเบราว์เซอร์
+ทดสอบ Node 14 กรณี และ Chromium ขนาด 1440/820/390 ด้วยข้อมูลและ localStorage จำลอง; ทดสอบส่งออก JSON, preview, คลังขัดแย้ง, กู้คืนค่าหน้าจอจากการจำลองเปิดหน้าใหม่ ไม่ได้ทดสอบ migration จริงบน iPad/Windows หรือเว็บ GitHub Pages
+รายการทดลองทองคำจริง 10 ข้อยังไม่ผ่านการตรวจรับ
