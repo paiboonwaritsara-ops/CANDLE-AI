@@ -1,21 +1,15 @@
-CANDLE AI v0.1.19f | CAP-10 Local OCR & Chart Recognition
-Base: v0.1.19e (ผ่านตรวจรับโดยผู้ใช้)
-PATCH: index.html, chart-ocr.js, README.txt เท่านั้น
-อัปโหลดทั้งสามไฟล์ทับ root บน GitHub โดยเก็บไฟล์เดิมทั้งหมด
-Commit: feat: CAP-10 Local OCR & Chart Recognition v0.1.19f
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.19f
-ไม่แก้ Cloudflare ไม่ต้องใช้ API Key หรือ Token สำหรับ OCR
+CANDLE AI v0.1.20 | Real-Time WebSocket Streaming & Market Clock
+PATCH from v0.1.19f. Upload only index.html and market-stream.js (README.txt optional project notes). Retain all existing files. No Cloudflare changes, no paid API, no API Key.
 
-วิธีทดสอบ
-1. เปิดกราฟ TradingView แล้วแคปภาพ หรือใช้กราฟ CANDLE AI เอง
-2. เลือกไฟล์ภาพเข้าหน้าวิเคราะห์ เลื่อนลงถึง อ่านราคาและชื่อจากภาพ (OCR)
-3. กดเลือกหัวกราฟ ลากกรอบสีม่วงครอบเฉพาะชื่อและกรอบเวลา
-4. ติ๊กอนุญาตดาวน์โหลดไลบรารีและโมเดล กดอ่านข้อความในกรอบ
-5. ตรวจข้อความต้นฉบับ คะแนน OCR และแก้ข้อมูลที่เสนอได้
-6. กดเลือกแกนราคา ลากกรอบเฉพาะตัวเลขราคา อ่านอีกครั้ง
-7. หากต้องการส่งสเกลไป VIS ให้กรอกตัวเลขที่ตรงกับขอบบน/ล่างของกรอบสีเหลืองจริง ทั้งสองค่า ต้องเป็นสเกลเชิงเส้นเท่านั้น
-8. ติ๊กตรวจเทียบกับภาพ กดยืนยันข้อมูลอ้างอิง หลังวิเคราะห์ VIS แล้วกดส่งสเกลไปช่องวิเคราะห์ภาพ แล้วกดคำนวณขอบเขตใน VIS เอง
-9. เปลี่ยนภาพแล้วตรวจว่าผล OCR เดิมล้างออก
+1. Open Market Live, choose BTC/ETH/SOL and timeframe, scroll below TradingView to Streaming. Start Streaming. Kraken public wss://ws.kraken.com/v2 OHLC updates on trade events; no guarantee every second. Stop when finished. Connection retry 5–60 seconds; hidden tab stops and requires manual restart.
+2. Optional: before starting, check the box to refresh the original analysis chart via existing REST loader. This explicitly changes analysis selection to matching crypto and interval. First active candle and later new intervals trigger closed-only REST refresh (not ML retraining). Current open candle is preview only. No synthetic missing candles. If source changes the automatic analysis refresh is disabled. The original REST refresh remains available.
+3. Market clock: Nasdaq regular session 09:30–16:00 New York; holiday/early close calendar 2026–2027. Excludes global/extended sessions, unscheduled halts. OANDA gold regular session 18:05–16:59 New York, Fri/Sat/weekend and daily break; includes special closure Dec 24 13:44 and Dec 25 2026 only, other holiday exceptions NOT guaranteed. Check broker calendar. Thai display uses Asia/Bangkok, DST conversion uses America/New_York. Crypto 24/7 according to schedule, maintenance possible. Schedule does NOT confirm feed availability. Stock/gold streaming raw feed not added; TradingView and existing XAUS remain available.
+4. Test: gold/stock schedule, weekend countdown, BTC stream, open candle preview, STOP, ETH/SOL selection, reconnect, optionally closed-only refresh. Verify existing capture/OCR/news. Actual external WebSocket and iPad/Windows not verified.
 
-ข้อจำกัด: Tesseract.js 6.0.1 โหลดแบบ on demand จาก jsDelivr และดาวน์โหลด worker/core/model ตามการตั้งค่าของไลบรารี; ไม่มีการส่งภาพไป API ในโค้ดนี้ ไม่รับประกันใช้ออฟไลน์ครั้งแรก อ่านอังกฤษและตัวเลขเท่านั้น ตัวเลขอาจอ่านผิด ไม่สร้าง OHLCV หรือเปอร์เซ็นต์คาดการณ์จากภาพ กฎวิเคราะห์พิกเซลเดิมไม่เปลี่ยน รุ่นนี้ไม่ได้ปรับความแม่นยำในการตรวจแท่งเทียนหรือแก้คลิปบอร์ด iPad
-การทดสอบ: Node syntax, parser assertions 10/10; Chromium โหลด HTML และสคริปต์จากไฟล์ฐานที่ประกอบในเครื่อง พร้อมจำลองผล OCR (ไม่ใช่ Tesseract จริง), ตรวจการนำเข้าภาพ, การยืนยันสเกล, การล้าง, ข้อผิดพลาดและ layout 390/820/1440 px. ไม่พบ pageerror ในชุดทดสอบ. CDN และการเปิดเว็บไซต์จริงถูกจำกัด จึงยังต้องทดสอบ OCR จริงบน iPad/Windows หลัง Deploy. รูปตัวอย่างใช้กราฟและผล OCR จำลอง.
+Sources:
+https://docs.kraken.com/api/docs/websocket-v2/ohlc/
+https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
+https://www.oanda.com/uk-en/trading/hours-of-operation/
+https://www.oanda.com/sg-en/trading/holiday-trading-hours/
+
+Tested: Node syntax and 16 calendar/parser cases; Chromium with inlined local scripts and mocked WebSocket and REST: BTC subscription, same-candle update isolated from closed-only chart, stop, gold/stock disabled streaming, ETH subscribe, reconnect scheduling, mobile overflow check. Actual network and page deployment unverified. No change to OCR/ML/news scripts. Educational use only.
