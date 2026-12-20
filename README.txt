@@ -1,15 +1,18 @@
-CANDLE AI v0.1.20 | Real-Time WebSocket Streaming & Market Clock
-PATCH from v0.1.19f. Upload only index.html and market-stream.js (README.txt optional project notes). Retain all existing files. No Cloudflare changes, no paid API, no API Key.
+CANDLE AI v0.1.21 — ECO-01–08 Economic Calendar Intelligence
+ฐาน v0.1.20 ที่ผู้ใช้ตรวจรับแล้ว
+อัปโหลด index.html, economic-calendar.js, README.txt ทับที่ root ของ GitHub CANDLE-AI โดยไม่ลบไฟล์อื่น
+Commit: feat: v0.1.21 Economic Calendar Intelligence
+ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.21
+ไม่ต้องแก้ Cloudflare ไม่ใช้ API Key เพิ่ม
 
-1. Open Market Live, choose BTC/ETH/SOL and timeframe, scroll below TradingView to Streaming. Start Streaming. Kraken public wss://ws.kraken.com/v2 OHLC updates on trade events; no guarantee every second. Stop when finished. Connection retry 5–60 seconds; hidden tab stops and requires manual restart.
-2. Optional: before starting, check the box to refresh the original analysis chart via existing REST loader. This explicitly changes analysis selection to matching crypto and interval. First active candle and later new intervals trigger closed-only REST refresh (not ML retraining). Current open candle is preview only. No synthetic missing candles. If source changes the automatic analysis refresh is disabled. The original REST refresh remains available.
-3. Market clock: Nasdaq regular session 09:30–16:00 New York; holiday/early close calendar 2026–2027. Excludes global/extended sessions, unscheduled halts. OANDA gold regular session 18:05–16:59 New York, Fri/Sat/weekend and daily break; includes special closure Dec 24 13:44 and Dec 25 2026 only, other holiday exceptions NOT guaranteed. Check broker calendar. Thai display uses Asia/Bangkok, DST conversion uses America/New_York. Crypto 24/7 according to schedule, maintenance possible. Schedule does NOT confirm feed availability. Stock/gold streaming raw feed not added; TradingView and existing XAUS remain available.
-4. Test: gold/stock schedule, weekend countdown, BTC stream, open candle preview, STOP, ETH/SOL selection, reconnect, optionally closed-only refresh. Verify existing capture/OCR/news. Actual external WebSocket and iPad/Windows not verified.
+เพิ่มกำหนดการ 33 รายการ: CPI 12, Employment Situation/NFP 12, FOMC decision 7, FOMC strategy 1 (26–27 ต.ค. 2027 ไม่ใช่มติ), FOMC minutes 1 (30 ธ.ค. 2026 ET)
+ตรวจแหล่ง 20 ธ.ค. 2026. ตารางเป็น snapshot ไม่อัปเดตอัตโนมัติ. FOMC 14:00 ET เป็นเวลาประกาศปกติที่คาดไว้. วันและเวลาอาจเปลี่ยน โปรดตรวจต้นทางก่อนใช้งาน. ไม่มีตัวเลข actual/forecast และไม่ยืนยันผลประกาศ. ไม่เปลี่ยนเปอร์เซ็นต์ ML หรือกราฟ.
+แหล่ง:
+https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
+https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+https://www.federalreserve.gov/newsevents/2026-december.htm
+https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm (เวลา 14:00 ET ตามกำหนดปกติ; ดูประกาศรายครั้ง)
+https://www.bls.gov/schedule/news_release/cpi.htm
+https://www.bls.gov/schedule/news_release/empsit.htm
 
-Sources:
-https://docs.kraken.com/api/docs/websocket-v2/ohlc/
-https://www.nasdaq.com/market-activity/stock-market-holiday-schedule
-https://www.oanda.com/uk-en/trading/hours-of-operation/
-https://www.oanda.com/sg-en/trading/holiday-trading-hours/
-
-Tested: Node syntax and 16 calendar/parser cases; Chromium with inlined local scripts and mocked WebSocket and REST: BTC subscription, same-candle update isolated from closed-only chart, stop, gold/stock disabled streaming, ETH subscribe, reconnect scheduling, mobile overflow check. Actual network and page deployment unverified. No change to OCR/ML/news scripts. Educational use only.
+ทดสอบ: Node syntax และ 12 assertions ผ่าน. Chromium inline scripts (HTTP localhost ถูกจำกัด) ทดสอบตัวกรอง 7/30 วัน/ทั้งหมด, เปิดกลับกราฟทองคำ, แสดงกำหนดการถัดไป และความกว้าง 390/820/1440 ผ่าน; ไม่มี pageerror ในชุดทดสอบ. รูปตัวอย่างใช้เวลาอ้างอิง 20 ธ.ค. 2026 10:00 ICT. ยังไม่ได้ทดสอบ Safari/Windows จริง, การ deploy, การเชื่อมต่อภายนอก.
