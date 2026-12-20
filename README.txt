@@ -1,18 +1,24 @@
-CANDLE AI v0.1.29 | EXP-01–08 ML Experience Database
-ต้องติดตั้ง v0.1.28 ครบก่อน อัปโหลดไฟล์ 4 รายการที่ root ของ repo:
-index.html, prediction-stats.js, ml-experience.js, README.txt
-Commit: feat: v0.1.29 ML Experience Database
-ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.29
-ไม่ต้องแก้ Cloudflare หรือใช้ API เพิ่ม
+CANDLE AI v0.1.30 — Experience-Based Machine Learning
+PATCH สำหรับ v0.1.29 เท่านั้น: index.html, experience-train.js, README.txt
+อัปโหลดทับ index.html และเพิ่ม experience-train.js ที่ root ของ repo; อย่าลบไฟล์เดิม
+Commit: feat: v0.1.30 Experience-Based Machine Learning
+ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.30
+ไม่ต้องแก้ Worker หรือ API key
 
-1. โหลดข้อมูลตลาดจริงที่รองรับ (XAUS / Kraken) และฝึก ML เดิมให้เสร็จ
-2. เปิดคลังประสบการณ์ ML กดเก็บประสบการณ์ หรือกดเก็บสถิติ ML เดิม (จะลองเก็บประสบการณ์ด้วย)
-3. เมื่อถึงเวลาที่ระบุ ให้โหลดกราฟตลาดจากคู่ แหล่งข้อมูล และกรอบเวลาเดิม แล้วตรวจผลตลาดจริง
-4. สำรอง JSON ก่อนย้ายเครื่อง และนำเข้าที่เครื่องใหม่; ข้อมูลนำเข้าไม่ถือว่ารับรองแหล่งที่มา
-5. เก็บใน localStorage แยกจากสถิติและโมเดลเดิม สูงสุด 500 รายการ; สำรองก่อนล้างข้อมูล ใช้แท็บเดียว
+วิธีใช้: บันทึกประสบการณ์จากตลาดจริงตามเดิม ตรวจผลแท่งปิดหลังถึงเป้าหมาย
+เปิดเมนู เรียนรู้จากประสบการณ์ เลือกกลุ่มเดียวกัน กดตรวจความพร้อม แล้วฝึกเมื่อเปิดปุ่มได้
+ต้องมีตัวอย่างฝึก >=60, ตรวจสอบ >=20, ทดสอบ >=20 และแต่ละทิศในชุดฝึก >=5
+แบ่งตามเวลา 60/20/20 ก่อนคัดข้อมูลที่ตรวจผลล่าช้า ตัดช่วงเป้าหมายทับซ้อนก่อนแบ่ง
+ใช้เฉพาะรายการ origin=local ที่มีผลตรวจสอบแล้ว ผ่าน schema เดิม; ไม่ใช่การรับรองที่มาจากบุคคลภายนอก
+ไม่ใช้ข้อมูลจำลองหรือไฟล์นำเข้าในการฝึกจริง; ไม่เติมตัวอย่างปลอมเมื่อข้อมูลไม่พอ
+ทดลอง multinomial logistic regression 3 ค่า lambda และ reference lambda .025 ฝึกจากชุดเดียวกัน
+เลือกจาก validation log loss เท่านั้น; ประเมิน Accuracy / multiclass Brier / Log loss บน test เดียวกัน
+ผลคำทำนายเดิมที่บันทึกเป็น comparator เพิ่มเติม ไม่ใช่โมเดลที่ฝึกด้วยชุดเดียวกัน; เสมอนับว่าไม่ถูกในตารางเปรียบเทียบ
+เก็บโมเดลแยก key candle.ml.experience.models.v1 สูงสุด 6 ชุด; ส่งออก JSON; ยังนำเข้ากลับไม่ได้
+ไม่แตะโมเดลหลัก/สถิติ/คลังประสบการณ์เดิม ใช้แท็บเดียวและสำรองข้อมูลเป็นระยะ
+การทดสอบซ้ำบน test เดิมไม่ใช่การยืนยันอิสระ; การเลือกบันทึกตัวอย่างเองอาจมี selection bias
+ผลย้อนหลังไม่รับประกันทำนายตลาดจริงหรือกำไร; ยังไม่ทำ retraining อัตโนมัติ
 
-บันทึก 18 ตัวแปรเดิมของ CandleML พร้อมตัวชี้วัดเพิ่มเติม ณ เวลาคาดการณ์ (ATR ไม่ใช่หนึ่งใน 18 ตัวแปรเดิม)
-เก็บผลเป้าหมายหลังเวลาเท่านั้น หากแท่งอ้างอิงไม่ตรงหรือข้อมูลขาดจะไม่ใช้แท่งใกล้เคียงแทน
-ยังไม่ฝึกจากคลัง ยังไม่เปลี่ยนโมเดลหลัก ไม่สร้างข้อมูลย้อนหลังจากสถิติเก่า ไม่บันทึก demo/CSV
-ผลในไฟล์สำรองเป็นข้อมูลที่ยังต้องตรวจสอบก่อนใช้ฝึกจริง
-ทดสอบ Node 20 เงื่อนไขและ Chromium แบบฉีดสคริปต์จากไฟล์และจำลอง localStorage/ข้อมูลตลาด; ยังไม่ได้ยืนยันตลาดจริงและ iPad/Windows จริง
+QA: Node 18 assertions (valid schema, imported/pending exclusion, duplicate/malformed rejection, group, split, overlap, late labels, class minimum, fit, metrics, test feature/label change leaves weights unchanged, recorded baseline, no mutation).
+Chromium 1440/820/390: โหลด HTML และ JS ภายในเครื่องพร้อม storage shim และ fixture 150 records; ทดสอบฝึก/ตาราง/บันทึก/กันซ้ำ/ดาวน์โหลด JSON/กล่องล้น. 0 page errors.
+สภาพแวดล้อมบล็อก navigation; ไม่ได้ทดสอบตลาดจริงหรือ storage จริงบน iPad/Windows. ภาพหน้าจอใช้ข้อมูลประดิษฐ์สำหรับทดสอบเท่านั้น
