@@ -1,6 +1,5 @@
-CANDLE AI v0.1.33 | ML Readiness & Notification Center
-Base: complete v0.1.32. Upload index.html, ml-alerts.js, README.txt to repository root.
-Adds local foreground status and transition history, readiness using existing training/selection rules, capacity at 90%/100%, market feed status, enable/disable and clear history. No additional API, no production model changes. Existing stores are read-only; new key candle.ml.alerts.v1. History max 80. Re-enabling logs currently active conditions. No push or background operation. Model-pass alert is per group, not proof of performance. Market warning includes scheduled closure. Check single tab.
-Commit: feat: v0.1.33 ML Readiness & Notification Center
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.33
-Gold real-market acceptance remains pending (GOLD-TEST-01–10).
+CANDLE AI | v0.1.34 Gold Intelligence Dashboard
+PATCH: apply on top of v0.1.33; upload index.html, gold-dashboard.js, README.txt at repo root.
+GOLD-01–08: read-only gold overview with last 60 closed candles, EMA 9/21, pivot zones, ML, ATR, schedule, auto-learning status, local experience statistics, headline summary and economic calendar. Explicit load buttons reuse existing loaders. No new external API, no changes to models or storage keys. Gold price here is last candle close, not spot quote. Historical gold may remain visible with stale label; ML and ATR withheld when feed not ready. Stats restricted to local validated gold experience, same frame/horizon/threshold; not independently audited and may overlap. Dashboard cannot load a new chart while auto-learning is active. News reflects selected gold news snapshot only; load gold news explicitly. No background learning or new model promotion.
+Checks: 15 Node rules; Chromium mocked XAUS 719 closed bars, ML train, frame isolation, demo rejection, 1440/820/390 widths, no page errors. No live market or real iPad checks. Gold live checklist remains pending. No Bowin Smile branding added.
+Commit: feat: v0.1.34 Gold Intelligence Dashboard
