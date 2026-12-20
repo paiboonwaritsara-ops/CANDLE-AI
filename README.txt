@@ -1,10 +1,6 @@
-CANDLE AI v0.1.23a | ML Prediction Statistics Journal
-ฐาน v0.1.23 (ต้องติดตั้งไฟล์เดิมครบ)
-อัปโหลด index.html, app.js, prediction-stats.js, README.txt ทับ/เพิ่มที่ root ของ GitHub repository โดยไม่ลบไฟล์อื่น
-Commit: feat: v0.1.23a ML Prediction Statistics Journal
-ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.23a
-ไม่ต้องแก้ Cloudflare / API key
-
-วิธีใช้: โหลดข้อมูลตลาดจริงในกราฟวิเคราะห์ (XAUS/Kraken), เลือกกรอบเวลาและระยะคาดการณ์, ฝึก ML, กดเก็บสถิติ ML ในหน้าวิเคราะห์รวมหรือหน้าสถิติ. เมื่อถึงเวลาเป้าหมาย โหลดกราฟคู่และกรอบเวลาเดิม แล้วกดตรวจผล. ระบบตรวจจากแท่งปิดเดิมและแท่งเป้าหมายที่ตรงเวลาเท่านั้น ถ้าขาดข้อมูลหรือราคาเดิมถูกแก้ไข จะระบุว่าตรวจไม่ได้. ไม่ใช้ข้อมูลจำลอง/CSV/ภาพ TradingView. ผล ML ยังไม่ผ่านการยืนยันความแม่นยำอนาคต. แยกกลุ่มตามคู่ราคา แหล่ง กรอบเวลา ระยะ เกณฑ์ และโมเดล. ไม่คิดรายการรอตรวจ ผลเสมอ หรือผลตรวจไม่ได้ในความแม่นยำ. ไม่บันทึกโมเดลหรือฝึกใหม่อัตโนมัติ. จำกัด 500 รายการใน localStorage, ควรเปิดใช้งานเพียงแท็บเดียวเพื่อหลีกเลี่ยงการเขียนทับกัน. ส่งออก CSV ก่อนล้างข้อมูลหรือย้ายเครื่อง (ยังไม่มีนำเข้า).
-
-ตรวจด้วย Node (ตรรกะบันทึก/ตัดสิน) และ Chromium พร้อมข้อมูลราคาจำลองและ localStorage จำลอง: ป้องกัน demo, ฝึก ML และบันทึก, ป้องกันซ้ำ, ตรวจผลอนาคตแบบจำลอง, หน้าจอ 390/820/1440 px, ไม่มี pageerror. ยังไม่ทดสอบตลาดจริง Safari iPad Windows การคงข้อมูลข้ามเปิดเว็บ หรือการดาวน์โหลด CSV จริง.
+CANDLE AI v0.1.24 | Intelligent Risk Analysis
+Base: v0.1.23a installed. Upload index.html, app.js, risk-analysis.js, README.txt only. Keep all other files.
+Commit: feat: v0.1.24 Intelligent Risk Analysis
+Open https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.24
+No Cloudflare changes, paid API or keys.
+Choose asset in integrated analysis, load matching market data, open risk section. Wilder ATR14 from continuous closed candles; normalized ATR as percentage of close; rank relative to up to 100 preceding ATR percentages, at least 30. Unusual range >=3x prior ATR. Calendar warning -1 to +24 hours; nearer within 2 hours. No combined risk probability, no changes to forecasts or ML journal. Stock OHLC not available. Real market and Safari/Windows testing pending.

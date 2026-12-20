@@ -67,3 +67,6 @@ window.CandleAnalysisSnapshot=()=>({mode:isDemo?'demo':liveMode?'market':'csv',p
 
 /* Read-only journal context. No change to model or forecast. */
 window.CandleJournalSnapshot=()=>{const a=window.CandleAnalysisSnapshot();return {...a,interval:liveMode?activeMarket.interval:null,close:rows.at(-1).close,candles:liveMode?rows.map(r=>({time:r.time,close:r.close})):[]};};
+
+/* RISK: copy closed OHLC only; never mutate the forecast or journal. */
+window.CandleRiskSnapshot=()=>({...window.CandleAnalysisSnapshot(),interval:liveMode?activeMarket.interval:null,candles:liveMode?rows.slice(-719).map(({time,open,high,low,close})=>({time,open,high,low,close})):[]});
