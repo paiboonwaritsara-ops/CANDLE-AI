@@ -1,6 +1,5 @@
-CANDLE AI v0.1.42 | Final UI Polish
-Requires complete v0.1.41. Upload all four files to repository root.
-Files: index.html, final-workspace.css, final-workspace.js, README.txt.
-Commit: feat: v0.1.42 Final UI Polish
-New: Desktop navigation on the left (viewport >=1200 CSS px), market selector across the top, chart center and ML/auto-learning/news at the right. Below 1200 px navigation remains above the dashboard and right panels move below the chart. Saved drawings library collapses; it opens when a new annotation is selected. Both existing themes and original navigation links are retained. All model and data scripts unchanged. No new API calls, cloud changes or storage keys.
-Tests: Chromium inline page with simulated storage and API responses. Theme switch/persistence, gold load, ML fallback equivalence, offscreen skip counters, navigation expansion and link, chart focus and restoration, zoom and manual annotation create/delete, preservation of analysis snapshot. No horizontal document overflow at 1440, 1280, 1180, 820, 390 widths in dark/light. No page errors in test. All 677 original element IDs and 22 navigation links preserved. Actual iPad/PC, actual Web Worker in hosted browser, live gold and migration/soak tests pending. Screenshot prices, times and probabilities are simulated. UI approximates selected concept, not pixel-for-pixel; no fabricated CPU/FPS or performance readings. Theme and drawing backups not included in existing complete backup yet.
+CANDLE AI v0.1.43 | System Integration & Stability
+PATCH requires complete v0.1.42. Upload all files in ZIP.
+Microsoft and NVIDIA shortcuts replace ETH/SOL in the four main buttons. Both use the existing TradingView screen only; no stock OHLCV/ML. ETH/SOL remain in the extra crypto selector and original analysis controls.
+Backup format v2: includes drawings (up to 100) and optional dark/light preference. Accepts v1 backups. v2 files require v0.1.43 or later. No overwrite of conflicting data libraries; theme is overwritten only on explicit settings opt-in. Imported experience remains marked imported. No secrets, no automatic ML activation. Stop market refresh and ML before restore.
+No Worker or paid API changes. Real gold/PC/migration/long-run verification pending. Beta is not yet released.
