@@ -1,8 +1,14 @@
-CANDLE AI v0.1.25 | Advanced Prediction Statistics
-Base: v0.1.24a installed. Upload index.html, prediction-stats.js, stats-advanced.js, README.txt to the repository root. Keep all other files.
-Commit: feat: v0.1.25 Advanced Prediction Statistics & Portable Journal
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.25
-No Cloudflare changes, API key or paid AI API.
-Open ML statistics, choose a journal group. The cumulative chart, daily/weekly and direction tables use that group. Periods are grouped by prediction target in Asia/Bangkok, Monday-start weeks. The comparison table separates asset, provider, frame, horizon, threshold and model; filter by gold or another asset. Pending, ties and unverifiable records do not contribute to directional accuracy.
-Back up JSON, save the file to a safe location, then open the same app version on another device and import the JSON. Import merges up to 500 entries; existing records win on duplicates (even if incoming status differs). A malformed file or capacity overflow rejects the entire import. Use only trusted own backups. Consistency validation does not independently authenticate market outcomes. CSV remains for reporting, not import. Backups exclude models, images, and news. Existing localStorage journal key is preserved; use one tab at a time. No new auto-training or data collection. No real statistics are bundled.
-Tests: Node 19/19 analytics and import checks. Chromium loaded local inline scripts with mocked storage because navigation is blocked by environment. Tested empty state, import, deduplication, filters, download, malformed-file rejection, three viewport widths (390/820/1440); zero page errors in this test. Actual browser persistence across restarts, cross-device transfer and iPad/Windows verification pending. Screenshots contain synthetic journal data.
+CANDLE AI v0.1.26 — Machine Learning Error Analysis
+ฐาน: v0.1.25 ที่ผ่านตรวจรับ
+อัปโหลด index.html, prediction-stats.js, ml-errors.js, README.txt ลง root ของ GitHub เดิม
+Commit: feat: v0.1.26 Machine Learning Error Analysis
+ทดสอบ: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.26
+ไม่ต้องแก้ Cloudflare หรือใช้ API Key
+เข้าเก็บสถิติ ML เลือกกลุ่มสถิติ เลื่อนลงหัวข้อวิเคราะห์ข้อผิดพลาดของ ML
+บันทึกและตรวจผลเดิมไม่เปลี่ยน ระบบใหม่อ่านข้อมูลเดิมเท่านั้น
+แสดง confusion matrix, ความแม่นยำแยกตามช่วงคะแนน, Brier score แบบผลรวม 3 คลาส, กรณีผิดคะแนน >=70%, รายการผิดล่าสุด และเปรียบเทียบกลุ่มโดยไม่รวมคนละเงื่อนไข
+ใช้เฉพาะผล correct/wrong ที่ตรวจสอบโครงสร้างได้ ไม่นับ pending/tie/unverifiable ข้อมูลซ้ำหรือผิดรูปแบบ แจ้งช่วงเป้าหมายทับซ้อนและตัวอย่างน้อย
+ส่งออก JSON เพื่อศึกษาข้อผิดพลาด ไม่ใช่ไฟล์สำรองและไม่ใช่ชุดฝึก เนื่องจากไม่มี feature vectors ณ เวลาคาดการณ์
+ไม่สามารถระบุสาเหตุจริงของการทายผิดจากบันทึกนี้อย่างเดียว ไม่ฝึกโมเดลใหม่ ไม่ปรับเปอร์เซ็นต์
+ทดสอบ Node 17 assertions และ Chromium 3 ขนาดด้วยไฟล์และ storage จำลอง ไม่ได้เชื่อมตลาดจริงหรือทดสอบ iPad/Windows จริง
+แผนถัดไป v0.1.27 ทดลองฝึกโมเดลใหม่ด้วยข้อมูลตลาดตามเวลาและแยกชุดทดสอบ
