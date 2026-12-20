@@ -75,3 +75,19 @@ Progress uses experience-train.prepare/split and identical group criteria,
 counts after overlap and late-label filtering; 100 minimum, class checks also required.
 No change to existing records, model weights or APIs. No background operation.
 Tests: 20 previous auto-decision assertions + 11 progress assertions; Chromium synthetic XAUS UI: mirror controls, actual ML capture, duplicate protection, settlement, stop, stale/failure, group separation, 3 panel widths, no page errors. No live API or physical device test.
+
+v0.1.31 Learning Performance Evaluation (requires v0.1.30c)
+Files: index.html, learning-eval.js, README.txt. No Worker change.
+Read-only evaluation of the experience model library; no retraining or promotion.
+Group by pair/provider/timeframe/interval/horizon/threshold/model/feature schema.
+Use only locally settled experiences whose close and saved time are strictly after
+all selected models' savedAt and testEnd; sort and discard overlapping horizons.
+Minimum 20 shared examples; rank by log loss, then Brier, then accuracy. Compare
+candidate, matched reference and recorded historical forecasts. Ties not correct.
+Show cumulative accuracy, confidence bins, high-score errors, two chronological
+halves and JSON report. Repeated evaluations are not independent fresh holdouts.
+Small samples and self-selected data are not proof of live performance.
+Experience store remains capped at 500; retain enough room for forward examples.
+Tests: Node 17 assertions; Chromium local file scripts and synthetic fixtures,
+empty/invalid/insufficient stores, two-model rendering, JSON download, immutable
+storage, panel widths 1440/820/390, zero page errors. No live market/device test.
