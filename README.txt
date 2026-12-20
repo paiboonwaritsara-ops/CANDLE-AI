@@ -1,10 +1,8 @@
-CANDLE AI v0.1.24a | Smart Market Data Bridge
-Base: v0.1.24 installed. Upload index.html, app.js, market-bridge.js, README.txt to repository root. Keep all other files.
-Commit: feat: v0.1.24a Smart Market Data Bridge
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.24a
+CANDLE AI v0.1.25 | Advanced Prediction Statistics
+Base: v0.1.24a installed. Upload index.html, prediction-stats.js, stats-advanced.js, README.txt to the repository root. Keep all other files.
+Commit: feat: v0.1.25 Advanced Prediction Statistics & Portable Journal
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.25
 No Cloudflare changes, API key or paid AI API.
-Live chart: select asset and interval, then click นำข้อมูลตลาดจริงมาวิเคราะห์.
-Analysis chart: select market in sidebar, then click โหลดตลาดจริง + วิเคราะห์.
-Gold XAUS: 1m–1H only. Kraken BTC/ETH/SOL: 1m–1D. No automatic OHLCV for stocks. TradingView is display-only, not the source for ML. The new panel shows actual loaded dataset, source and last closed candle time.
-Auto-training is optional and starts only after matching market data is received and not blocked by freshness/status checks. Training can still reject insufficient data. Auto-refresh is paused during bridge load. A failed request preserves previous data and clearly reports failure. Stale historical data may be displayed but does not trigger auto-training. Demo button explicitly switches to synthetic data.
-Testing: Chromium with inline local scripts and mock API responses, 12/12 checks (including three screen sizes); JavaScript syntax checked. No live API or iPad/Windows device verification. Local HTTP blocked by environment; no deployment performed. No new stock API integrated; Twelve Data free plan requires account/key and has data license/coverage constraints.
+Open ML statistics, choose a journal group. The cumulative chart, daily/weekly and direction tables use that group. Periods are grouped by prediction target in Asia/Bangkok, Monday-start weeks. The comparison table separates asset, provider, frame, horizon, threshold and model; filter by gold or another asset. Pending, ties and unverifiable records do not contribute to directional accuracy.
+Back up JSON, save the file to a safe location, then open the same app version on another device and import the JSON. Import merges up to 500 entries; existing records win on duplicates (even if incoming status differs). A malformed file or capacity overflow rejects the entire import. Use only trusted own backups. Consistency validation does not independently authenticate market outcomes. CSV remains for reporting, not import. Backups exclude models, images, and news. Existing localStorage journal key is preserved; use one tab at a time. No new auto-training or data collection. No real statistics are bundled.
+Tests: Node 19/19 analytics and import checks. Chromium loaded local inline scripts with mocked storage because navigation is blocked by environment. Tested empty state, import, deduplication, filters, download, malformed-file rejection, three viewport widths (390/820/1440); zero page errors in this test. Actual browser persistence across restarts, cross-device transfer and iPad/Windows verification pending. Screenshots contain synthetic journal data.
