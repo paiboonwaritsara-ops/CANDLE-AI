@@ -1,4 +1,6 @@
-CANDLE AI v0.1.32 | Safe Model Selection
-PATCH from v0.1.31 (upload index.html, safe-selection.js, README.txt).
-Commit: feat: v0.1.32 Safe Model Selection
-Menu: คัดเลือกโมเดล. Uses experience models and forward evaluation on shared new local settled, non-overlapping samples. Minimum 100, accuracy >=50 and >= both references, log loss lower than both, Brier <= both, each half log loss <= fitted reference, overconfidence gap <=10 percentage points. These are experimental thresholds, not market validation. Manual confirmation selects a shadow candidate only; no production prediction or journal changes. Rollback to prior eligible candidate or original. State separate in localStorage candle.ml.selection.v1, max 20 groups and 40 history events; no auto promotion. Re-evaluate after data changes. Existing model and experience stores not changed. No new network requests or paid API. No clinic branding added. Tests: Node 18 assertions; Chromium mocked localStorage and fabricated fixtures, manual confirmation, rollback, empty/invalid store, 3 viewport widths. Real market and iPad not tested. Gold real market checklist remains pending; v0.1.31 live-data evaluation remains pending.
+CANDLE AI v0.1.33 | ML Readiness & Notification Center
+Base: complete v0.1.32. Upload index.html, ml-alerts.js, README.txt to repository root.
+Adds local foreground status and transition history, readiness using existing training/selection rules, capacity at 90%/100%, market feed status, enable/disable and clear history. No additional API, no production model changes. Existing stores are read-only; new key candle.ml.alerts.v1. History max 80. Re-enabling logs currently active conditions. No push or background operation. Model-pass alert is per group, not proof of performance. Market warning includes scheduled closure. Check single tab.
+Commit: feat: v0.1.33 ML Readiness & Notification Center
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.1.33
+Gold real-market acceptance remains pending (GOLD-TEST-01–10).
