@@ -51,3 +51,16 @@ No live-market, iPad, Windows or real persistence verification in this build.
 For tomorrow: XAUUSD 15m, horizon 4, threshold 0.15 as an experimental setting.
 100 non-overlapping resolved examples minimum for experience training; actual
 requirements may be higher after filtering and class checks.
+
+
+v0.1.30b / Auto Learning Control Center (requires v0.1.30a)
+Files: index.html, app.js, auto-learning.js, README.txt.
+Mirrored market/timeframe/horizon/threshold controls; changes stop active session.
+Gold 1m–1H only; cryptocurrency 1m–1D; no new data providers.
+Market session display is the existing indicative OANDA/Kraken schedule, not live exchange status.
+Countdown reads the actual scheduled refresh; timer pauses when document hidden.
+Elapsed time includes waiting/hidden time and freezes on stop.
+Progress uses experience-train.prepare/split and identical group criteria,
+counts after overlap and late-label filtering; 100 minimum, class checks also required.
+No change to existing records, model weights or APIs. No background operation.
+Tests: 20 previous auto-decision assertions + 11 progress assertions; Chromium synthetic XAUS UI: mirror controls, actual ML capture, duplicate protection, settlement, stop, stale/failure, group separation, 3 panel widths, no page errors. No live API or physical device test.
