@@ -14,7 +14,7 @@ function validate(i,a,d,importing=false){
  if(i===0)return unique(list(a,500,r=>!!d.CandleStatsAdvanced.clean(r)).map(r=>d.CandleStatsAdvanced.clean(r)),d.CandlePredictionStats.identity);
  if(i===1){unique(list(a,500,r=>d.CandleExperience.valid(r)),d.CandleExperience.id);return a.map(r=>({...r,origin:importing?'imported':r.origin}));}
  if(i===2){check(Array.isArray(a)&&a.length<=6);return unique(a.map(r=>d.CandleModelManager.normalize(r,d.CandleML.names,importing)),d.CandleModelManager.identity);}
- if(i===3){d.CandleLearningEval.modelList(a,d.CandleML.names);check(a.every(r=>[r.metrics,r.baseline,r.recorded].every(score)&&Array.isArray(r.sizes)&&r.sizes.length===3&&r.sizes.every(v=>Number.isInteger(v)&&v>0&&v<=500)));return a.map(r=>({...r,imported:importing||r.imported===true}));}
+ if(i===3){d.CandleLearningEval.modelList(a,d.CandleML.names);check(a.every(r=>[r.metrics,r.baseline,r.recorded].every(score)&&Array.isArray(r.sizes)&&r.sizes.length===3&&r.sizes.every(v=>Number.isInteger(v)&&v>0&&v<=2000)&&r.sizes.reduce((a,b)=>a+b,0)<=2000));return a.map(r=>({...r,imported:importing||r.imported===true}));}
  if(i===4){check(d.CandleSafeSelection.validState(a));return importing?{...a,groups:a.groups.map(g=>({...g,active:null,previous:null}))}:a;}
  if(i===5){check(d.CandleMLAlerts.valid(a));return importing?{...a,active:[]}:a;}
  if(i===6){return unique(list(a,12,p=>Array.isArray(p)&&p.length===2&&['gold','btc','eth','sol','nvda','aapl','msft','tsla','amd','googl','amzn','meta'].includes(p[0])&&obj(p[1])&&N(p[1].at)&&str(p[1].source,100)&&str(p[1].notes,400)&&Array.isArray(p[1].rows)&&p[1].rows.length<=150&&p[1].rows.every(r=>obj(r)&&str(r.title,500)&&validURL(r.url)&&N(r.seen)&&str(r.domain,150))),p=>p[0]);}
