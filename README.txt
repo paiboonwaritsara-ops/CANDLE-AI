@@ -1,11 +1,7 @@
-CANDLE AI v0.2.6a BETA — Paper Trading Chart Overlay
-ฐาน: v0.2.6 (ติดตั้งครบก่อน)
-อัปโหลดไฟล์ index.html, interactive-chart.js, beta-center.js, paper-overlay.js และ README.txt ทับ/เพิ่มใน root เดิม ห้ามลบไฟล์อื่น ห้ามล้าง storage
-Commit: feat: v0.2.6a Paper Trading Chart Overlay
-https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.6a
-
-ใช้งาน: เปิดตลาด > Paper Trading > เปิด Long จำลอง แล้วแตะ ดูจุดซื้อขายบนกราฟ เพื่อไปกราฟหน้าแรก (Dashboard) โหลดตลาด/กรอบเวลา/แหล่งราคาเดียวกันก่อนดู หากไม่เห็นแท่งเดิม ให้ย้อนกราฟ/ซูมออกเท่าที่ข้อมูลมี
-BUY/EXIT ใช้เวลาเปิดแท่ง = เวลาปิดที่บัญชีบันทึก - interval; ไม่ย้ายไปแท่งใกล้ที่สุด; ราคาใช้ราคาเดิมของบัญชี ไม่ใช่ราคาใหม่จากแท่งที่อาจแก้ย้อนหลัง
-ENTRY, SL, TP แสดงเฉพาะสถานะเปิดในกลุ่มตรงกัน; SL ต่ำกว่าราคาเข้า และ TP สูงกว่าราคาเข้า ตั้งเองหรือเว้นว่าง; ไม่มีคำสั่งอัตโนมัติ ไม่มีเงินจริง เส้นนอกสเกลจะระบุในข้อความ ไม่ขยายสเกลกราฟโดยอัตโนมัติ
-จุดประวัติแสดงตามแท่งที่ยังมีในข้อมูล และกรอบเวลาที่เข้าซื้อจริง; บัญชีเดิม candle.paper.v1 ไม่เปลี่ยน schema; เส้นเป้าหมายเก็บแยก candle.paper.overlay.v1 เฉพาะสถานะที่ตรงกัน ไม่รวมใน JSON บัญชีเดิม ไม่มีการเรียก API เพิ่ม
-ทดสอบ Node.js 23/23: offset, scope, viewport, history, target identity, pnl, validation, non-mutation. ตรวจ syntax 3 JS และ DOM IDs 20 references ไม่พบขาด. ยังไม่ยืนยันการแสดงผลเบราว์เซอร์จริง/iPad/ตลาดจริงหรือเผยแพร่ GitHub. ML Health Monitor ข้อที่รอข้อมูลยังคงรอตรวจรับ
+CANDLE AI v0.2.6b BETA — Integrated Trading Workspace + Trade Line Overlay
+ฐาน: v0.2.6a ติดตั้งครบก่อน. อัปโหลด 6 ไฟล์ใน ZIP ทับ/เพิ่มที่ root เดิม ห้ามลบไฟล์อื่น ห้ามล้าง storage. สำรองบัญชี Paper Trading ก่อนอัปเดต.
+Commit: feat: v0.2.6b Integrated Trading Workspace and Trade Lines
+https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.6b
+วิธีใช้: ตลาด > Paper Trading > เปิดกราฟพร้อมแผงคำสั่ง หรือที่หน้า Dashboard กด เปิดหน้าฝึกซื้อขาย. เลือกตลาด/กรอบเวลา โหลดกราฟจริงก่อนกด BUY. SELL ปิด Long เดิมเท่านั้น ต้องมีแท่งปิดใหม่; ปุ่ม X อยู่เหนือกราฟ มีการยืนยันก่อนทำรายการ. ยังไม่มี Short, leverage, คำสั่งจริง, TP/SL อัตโนมัติ. อ้างอิงแท่งปิดล่าสุดแม้กำลังดูกราฟย้อนหลัง. ใช้คำสั่งและบัญชี candle.paper.v1 เดิม. เป้าหมายเก็บใน candle.paper.overlay.v1 เดิม.
+เส้นประ BUY/EXIT ข้ามทั้งกราฟแม้แท่งซื้อขายอยู่นอกช่วงเวลาแสดง หากระดับราคาอยู่ในสเกล; หากอยู่นอกสเกลแสดงข้อความแทน ไม่บิดช่วงราคา. ลูกศรยังผูกเวลาเปิดแท่งที่ตรงกัน. ค่าเริ่มต้นรายการปิดล่าสุด + สถานะเปิด; เลือกเฉพาะเปิด/ทั้งหมด หรือปิด checkbox. ประวัติเก่าจางลง; จำกัดจำนวนป้ายด้านขวาตามพื้นที่ ป้ายอาจเลื่อนเล็กน้อยและมีเส้นเชื่อมระดับราคา. SL/TP เป็นเส้นอ้างอิงที่ตั้งเอง. RSI 14 ใช้ช่วงเดียวกับกราฟ. 4:3 แนวนอนประมาณ 70:30, จอกว้าง 75:25, มือถือ <=740px จัดแนวตั้ง.
+ทดสอบ: Node.js 21/21, syntax 4 JS, IDs ไม่มีซ้ำ และตรวจ references 49 (9+28+12) ไม่ขาด. Chromium HTML fixture 8 กลุ่มทดสอบผ่าน: workspace/RSI, BUY/account, SL/TP, SELL/history, pan, filter, scope guard, responsive/collapse. ใช้ HTML และโมดูลจริงเฉพาะส่วนนี้ร่วมกับ market mock และ storage จำลองในหน่วยความจำ; ไม่ใช่ตลาดจริงหรือทดสอบทั้งแอป. นำทาง file URL ถูกบล็อก; ยังไม่ยืนยัน GitHub, iPad, PC จริง, หรือ storage จริงในรอบนี้. ML Health Monitor ยังค้างข้อที่รอข้อมูล.
