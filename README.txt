@@ -1,7 +1,7 @@
-CANDLE AI v0.2.8 Beta — AI Signal Intelligence
-Prerequisite: deployed v0.2.7. Stop auto-learning and back up data before updating.
-Upload index.html, beta-center.js and signal-intelligence.js to repository root; retain all existing files including stock-lab.js, branding.js, chart and ML modules. README is documentation only.
-Commit: feat: v0.2.8 AI Signal Intelligence
-Test URL after deployment: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.8
-New panel under historical analysis in Graph & Analysis. Load reference market closed candles; click ประเมินหลักฐานล่าสุด. Demo/CSV/stale/wrong feed rejected. At least 60 contiguous closed bars required. EMA +/-0.1%, RSI 55/45 and momentum 3 bars, latest candle pattern, confirmed support/resistance, ATR rank and ML paired comparison. ML requires at least 30 paired tests and strictly better accuracy and Brier than historical reference. High ATR or extreme RSI, disagreement, or insufficient ML -> hold. News matching asset and published within 24h before candle close is contextual, not a directional vote. No probability or order generation. Export evidence JSON. Existing Stock Lab remains separate; no change to model or storage. Existing ML uses its own horizon; combined signal is descriptive and is not calibrated or validated for trading. No new API requests or paid API. XM deferred.
-Tests: 19 Node assertions (real existing engine/levels/patterns/risk functions on synthetic data plus mocked edge cases), JS syntax, HTML unique IDs/old IDs retained. No browser/iPad/live market testing this round. Thresholds are experimental. No deployment performed.
+CANDLE AI v0.2.8a Beta — Chart First Layout
+Requires deployed v0.2.8. Keep all existing files; stop auto-learning and back up data before updating.
+Upload index.html and beta-center.js to repository root. README is documentation only. No changes to signal-intelligence.js or any market, ML, paper trading or storage logic.
+Commit: fix: v0.2.8a Chart First Layout
+Test URL after deployment: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.8a
+Chart & Analysis: graph, chart controls and indicators now precede capture controls, market data bridge and recovery status. Chart title and focus button remain at top for easy access. Right analysis column unchanged. All original element IDs and script references retained except beta-center version query. Existing chart focus mode still restores controls below chart.
+Tests: 8 static HTML assertions; Node syntax check for beta-center.js; 6 isolated Chromium layout checks (820x1180, 1180x820, chart focus and Escape restore). No real market, full app, iPad Safari or deployment test. Branding and other existing files must be retained. No new API calls.
