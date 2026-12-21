@@ -1,5 +1,6 @@
-CANDLE AI v0.2.1e BETA | Extended Experience Training
-Apply to v0.2.1d. Stop auto-learning and export local and archive backups before uploading.
-New: optional combined read-only snapshot for experimental training, deduplication, exclude conflicting records and imports, last 2000 eligible records/group, unchanged temporal split and minimum. Worker for large training; fallback <=500 only. No changes to active store, model promotion, auto-collection capacity, or forward-evaluation source. Archive must already have settled local records. Refresh snapshot manually. Browser IDB/Worker and live gold need device verification.
-
-Full backup validation now accepts experience model splits totaling up to 2000. The archive itself is exported separately. Tests: 16 core checks; 5 additional real-schema/worker VM checks, 1000 synthetic observations, browser UI with mock archive and blob worker at 1440/820/390. No live XAUS or native IndexedDB verified.
+CANDLE AI v0.2.1f BETA | Training Integrity Check
+Apply on v0.2.1e. Stop auto-learning, export complete backup and separate archive backup, then upload the 4 changed app files (README optional) to their existing paths. Do not clear website data.
+- All input rows classified exactly once, with totals for all groups and the selected group. Identical duplicate rows excluded; all rows for conflicting eligible keys excluded. Imported/pending/unverifiable/future/out-of-range/trimmed rows counted separately. The original active store and archive are not modified.
+- Show train/validation/test counts after overlap and late-label purge, and actual counts after fitting. Guard against mixed groups, duplicate keys and invalid timing before fitting (also inside the worker).
+- Extended mode remains a fixed read-only snapshot, max 2,000 eligible samples per group; long-term archive capacity 20,000, active store remains 500. Refresh snapshot manually. Existing main model and backups unchanged; experimental models only. No paid API calls added.
+- Tests: 15 Node assertions using synthetic observations validated against actual schema; actual synthetic model fit, 2 Worker VM tests, HTML ID/version checks and JS syntax checks. Browser navigation blocked by environment; native IndexedDB, real Web Worker, iPad, full UI and live XAUS not verified. No claims of market accuracy.
