@@ -22,3 +22,11 @@ header .brand h1{letter-spacing:.25px}header .version{font-variant-numeric:tabul
 
 /* Stock shortcuts are links to the external chart, not internal ML selections. */
 .fp-market .ud-assets button[data-stock=msft]::before{content:"▦";background:#2975ac}.fp-market .ud-assets button[data-stock=nvda]::before{content:"N";background:#497c21}.fp-market .ud-assets button[data-stock] small{font-size:11px}.fp-stock-link #udCrypto{width:100%;max-width:280px;min-height:36px;margin:3px 0;font-size:12px}.fp-stock-link label[for=udCrypto]{display:block;margin-top:5px}
+
+/* MENU-01: collapse navigation without removing its controls or stopping market jobs. */
+#fpMenuToggle{order:1;min-height:44px;padding:7px 11px;font-size:13px;white-space:nowrap;background:var(--fp-control);color:var(--fp-ink);border-color:var(--fp-edge);flex:none}
+#fpMenuToggle:hover,#fpMenuToggle:focus-visible{border-color:var(--fp-accent)}
+header .ws-nav[hidden]{display:none!important}
+html[data-fp-menu=collapsed] main>header{position:sticky;top:0;z-index:50;min-height:0;padding:8px 12px;gap:6px}
+@media(min-width:1200px){html[data-fp-menu=collapsed] main{padding-left:14px}html[data-fp-menu=collapsed] main>header{margin-left:0}}
+@media(max-width:679px){main>header .brand{min-width:0}#fpMenuToggle{padding:6px 8px;font-size:12px}html[data-fp-menu=collapsed] main>header .brand{flex:1 1 100%}html[data-fp-menu=collapsed] main>header .brand h1{font-size:19px}html[data-fp-menu=collapsed] main>header .brand .smalltext{display:none}html[data-fp-menu=collapsed] main>header .logo{width:32px;height:32px}html[data-fp-menu=collapsed] main>header .version{margin-left:auto}}
