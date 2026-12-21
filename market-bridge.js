@@ -12,10 +12,10 @@ function setBusy(v){busy=v;for(const id of ['bridgeLive','bridgeAnalysis'])$(id)
 async function run(r,fromLive){if(busy)return;if(!r.ok){tell(r.reason);return;}const train=$('bridgeAutoTrain').checked;setBusy(true);tell('กำลังโหลดแท่งปิดจาก '+(r.pair==='XAUUSD'?'XAUS':'Kraken')+' • ไม่ใช้ข้อมูลจาก TradingView โดยตรง');
  try{if(fromLive){$('wsStop')?.click();$('liveAnalysisNav').click();$('chartSection').scrollIntoView({block:'start'});}const a=await root.CandleMarketBridgeLoad(r.pair,r.minutes);if(!a.ok){tell('โหลดไม่สำเร็จ: '+a.reason+' • กราฟเดิมไม่ใช่ผลการโหลดครั้งนี้');return;}
  const label=`โหลดสำเร็จ ${a.pair} ${a.frame} • ${a.count} แท่ง • ${a.provider}`;
- if(a.blocked){tell(label+' • ข้อมูลล่าช้าหรือไม่พร้อม (ตลาดอาจปิด) • ดูย้อนหลังได้ แต่พักการฝึก ML อัตโนมัติ');return;}
+ if(a.blocked){tell(label+' • '+(root.CandleMarketRecoveryStatus?.().reason||'ข้อมูลตลาดไม่พร้อม')+' • พักการฝึก ML อัตโนมัติ');return;}
  if(!train){tell(label+' • พร้อมตรวจข้อมูลและกดฝึก ML ด้วยตนเอง');return;}
  const snap=root.CandleAnalysisSnapshot();if(snap.mode!=='market'||snap.blocked||snap.pair!==a.pair||snap.frame!==a.frame){tell(label+' • ชุดข้อมูลเปลี่ยนแล้ว ไม่เริ่มฝึก');return;}
- $('probRun').click();tell(label+' • เริ่มฝึก ML บนเครื่องแล้ว ดูสถานะและผลในกล่องความน่าจะเป็น (ข้อมูลอาจไม่เพียงพอ)');
+ const ready=root.CandleMarketRecoveryStatus?.().readiness;if(ready&&!ready.ok){tell(label+' • '+root.CandleMarketRecoveryStatus().reason);return;} $('probRun').click();tell(label+' • เริ่มฝึก ML บนเครื่องแล้ว ดูสถานะและผลในกล่องความน่าจะเป็น (ข้อมูลอาจไม่เพียงพอ)');
  }catch(e){tell('โหลดไม่สำเร็จ: '+e.message+' • ตรวจสอบกราฟที่แสดงก่อนวิเคราะห์');}finally{setBusy(false);display();}}
 $('bridgeLive').onclick=()=>run(request($('liveAsset').value,$('liveFrame').value),true);
 $('bridgeAnalysis').onclick=()=>{const key=Object.keys(pairs).find(k=>pairs[k]===$('marketPair').value);run(request(key,$('marketFrame').value),false);};

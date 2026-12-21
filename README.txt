@@ -1,7 +1,5 @@
-CANDLE AI v0.2.1c BETA | Collapsible Navigation
-Base: v0.2.1b (required)
-Upload the five files in this patch to the repository root.
-New: header menu toggle; desktop sidebar releases space; menu preference saved locally (not included in backup).
-No changes to ML, storage schemas, market APIs or auto-learning.
-Test: toggle open/closed, theme switch, navigation and reload.
-Gold market acceptance and PC validation remain separate.
+CANDLE AI v0.2.1d BETA | Market Data Recovery
+Required base: v0.2.1c. Stop auto learning and export existing JSON backup before updating. Upload the 7 files in this patch to repository root.
+Merge validated closed OHLC rows from the same provider, pair and interval in memory, maximum 719 rows per group and 8 groups. Keep earlier rows when API history shrinks, prefer corrected overlapping rows from fresh non-regressing responses. Never fabricate gaps; block stale/regressed feed for ML. Preserve data on failed requests. No new APIs, no schema changes, no relaxed ML thresholds. Cache is not persisted across reloads. Old rows already lost before upgrade cannot be recovered by this patch unless returned by API again.
+Status in Graph & Analysis > Market Data Bridge > FIX-01–07: received, retained, merged, added, corrections, gaps, recent contiguous bars, source closed time/age, readiness reason. Auto-learning waits for readiness and 21 contiguous bars before training.
+Tests: Node merge logic 15/15; Chromium inline mock API scenario (359 -> 274 -> 360 merged, duplicate, rollback, error, stale and recovery), zero page errors. Not a real XAUS or iPad test. Gold checklist remains separate. Next: verify feed and then IndexedDB integration.
