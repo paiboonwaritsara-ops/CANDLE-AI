@@ -1,0 +1,12 @@
+/* UI-01: group existing cards without reparenting or replacing original controls. */
+main[data-ui-workspace] .uiw-off{display:none!important}
+.uiw-nav[hidden]{display:none!important}
+.uiw-nav{flex:1 0 100%;min-width:0;max-width:100%;border-top:1px solid var(--line);padding-top:8px}
+.uiw-tabs{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-inline:contain;padding:2px 2px 6px;scrollbar-width:thin;align-items:center}
+.uiw-tabs button{white-space:nowrap;min-height:44px;padding:7px 12px;font-size:13px;flex:0 0 auto;box-shadow:none}
+.uiw-tabs button[aria-pressed=true]{background:#12518a;color:#fff;border-color:#77bbff;font-weight:700}
+.uiw-status{display:block;color:var(--muted);font-size:11px;margin:0 2px}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout{display:block;grid-template-columns:none}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout > *:not(.uiw-off){display:block;width:100%}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout .bottom-grid:not(.uiw-off){display:block}
+@media(max-width:679px){.uiw-tabs button{font-size:12px;padding:6px 10px}.uiw-status{font-size:10px}}

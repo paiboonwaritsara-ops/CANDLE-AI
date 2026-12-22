@@ -1,0 +1,45 @@
+/* UI-01: presentation-only workspace routing. No market, storage or strategy writes. */
+(function(){'use strict';
+function init(){
+const groups={
+ home:{label:'หน้าแรก',ids:'unifiedDashboard'},
+ market:{label:'วิเคราะห์ตลาด',ids:'goldDashboard stockLab tvLiveSection visionSection captureSection data chartSection patternSection forecast signalSection srSection integratedSection riskSection technicalIndicators'},
+ trade:{label:'ซ้อมซื้อขาย',ids:'unifiedDashboard paperSection'},
+ ml:{label:'ห้องทดลอง ML',ids:'mlSection backtest probSection calSection adaptiveSection autoLearnSection experienceSection experienceTrainSection learningEvalSection mlAlertsSection safeSelectionSection modelSection'},
+ strategy:{label:'การแข่งขันสูตร',ids:'sfSection awSection smSection shSection rgSection rcSection rdSection raSection sqSection rqSection rccSection rpdSection srmSection slmSection sRankSection ccSection saSection'},
+ stats:{label:'สถิติ / ประวัติ',ids:'stSection statsSection'},
+ news:{label:'ข่าว / ปฏิทิน',ids:'ecoSection newsSection'},
+ settings:{label:'ตั้งค่า / สำรอง',ids:'betaSection backupSection guide'},
+ all:{label:'ทุกระบบ',ids:''}
+};
+const main=document.querySelector('main'), nav=document.getElementById('uiWorkspaceNav');if(!main||!nav)return;
+const layout=main.querySelector(':scope > .layout'), columns=layout?Array.from(layout.children):[];
+const parts=[...main.querySelectorAll(':scope > section'),...main.querySelectorAll(':scope > .layout > * > section'),...main.querySelectorAll(':scope > .layout > .center > .bottom-grid > section')];
+const keys=new Map();
+for(const part of parts){let id=part.id;const eyebrow=part.querySelector(':scope > .eyebrow');if(!id&&eyebrow&&eyebrow.textContent.trim()==='TECHNICAL INDICATORS')id='technicalIndicators';
+if(id){const matching=Object.entries(groups).filter(([,g])=>g.ids.split(' ').includes(id)).map(([k])=>k);keys.set(part,matching.length?matching:['all']);}else if(part.classList.contains('quicklinks'))keys.set(part,['market']);else keys.set(part,['market']);}
+const buttons=Array.from(nav.querySelectorAll('button[data-workspace]'));const status=document.getElementById('uiWorkspaceStatus');
+let active='all';let resizeId=0;
+function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
+function groupFor(target){if(!target)return null;for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;return ks[0];}}return null;}
+function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.dataset.uiWorkspace=key;
+ for(const [part,ks] of keys)part.classList.toggle('uiw-off',key!=='all'&&!ks.includes(key));
+ for(const col of columns){const visible=parts.some(p=>col.contains(p)&&!p.classList.contains('uiw-off'));col.classList.toggle('uiw-off',!visible);}
+ if(layout)layout.classList.toggle('uiw-off',columns.every(c=>c.classList.contains('uiw-off')));
+ for(const grid of main.querySelectorAll('.layout .bottom-grid'))grid.classList.toggle('uiw-off',Array.from(grid.children).every(p=>p.classList.contains('uiw-off')));
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.workspace===key));
+ if(status)status.textContent='พื้นที่ทำงาน: '+groups[key].label+' · การสลับหมวดไม่เปลี่ยนการตั้งค่า';
+ // Canvas may have resized to zero while off-screen; request existing resize handlers when shown.
+ cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+}
+function fromHash(){const t=targetFor(location.hash);if(!t)return;const k=groupFor(t);if(k&&k!==active)select(k);}
+nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);});
+// Existing links retain their own handlers and default anchor behavior.
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const t=targetFor(a.getAttribute('href'));const k=groupFor(t);if(k&&k!==active)select(k);},true);
+window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));});
+// Existing deep links should work on a fresh load, even into a different group.
+const initial=targetFor(location.hash);select('home');if(initial){fromHash();requestAnimationFrame(()=>initial.scrollIntoView({block:'start'}));}
+nav.hidden=false;
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
