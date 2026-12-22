@@ -16,7 +16,7 @@ function compare(rows,strategies,key,ids,now=Date.now()){
  const selected=ids.map(id=>ss.find(s=>s.id===id));
  const base={version:VERSION,method:METHOD,at:now,key,rules:RULES,strategies:selected.map(s=>({id:s.id,name:s.name,savedAt:s.savedAt,weights:s.weights.map(w=>w.weight)})),common:0,nonoverlap:0,overlap:0,resolved:0,pending:0,conflicts:0,trend:[],volatility:[],ready:false,descriptiveOnly:true};
  if(selected.length<RULES.minStrategies)return {...base,reason:'เลือกสูตรในกลุ่มเดียวกันอย่างน้อย 2 สูตร'};
- const maps=selected.map(s=>{const records=all.filter(r=>r.strategyId===s.id),w=s.weights.map(x=>x.weight);if(records.some(r=>fb.group(r)!==s.key||r.savedAt!==s.savedAt||r.method!==s.method||r.weights.some((x,i)=>x!==w[i])||lab.predict(r,w)!==r.candidate||r.recordedAt>now||(r.outcome&&r.outcome.checkedAt>now)))throw Error('ข้อมูล Shadow ไม่สอดคล้องกับสูตรหรือเวลา: '+s.name);return new Map(records.map(r=>[r.id,r]));});
+ const maps=selected.map(s=>{const records=all.filter(r=>r.strategyId===s.id),w=s.weights.map(x=>x.weight);if(records.some(r=>!sm.matches(r,s)||r.recordedAt>now||(r.outcome&&r.outcome.checkedAt>now)))throw Error('ข้อมูล Shadow ไม่สอดคล้องกับสูตรหรือเวลา: '+s.name);return new Map(records.map(r=>[r.id,r]));});
  const common=[...maps[0].keys()].filter(id=>maps.every(m=>m.has(id))).map(id=>maps.map(m=>m.get(id))).sort((a,b)=>a[0].closedAt-b[0].closedAt);
  let conflicts=0;for(const set of common){const done=set.filter(r=>r.outcome);if(!set.every(r=>same(set[0],r))||(done.length&&!done.every(r=>sameOutcome(done[0].outcome,r.outcome))))conflicts++;}
  if(conflicts)return {...base,common:common.length,conflicts,reason:'พบข้อมูลร่วมไม่ตรงกัน • งดจัดอันดับทั้งหมด'};

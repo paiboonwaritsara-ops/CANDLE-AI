@@ -8,7 +8,7 @@ function classify(r){const m=r.regime;if(!m||m.method!==METHOD||m.closedAt!==r.c
 function report(rows,strategy,now=Date.now()){
  if(!sm.valid(strategy)||!Number.isFinite(now)||strategy.savedAt>now)throw Error('สูตรหรือเวลาประเมินไม่ถูกต้อง');
  const all=sh.read(JSON.stringify(rows)),selected=all.filter(r=>r.strategyId===strategy.id),w=strategy.weights.map(x=>x.weight);
- const consistent=selected.filter(r=>fb.group(r)===strategy.key&&r.savedAt===strategy.savedAt&&r.method===strategy.method&&r.weights.every((x,i)=>x===w[i])&&lab.predict(r,w)===r.candidate&&r.recordedAt<=now&&(!r.outcome||r.outcome.checkedAt<=now));
+ const consistent=selected.filter(r=>sm.matches(r,strategy)&&r.recordedAt<=now&&(!r.outcome||r.outcome.checkedAt<=now));
  if(consistent.length!==selected.length)throw Error('พบข้อมูลไม่ตรงกับสูตรหรือเวลา • ไม่สรุปผล');
  const cohort=[];let end=-Infinity;for(const r of consistent.slice().sort((a,b)=>a.closedAt-b.closedAt)){if(r.closedAt<end)continue;cohort.push(r);end=r.targetAt;}
  const tagged=cohort.map(r=>({r,...classify(r)}));

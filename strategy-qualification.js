@@ -13,7 +13,7 @@ function evaluate(rows,strategy,now=Date.now()){
  if(!sm.valid(strategy)||!Number.isFinite(now)||strategy.savedAt>now)throw Error('สูตรหรือเวลาประเมินไม่ถูกต้อง');
  // Validate persisted schema and unique IDs; do not silently discard a damaged archive.
  const all=sh.read(JSON.stringify(rows)), selected=all.filter(r=>r.strategyId===strategy.id), w=strategy.weights.map(x=>x.weight);
- const consistent=selected.filter(r=>fb.group(r)===strategy.key&&r.savedAt===strategy.savedAt&&r.method===strategy.method&&r.weights.every((x,i)=>x===w[i])&&lab.predict(r,w)===r.candidate&&r.recordedAt<=now&&(!r.outcome||r.outcome.checkedAt<=now));
+ const consistent=selected.filter(r=>sm.matches(r,strategy)&&r.recordedAt<=now&&(!r.outcome||r.outcome.checkedAt<=now));
  const sorted=consistent.slice().sort((a,b)=>a.closedAt-b.closedAt), cohort=[];let end=-Infinity;for(const r of sorted){if(r.closedAt<end)continue;cohort.push(r);end=r.targetAt;}
  const done=cohort.filter(fb.resolved), comparison=paired(done), utility=compareAll(done), {main,trial}=utility;
  // Split the full chronological cohort, including pending rows, rather than selecting only favorable resolved pairs.
