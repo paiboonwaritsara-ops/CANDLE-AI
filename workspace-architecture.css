@@ -111,3 +111,32 @@ body:not(.tw-focus-page) main[data-uiw-sidebar][data-ui-workspace=chart]>.layout
  body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]{--uiw-rail:168px}
  body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus){grid-template-columns:minmax(0,1fr) 245px!important}
 }
+
+/* UI-04: presentation of the original analysis fields; no copied or computed scores. */
+.uiw-summary-caption{font-size:12px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.uiw-ml-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.uiw-ml-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 8px;color:var(--blue);overflow-wrap:anywhere;font-size:13px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection){min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);background:var(--card);padding:14px;border-radius:12px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] .right .uiw-summary-kicker{color:var(--blue);font-size:11px;letter-spacing:.85px;margin-bottom:6px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection) h2{color:inherit;font-size:17px;margin:0 0 6px;line-height:1.4}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;background:var(--bg);border-color:var(--line);padding:12px;margin:10px 0}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero small{display:block;line-height:1.4;margin-bottom:5px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero b{font-size:16px;line-height:1.4}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero strong{font-size:clamp(25px,3vw,38px);white-space:nowrap}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .row{grid-template-columns:62px minmax(0,1fr) 46px;gap:6px;margin:11px 0}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .value{font-size:17px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast #samples{border-top:1px solid var(--line);padding-top:9px;margin-top:14px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] :is(#forecastDataNote,#probState){background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--yellow);padding:8px 9px;border-radius:7px;line-height:1.55}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #signalSection #siResult{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-weight:650;font-size:15px;line-height:1.6}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #signalSection .toolbar{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:10px 0}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #signalSection .toolbar button,body:not(.tw-focus-page) main[data-ui-workspace=chart] #probRun{font-size:13px;white-space:normal;min-width:0;max-width:100%;line-height:1.45}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .uiw-ml-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:3px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .mltable{overflow:auto;max-width:100%;margin-top:8px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .mltable table{width:100%;min-width:0;table-layout:fixed;font-size:12px}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .mltable :is(th,td){padding:6px 3px;overflow-wrap:anywhere;white-space:normal;text-align:center}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .mltable th:first-child{text-align:left}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection .mltable caption{color:var(--muted);font-size:12px;padding:5px 0;text-align:left}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection #probResults[hidden]{display:none!important}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection) a{color:var(--blue)}
+@media(max-width:400px){body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero{grid-template-columns:minmax(0,1fr) auto}body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection){padding:11px}}
+@media(prefers-reduced-motion:reduce){body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .bar{transition:none}}

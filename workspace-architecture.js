@@ -4,7 +4,7 @@ function init(){
 const groups={
  home:{label:'หน้าแรก',ids:'unifiedDashboard'},
  market:{label:'วิเคราะห์ตลาด',ids:'goldDashboard stockLab tvLiveSection visionSection captureSection data chartSection patternSection forecast signalSection srSection integratedSection riskSection technicalIndicators'},
- chart:{label:'กราฟ & วิเคราะห์',ids:'data chartSection patternSection forecast signalSection srSection technicalIndicators systemStatus integratedSection riskSection'},
+ chart:{label:'กราฟ & วิเคราะห์',ids:'data chartSection patternSection forecast signalSection probSection srSection technicalIndicators systemStatus integratedSection riskSection'},
  trade:{label:'ซ้อมซื้อขาย',ids:'unifiedDashboard paperSection'},
  ml:{label:'ห้องทดลอง ML',ids:'mlSection backtest probSection calSection adaptiveSection autoLearnSection experienceSection experienceTrainSection learningEvalSection mlAlertsSection safeSelectionSection modelSection'},
  strategy:{label:'การแข่งขันสูตร',ids:'sfSection awSection smSection shSection rgSection rcSection rdSection raSection sqSection rqSection rccSection rpdSection srmSection slmSection sRankSection ccSection saSection'},
@@ -34,7 +34,7 @@ setSource(false);
 function revealSource(target){if(source&&target&&(source===target||source.contains(target)))setSource(true);}
 
 function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
-function groupFor(target){if(!target)return null;if(target.id==='chartSection')return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;return ks[0];}}return null;}
+function groupFor(target){if(!target)return null;if(target.id==='chartSection')return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;if(part.id==='probSection')return 'ml';return ks[0];}}return null;}
 function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.dataset.uiWorkspace=key;
  for(const [part,ks] of keys)part.classList.toggle('uiw-off',key!=='all'&&!ks.includes(key));
  for(const col of columns){const visible=parts.some(p=>col.contains(p)&&!p.classList.contains('uiw-off'));col.classList.toggle('uiw-off',!visible);}
