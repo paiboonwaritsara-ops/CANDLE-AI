@@ -1,6 +1,6 @@
 /* SS-01–08: prospective shadow predictions. No orders, no changes to active strategy. */
 (function(root){'use strict';
-const STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1', LIMIT=2000, VERSION='0.2.17';
+const STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1', LIMIT=2000, VERSION='0.2.18';
 const dep=(name,file)=>root[name]||(typeof module!=='undefined'?require(file):null);
 const tracker=dep('CandleSignalTracker','./signal-tracker.js'), feedback=dep('CandleSignalFeedback','./signal-feedback.js'), lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js'), manager=dep('CandleStrategyManager','./signal-strategy-manager.js');
 const dirs=['up','down','hold'], names=lab.weights([]).map(w=>w.name);
