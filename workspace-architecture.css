@@ -211,3 +211,32 @@ main[data-uiw-sidebar] .card :is(.section-title,.charthead){flex-wrap:wrap}
 }
 @media(min-width:900px) and (max-width:1099px){body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-grid{grid-template-columns:minmax(0,1fr)!important}body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-right{grid-column:1!important;grid-row:3!important}}
 @media(prefers-reduced-motion:reduce){main[data-uiw-sidebar] .uiw-tabs button:active{transform:none}}
+
+/* UI-07: visual tokens only. Keep semantic colors, sizing rules and state visibility. */
+:root{--ui7-header:#101d30;--ui7-panel:#121f31;--ui7-inset:#0d1829;--ui7-border:#31465f;--ui7-control:#1b2c43;--ui7-control-text:#e5edf8;--ui7-hover:#263d59;--ui7-active:#164e81;--ui7-active-line:#7bc4fb;--ui7-active-text:#fff;--ui7-accent:#92c8f5;--ui7-version-bg:#193751;--ui7-version-fg:#c6e7ff;--ui7-shadow:0 4px 14px #0002;--ui7-focus:#8bd3ff}
+html[data-theme="light"]{--ui7-header:#f8fbff;--ui7-panel:#fff;--ui7-inset:#f0f5fb;--ui7-border:#c5d4e3;--ui7-control:#e9f0f8;--ui7-control-text:#20364c;--ui7-hover:#dae8f5;--ui7-active:#15588e;--ui7-active-line:#15588e;--ui7-active-text:#fff;--ui7-accent:#245b88;--ui7-version-bg:#e1effb;--ui7-version-fg:#244f72;--ui7-shadow:0 3px 10px #243e5810;--ui7-focus:#12669e}
+main[data-uiw-sidebar]>header[data-uiw-menu]{background:var(--ui7-header)!important;border:1px solid var(--ui7-border)!important;border-radius:12px;box-shadow:var(--ui7-shadow)!important}
+main[data-uiw-sidebar]>header .brand h1{letter-spacing:.25px;font-weight:750}
+main[data-uiw-sidebar]>header .brand .smalltext{line-height:1.45;letter-spacing:0}
+main[data-uiw-sidebar]>header .version{background:var(--ui7-version-bg)!important;color:var(--ui7-version-fg)!important;border:1px solid var(--ui7-border);font-weight:650;font-variant-numeric:tabular-nums}
+main[data-uiw-sidebar] :is(.uiw-nav,#fpMainNav){scrollbar-width:thin}
+main[data-uiw-sidebar] :is(.uiw-tabs,.uiw-lab-tabs) button,main[data-uiw-sidebar]>header[data-uiw-menu] :is(#themeToggle,.uiw-controls button){background:var(--ui7-control)!important;color:var(--ui7-control-text)!important;border:1px solid var(--ui7-border)!important;border-radius:9px;box-shadow:none!important;font-weight:550}
+main[data-uiw-sidebar] :is(.uiw-tabs,.uiw-lab-tabs) button[aria-pressed=true]{background:var(--ui7-active)!important;color:var(--ui7-active-text)!important;border-color:var(--ui7-active-line)!important;font-weight:700}
+main[data-uiw-sidebar] .uiw-tabs button .uiw-icon{color:var(--ui7-accent)}
+main[data-uiw-sidebar] .uiw-tabs button[aria-pressed=true] .uiw-icon{color:inherit}
+@media(hover:hover){main[data-uiw-sidebar] :is(.uiw-tabs,.uiw-lab-tabs) button[aria-pressed=false]:hover,main[data-uiw-sidebar]>header[data-uiw-menu] :is(#themeToggle,.uiw-controls button):hover{background:var(--ui7-hover)!important}}
+@media(min-width:900px) and (min-height:520px){body:not(.tw-focus-page) main[data-uiw-sidebar=true]>header[data-uiw-menu] :is(#uiWorkspaceNav,#fpMainNav){background:var(--ui7-header)!important;border-color:var(--ui7-border)!important;box-shadow:var(--ui7-shadow)!important}}
+/* Only neutral surfaces are recolored; warning, trade and directional fields retain original styles. */
+body:not(.tw-focus-page) main[data-uiw-sidebar] :is(#chartSection,#data,#forecast,#signalSection,#probSection,.uiw-lab){background:var(--ui7-panel)!important;border-color:var(--ui7-border)!important;border-radius:12px;box-shadow:var(--ui7-shadow)}
+body:not(.tw-focus-page) main[data-uiw-sidebar] :is(#chartSection,#data,#forecast,#signalSection,#probSection,.uiw-lab) h2{line-height:1.45;letter-spacing:0}
+body:not(.tw-focus-page) main[data-uiw-sidebar] :is(#chartSection,#data,#forecast,#signalSection,#probSection,.uiw-lab) .eyebrow{color:var(--ui7-accent);letter-spacing:.85px;line-height:1.5}
+body:not(.tw-focus-page) main[data-ui-workspace=chart] :is(#forecast .hero,#signalSection #siResult){background:var(--ui7-inset);border-color:var(--ui7-border)}
+main[data-uiw-sidebar] :is(#chartSection .price,#forecast .hero strong,#forecast .value){font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+main[data-uiw-sidebar] :is(.uiw-tabs button,.uiw-lab-tabs button,#uiWorkspaceMode,#uiWorkspaceCollapse,#themeToggle,#uiwSourceToggle,#uiwSourceJump):focus-visible{outline:2px solid var(--ui7-focus)!important;outline-offset:2px}
+/* No new animation; respect reduced motion for the original summary bars. */
+@media(prefers-reduced-motion:reduce){main[data-uiw-sidebar] :is(.uiw-tabs button,.uiw-lab-tabs button,.chart-tools button,#forecast .bar){transition:none!important;animation:none!important;transform:none!important}}
+/* Explicit readable neutral foregrounds on the newly styled surfaces. */
+:root{--ui7-fg:#edf4fc;--ui7-muted:#b4c5da}
+html[data-theme="light"]{--ui7-fg:#20364c;--ui7-muted:#50647a}
+main[data-uiw-sidebar]>header[data-uiw-menu],body:not(.tw-focus-page) main[data-uiw-sidebar] :is(#chartSection,#data,#forecast,#signalSection,#probSection,.uiw-lab){color:var(--ui7-fg)}
+main[data-uiw-sidebar]>header[data-uiw-menu] :is(.muted,.uiw-status),body:not(.tw-focus-page) main[data-uiw-sidebar] :is(#chartSection,#data,#forecast,#signalSection,#probSection,.uiw-lab) :is(.muted,.uiw-summary-caption):not(.green,.red,.yellow,.error){color:var(--ui7-muted)}
