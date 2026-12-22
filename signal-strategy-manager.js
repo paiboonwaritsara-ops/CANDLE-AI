@@ -1,6 +1,6 @@
 /* SM-01–08: freeze experimental weights; observe subsequent recorded signals only. No live formula changes. */
 (function(root){'use strict';
-const STORE='candle.signal.strategy.v1', SIGNALS='candle.signal.tracker.v1', VERSION='0.2.19', LIMIT=20, MIN=30;
+const STORE='candle.signal.strategy.v1', SIGNALS='candle.signal.tracker.v1', VERSION='0.2.20', LIMIT=20, MIN=30;
 const feedback=root.CandleSignalFeedback||(typeof module!=='undefined'?require('./signal-feedback.js'):null), lab=root.CandleAdaptiveSignalLab||(typeof module!=='undefined'?require('./adaptive-signal-lab.js'):null);
 const names=lab.weights([]).map(x=>x.name), dirs=['up','down'];
 function valid(s){return !!s&&typeof s.id==='string'&&typeof s.name==='string'&&s.name.length>0&&s.name.length<=60&&typeof s.key==='string'&&Number.isFinite(s.savedAt)&&s.savedAt>0&&s.method==='AW-v1'&&Array.isArray(s.weights)&&s.weights.length===4&&s.weights.every((x,i)=>x.name===names[i]&&Number.isFinite(x.weight)&&x.weight>=.5&&x.weight<=1.5)&&s.historical&&Number.isInteger(s.historical.train)&&s.historical.train>=60&&Number.isInteger(s.historical.test)&&s.historical.test>=30;}

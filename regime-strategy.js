@@ -1,6 +1,6 @@
 /* RI-v1: observational regime report. Does not select, approve or execute trades. */
 (function(root){'use strict';
-const VERSION='0.2.19', METHOD='RI-v1', SHADOW='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
+const VERSION='0.2.20', METHOD='RI-v1', SHADOW='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
 const dep=(n,f)=>root[n]||(typeof module!=='undefined'?require(f):null);
 const sh=dep('CandleShadowStrategy','./shadow-strategy.js'),sm=dep('CandleStrategyManager','./signal-strategy-manager.js'),fb=dep('CandleSignalFeedback','./signal-feedback.js'),lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js'),sq=dep('CandleStrategyQualification','./strategy-qualification.js');
 const T=['up','down','flat'], V=['high','normal','low'], MIN=30, CALLS=15;

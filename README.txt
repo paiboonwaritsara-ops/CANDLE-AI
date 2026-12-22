@@ -1,20 +1,18 @@
-CANDLE AI v0.2.19 BETA — Regime-Based Strategy Intelligence
-Base: v0.2.18 PATCH (retain every existing project file). Upload all files in this archive except README if desired, replacing same filenames. Do not delete previous files or browser storage. No worker/API changes. No live trading.
+CANDLE AI v0.2.20 BETA — Regime Strategy Comparison Lab
+Base: v0.2.19 PATCH. Retain all previous project files. Extract ZIP and upload all JS and index.html to their existing locations. README optional. Do not clear storage. Back up existing Shadow and strategies separately as in earlier versions. No worker/API changes; no live trading.
+Commit: feat: v0.2.20 Regime Strategy Comparison Lab
+Test URL: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.20
 
-Commit: feat: v0.2.19 Regime-Based Strategy Intelligence
-Test URL: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.19
+RC-01 Select group (asset/frame/provider/interval/horizon/threshold) and at least two saved strategies. All selected by default; select cohort before inspecting outcomes to reduce selection bias.
+RC-02 Use only common Shadow IDs across selected formulas, with matching timestamp, original signal, price, evidence, warnings and classified regime. Conflicting outcomes or records block ranking. Reject inconsistent frozen weights, candidate or dates.
+RC-03 Remove overlapping prediction windows chronologically before grouping, including pending windows. Score only windows resolved for every selected formula.
+RC-04 Report trend and volatility separately, including unknown metadata; do not add their counts. Unknown is not ranked.
+RC-05 Show accuracy, coverage, net score per 100 resolved (+1 correct/-1 incorrect/0 abstain) and delta against original signal. Rank net score; ties share rank.
+RC-06 Exploratory readiness: >=30 common resolved observations and >=15 directional calls for each formula and baseline in each bucket. No rank until all meet these limits. The existing AW-v1 formula abstains when EMA is flat; flat regime cannot pass the directional call gate under that rule. Do not weaken gate or fabricate predictions.
+RC-07 Flag leading formula only if score exceeds baseline; ties shown together. Descriptive only. No automatic strategy changes, approval, order execution or financial-return estimate. Selecting many subsets can create chance findings.
+RC-08 Export JSON report (not a backup or import). No new persistent storage; prior formula/Shadow archive remains unchanged.
 
-RI-01 Capture structured regime with a new Shadow prediction, before future outcome.
-RI-02 Trend: existing EMA9/21 gap >0.1% up, <-0.1% down, otherwise flat.
-RI-03 Volatility: existing ATR percentile (previous up to 100 ATR values, at least 30); >=80 high, <=20 low, else normal. Unknown if unavailable.
-RI-04 Compare original and experimental predictions within same stored strategy/group/period, removing overlapping target windows before bucketing, including pending rows in cohort selection.
-RI-05 Compare accuracy, coverage and SQ-v2 net score (+1 correct, -1 incorrect, 0 abstain), per 100 resolved. No money-return interpretation.
-RI-06 Descriptive readiness: >=30 resolved and >=15 directional predictions per formula per bucket. Unknown never ready. Thresholds are exploratory, not significance tests. Two dimensions are separate, do not add totals together.
-RI-07 Old Shadow entries without regime metadata remain readable and are counted as unknown. No retroactive labels and no new storage key. Invalid regime tags are treated as unknown. Report does not change approval or strategy selection.
-RI-08 JSON export; export Shadow archive separately as before to retain labels. No import or backup migration added.
+Use: กราฟ & วิเคราะห์ → เปรียบเทียบหลายสูตรตามสภาวะตลาด. Select group and formulas, then refresh. New Shadow entries need regime labels from v0.2.19 onward; keep collecting with Shadow. No extra API requests. Old records without labels remain unknown.
 
-Use: กราฟ & วิเคราะห์ → ประเมินสูตรแยกตามสภาวะตลาด. Select a saved strategy. Enable Shadow for new observations or manually evaluate live signal. Wait for matching target candles; no extra API requests. Old data and pending records are retained.
-
-Actual checks in this delivery: Node.js 22/22 (synthetic fixtures incl. capture and mocked analyzer dependencies, old data compatibility, timestamp/EMA mismatch, unknown, overlap, pending, duplicate, future outcome, weights, sample limits, score, other strategy, immutability); node --check 12 JS; 8 new UI ID references and unique HTML IDs (943), script order verified; ZIP CRC. Chromium smoke launch did not finish within test timeout; full browser, real data, iPad and deployment not tested.
-
-Next: Regime Strategy Comparison Lab (same-market, same-period comparison across saved formulas). No automatic switching. XM-01 remains separate, PC acceptance December 25.
+Actual checks: Node.js 23/23 synthetic tests: selection, grouping, intersection, readiness, rank ties, two dimensions, pending, unknown, flat abstention, overlap, conflicts, weights, future timestamps, duplicate IDs, three formulas, immutability, unequal net score and leader. node --check 13 JS; 9 UI ID references, 953 unique HTML IDs, final script order, ZIP CRC. Browser, iPad, market data and deployment not tested this delivery. Previous formulas unchanged except version tags; old regime labels still start at v0.2.19.
+Next proposed: v0.2.21 Regime Strategy Candidate Advisor — show candidate based on current pre-outcome market regime, with abstention on missing/ambiguous data; no automatic promotion. Revisit flat-market AW rule in a separate prospective experiment before attempting to rank that regime. XM-01 PC acceptance December 25 remains separate.
