@@ -140,3 +140,17 @@ body:not(.tw-focus-page) main[data-ui-workspace=chart] #probSection #probResults
 body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection) a{color:var(--blue)}
 @media(max-width:400px){body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .hero{grid-template-columns:minmax(0,1fr) auto}body:not(.tw-focus-page) main[data-ui-workspace=chart] .right :is(#forecast,#signalSection,#probSection){padding:11px}}
 @media(prefers-reduced-motion:reduce){body:not(.tw-focus-page) main[data-ui-workspace=chart] #forecast .bar{transition:none}}
+
+/* UI-05: ML presentation, only active in the ML workspace. */
+.uiw-lab[hidden]{display:none!important}
+.uiw-lab{min-width:0;box-sizing:border-box;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px;margin:12px 0;scroll-margin-top:120px}
+.uiw-lab h2{font-size:20px;margin:5px 0;line-height:1.4}
+.uiw-lab-head p{margin:4px 0 12px;line-height:1.55}
+.uiw-lab-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:8px}
+.uiw-lab-tabs button{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.4;text-align:left;padding:9px 10px;font-size:13px;box-shadow:none}
+.uiw-lab-tabs button[aria-pressed=true]{background:#12518a;color:white;border-color:#77bbff;font-weight:700}
+.uiw-lab-note{margin:10px 0 0;line-height:1.55}
+main[data-ui-workspace=ml] :is(#mlSection,#backtest,#probSection,#calSection,#adaptiveSection,#autoLearnSection,#experienceSection,#experienceTrainSection,#learningEvalSection,#mlAlertsSection,#safeSelectionSection,#modelSection){min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;scroll-margin-top:120px}
+main[data-ui-workspace=ml] :is(.mltable,.stats-table-wrap){max-width:100%;overflow-x:auto}
+main[data-ui-workspace=ml] :is(#mlTrain,#probRun,#calRun,#test){min-height:44px;max-width:100%;white-space:normal}
+@media(max-width:600px){.uiw-lab{padding:10px}.uiw-lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.uiw-lab-tabs button{font-size:12px;padding:7px}}
