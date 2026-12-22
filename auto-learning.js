@@ -44,7 +44,7 @@ function tick(){if(!active)return;if(document.hidden){tell('พักเมื�
  }catch(e){stop('หยุดเพื่อความปลอดภัย: '+e.message);}}
 $('alStart').onclick=start;$('alStop').onclick=()=>stop();
 for(const id of ['marketPair','marketFrame','horizon','threshold','file'])$(id).addEventListener('change',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการตั้งค่าหรือข้อมูล • กดเริ่มใหม่');else choice();});
-for(const id of ['demo','liveStop','bridgeLive','bridgeAnalysis'])$(id).addEventListener('click',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการเชื่อมต่อ • กดเริ่มใหม่');},true);
+for(const id of ['demo','liveStop','bridgeLive'])$(id).addEventListener('click',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการเชื่อมต่อ • กดเริ่มใหม่');},true);
 $('liveAuto').addEventListener('change',()=>{if(active&&!$('liveAuto').checked)stop('หยุดการรีเฟรชโดยผู้ใช้');});
 root.addEventListener('storage',e=>{if(active&&(e.key===null||['candle.ml.journal.v1','candle.ml.experience.v1'].includes(e.key)))stop('หยุด: คลังถูกแก้ไขจากอีกแท็บ • เปิดหน้าใหม่ก่อนเริ่ม');});
 document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)tell('พักเมื่อหน้าเว็บไม่แสดง');});

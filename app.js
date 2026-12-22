@@ -93,7 +93,10 @@ window.CandleRiskSnapshot=()=>({...window.CandleAnalysisSnapshot(),interval:live
 /* DATA bridge: validated selection, awaited REST load, no simulated fallback. */
 window.CandleMarketBridgeLoad=async (pair,minutes)=>{
  const cfg=M.config(pair,minutes); // throws before changing state on unsupported choice
- leaveMarket(); // cancel pending requests and pause auto refresh
+ // Same selection: do not stop the foreground refresh or restart an in-flight request.
+ if(sameMarket(choice(),cfg)){
+  if(marketState==='loading')return {ok:false,busy:true,reason:'กำลังโหลดตลาดนี้อยู่ • รอผลรอบปัจจุบัน'};
+ }else leaveMarket(); // actual selection change cancels outstanding requests and pauses refresh
  if($('marketPair').value!==cfg.pair){$('marketPair').value=cfg.pair;$('marketPair').dispatchEvent(new Event('change',{bubbles:true}));}
  if($('marketFrame').value!==String(cfg.minutes)){$('marketFrame').value=String(cfg.minutes);$('marketFrame').dispatchEvent(new Event('change',{bubbles:true}));}
  const pending=loadMarket(),gen=marketGeneration;await pending;
