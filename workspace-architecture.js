@@ -35,7 +35,7 @@ const mlViews={
 };
 let mlView='train';
 function revealMl(target){if(!target||mlView==='all')return;for(const [part,ks] of keys){if(ks.includes('ml')&&(part===target||part.contains(target))){if(mlViews[mlView].ids.split(' ').includes(part.id))return;const entry=Object.entries(mlViews).find(([name,v])=>name!=='all'&&v.ids.split(' ').includes(part.id));if(entry)mlView=entry[0];return;}}}
-if(lab)lab.addEventListener('click',e=>{const b=e.target.closest('button[data-ml-view]');if(!b||!Object.hasOwn(mlViews,b.dataset.mlView)||active!=='ml')return;mlView=b.dataset.mlView;select('ml');if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);lab.scrollIntoView({block:'start'});});
+if(lab)lab.addEventListener('click',e=>{const b=e.target.closest('button[data-ml-view]');if(!b||!Object.hasOwn(mlViews,b.dataset.mlView)||active!=='ml')return;mlView=b.dataset.mlView;select('ml');clearHash();lab.scrollIntoView({block:'start'});});
 
 // UI-03: collapse only presentation of the chart source panel. Never change its controls or values.
 const source=document.getElementById('data'),sourceToggle=document.getElementById('uiwSourceToggle'),sourceJump=document.getElementById('uiwSourceJump');
@@ -47,8 +47,12 @@ if(sourceJump)sourceJump.addEventListener('click',()=>{setSource(true);if(source
 setSource(false);
 function revealSource(target){if(source&&target&&(source===target||source.contains(target)))setSource(true);}
 
+// UI-08: keep navigation usable even if history is restricted by an embedded browser.
+function clearHash(){if(!location.hash)return;try{history.replaceState(history.state,'',location.href.split('#')[0]);}catch{/* workspace selection still succeeds */}}
+let navFrame=0;
+function revealActiveTab(){cancelAnimationFrame(navFrame);navFrame=requestAnimationFrame(()=>{const b=buttons.find(x=>x.dataset.workspace===active),strip=nav.querySelector('.uiw-tabs');if(!b||!strip||!b.getClientRects().length)return;const r=b.getBoundingClientRect(),t=strip.getBoundingClientRect();if(strip.scrollWidth>strip.clientWidth){if(r.left<t.left)strip.scrollLeft+=r.left-t.left-4;else if(r.right>t.right)strip.scrollLeft+=r.right-t.right+4;}if(nav.scrollHeight>nav.clientHeight){const n=nav.getBoundingClientRect();if(r.top<n.top)nav.scrollTop+=r.top-n.top-4;else if(r.bottom>n.bottom)nav.scrollTop+=r.bottom-n.bottom+4;}});}
 function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
-function groupFor(target){if(!target)return null;if(target.id==='chartSection')return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;if(part.id==='probSection')return 'ml';return ks[0];}}return null;}
+function groupFor(target){if(!target)return null;const chart=document.getElementById('chartSection');if(chart&&(target===chart||(chart.contains(target)&&!['market','chart','all'].includes(active))))return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;if(part.id==='probSection')return 'ml';return ks[0];}}return null;}
 function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.dataset.uiWorkspace=key;
  if(lab)lab.hidden=key!=='ml';
  for(const b of labTabs)b.setAttribute('aria-pressed',String(b.dataset.mlView===mlView));
@@ -58,12 +62,13 @@ function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.datase
  if(layout)layout.classList.toggle('uiw-off',columns.every(c=>c.classList.contains('uiw-off')));
  for(const grid of main.querySelectorAll('.layout .bottom-grid'))grid.classList.toggle('uiw-off',Array.from(grid.children).every(p=>p.classList.contains('uiw-off')));
  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.workspace===key));
+ revealActiveTab();
  if(status)status.textContent='พื้นที่ทำงาน: '+groups[key].label+' · การสลับหมวดไม่เปลี่ยนการตั้งค่า';
  // Canvas may have resized to zero while off-screen; request existing resize handlers when shown.
  cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
 }
 function fromHash(){const t=targetFor(location.hash);if(!t)return;const k=groupFor(t);if(k==='ml'){revealMl(t);select(k);}else if(k&&k!==active)select(k);revealSource(t);}
-nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);if(b.dataset.workspace==='chart'){const a=document.getElementById('liveAnalysisNav');if(a)a.click();else window.scrollTo(0,0);}else window.scrollTo(0,0);});
+nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);clearHash();if(b.dataset.workspace==='chart'){const a=document.getElementById('liveAnalysisNav');if(a)a.click();else window.scrollTo(0,0);}else window.scrollTo(0,0);});
 // Existing links retain their own handlers and default anchor behavior.
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const t=targetFor(a.getAttribute('href'));const k=groupFor(t);if(k==='ml'){revealMl(t);select(k);}else if(k&&k!==active)select(k);revealSource(t);},true);
 window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));});
@@ -92,7 +97,7 @@ if(header&&controls&&modeButton&&collapseButton){
  }
  function queueGeometry(){if(!geometryFrame)geometryFrame=requestAnimationFrame(geometry);}
  function syncSidebar(){main.dataset.uiwSidebar=String(wide.matches&&!collapsed);queueGeometry();}
- function layoutChanged(){syncSidebar();cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ function layoutChanged(){syncSidebar();revealActiveTab();cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  window.addEventListener('scroll',queueGeometry,{passive:true});
  window.addEventListener('resize',queueGeometry);
  if(wide.addEventListener)wide.addEventListener('change',layoutChanged);else wide.addListener(layoutChanged);
