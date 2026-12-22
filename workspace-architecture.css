@@ -28,3 +28,26 @@ main > header[data-uiw-menu=workspace][data-uiw-collapsed=false] > #uiWorkspaceN
 main > header[data-uiw-menu] .uiw-tabs{padding-bottom:2px;max-width:100%}
 main > header[data-uiw-menu] .uiw-status{margin-top:2px}
 @media(max-width:600px){main > header[data-uiw-menu]{padding:8px!important;gap:5px!important}main > header[data-uiw-menu] > .brand{flex:1 0 100%!important}main > header[data-uiw-menu] > .brand h1{font-size:20px}main > header[data-uiw-menu] > .version{font-size:10px;padding:4px 6px}main > header[data-uiw-menu] > .uiw-controls button,main > header[data-uiw-menu] > #themeToggle{font-size:12px;padding:6px 8px}}
+
+/* UI-02: one responsive navigation surface; workspace controls keep original IDs. */
+.uiw-tabs button{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left}
+.uiw-icon{width:21px;height:21px;flex:0 0 21px;color:var(--blue,#75baff);pointer-events:none}
+.uiw-tabs button[aria-pressed=true] .uiw-icon{color:inherit}
+@media(min-width:900px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true]{--uiw-rail:196px;--uiw-gap:14px;padding-left:calc(var(--uiw-rail) + var(--uiw-gap) + 12px)!important;padding-right:12px!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > header[data-uiw-menu=workspace]{margin-left:calc(0px - var(--uiw-rail) - var(--uiw-gap))!important;width:auto!important;max-width:none!important;overflow:visible!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > header[data-uiw-menu=workspace][data-uiw-collapsed=false] > #uiWorkspaceNav{position:fixed!important;left:var(--uiw-sidebar-left,12px)!important;top:var(--uiw-sidebar-top,90px)!important;bottom:auto!important;width:var(--uiw-rail)!important;max-width:var(--uiw-rail)!important;max-height:calc(100vh - var(--uiw-sidebar-top,90px) - 12px);max-height:calc(100dvh - var(--uiw-sidebar-top,90px) - 12px);overflow:auto;overscroll-behavior:contain;padding:9px!important;border:1px solid var(--line);border-radius:13px;background:var(--card);color:inherit;z-index:30;box-shadow:0 8px 24px #0002}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] .uiw-tabs{display:flex;flex-direction:column;align-items:stretch;gap:6px;overflow:visible;padding:0;max-width:100%}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] .uiw-tabs button{width:100%;flex:0 0 auto;min-height:45px;white-space:normal;overflow-wrap:anywhere;padding:7px 9px;font-size:13px;line-height:1.3}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] .uiw-status{font-size:11px;line-height:1.5;padding:9px 4px 2px;margin:8px 0 0;border-top:1px solid var(--line)}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > .layout > *{min-width:0}
+}
+/* A narrow content area should not inherit the viewport's three-column breakpoint. */
+@media(min-width:900px) and (max-width:1299px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=market] > .layout,body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=all] > .layout{grid-template-columns:minmax(0,1fr)!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > .layout > .sidebar{grid-column:1/-1!important}
+}
+@media(min-width:1300px) and (max-width:1499px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=market] > .layout,body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=all] > .layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > .layout > .sidebar{grid-column:1/-1!important}
+}

@@ -43,7 +43,24 @@ const initial=targetFor(location.hash);select('home');if(initial){fromHash();req
 nav.hidden=false;
 if(header&&controls&&modeButton&&collapseButton){
  let mode='workspace',collapsed=false;
- function paint(){header.dataset.uiwMenu=mode;header.dataset.uiwCollapsed=String(collapsed);modeButton.textContent=mode==='workspace'?'เมนูเดิม':'เมนูใหม่';modeButton.setAttribute('aria-pressed',String(mode==='legacy'));collapseButton.textContent=collapsed?'▾ ขยายเมนู':'▴ ย่อเมนู';collapseButton.setAttribute('aria-expanded',String(!collapsed));}
+ const wide=window.matchMedia('(min-width:900px)');
+ let geometryFrame=0, resizeFrame=0;
+ function geometry(){
+  geometryFrame=0;
+  if(main.dataset.uiwSidebar!=='true')return;
+  const r=main.getBoundingClientRect(), h=header.getBoundingClientRect();
+  main.style.setProperty('--uiw-sidebar-left',Math.max(8,r.left+12)+'px');
+  main.style.setProperty('--uiw-sidebar-top',Math.max(8,h.bottom+10)+'px');
+ }
+ function queueGeometry(){if(!geometryFrame)geometryFrame=requestAnimationFrame(geometry);}
+ function syncSidebar(){main.dataset.uiwSidebar=String(wide.matches&&mode==='workspace'&&!collapsed);queueGeometry();}
+ function layoutChanged(){syncSidebar();cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+ window.addEventListener('scroll',queueGeometry,{passive:true});
+ window.addEventListener('resize',queueGeometry);
+ if(wide.addEventListener)wide.addEventListener('change',layoutChanged);else wide.addListener(layoutChanged);
+ if(typeof ResizeObserver==='function')new ResizeObserver(queueGeometry).observe(header);
+
+ function paint(){header.dataset.uiwMenu=mode;header.dataset.uiwCollapsed=String(collapsed);modeButton.textContent=mode==='workspace'?'เมนูเดิม':'เมนูใหม่';modeButton.setAttribute('aria-pressed',String(mode==='legacy'));collapseButton.textContent=collapsed?'▾ ขยายเมนู':'▴ ย่อเมนู';collapseButton.setAttribute('aria-expanded',String(!collapsed));layoutChanged();}
  modeButton.addEventListener('click',()=>{mode=mode==='workspace'?'legacy':'workspace';collapsed=false;paint();});
  collapseButton.addEventListener('click',()=>{collapsed=!collapsed;paint();});
  controls.hidden=false;paint();

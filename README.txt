@@ -1,6 +1,6 @@
-CANDLE AI v0.2.30a BETA | UI-01a Compact Navigation Fix
-Base: v0.2.30. Upload all five files into the existing repository root; preserve all other assets and scripts. No Cloudflare changes.
-Fix: only one navigation surface shown by default. New workspace tabs remain; button เมนูเดิม switches to legacy navigation, เมนูใหม่ restores workspace tabs. ย่อเมนู/ขยายเมนู hides/restores either navigation surface. Original navigation and its IDs/links remain in DOM. Compact header layout and horizontal tab scrolling. Existing workspace grouping, anchor routing, theme and market/ML logic unchanged. No local storage changes.
-Verification: all 1031 original element IDs preserved, all 73 script tags preserved in order (cache version updated only on beta-center and workspace scripts), Node syntax checks 2/2. Chromium isolated navigation harness: 57/57 checks across 1440x900, 1024x768, 390x844, with simulated sticky header and conflicting legacy styles. Full original external scripts/styles were not loaded in harness; full app, real iPad, actual market/ML and theme integration remain user acceptance tasks.
-Commit: fix: v0.2.30a Remove Duplicate Navigation and Compact Header
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.30a
+CANDLE AI v0.2.31 BETA | UI-02 Sidebar Navigation
+Base: v0.2.30a. Upload all 5 files to existing repository root, preserving every other file. No Cloudflare changes.
+UI: workspace navigation displays as a left vertical sidebar at viewport widths >=900 CSS pixels, with accessible text and decorative SVG icons. Smaller screens retain horizontal scrollable navigation. Collapse hides sidebar and restores width. Legacy mode retains original navigation and restores width. No market, ML, strategy, storage, or trading changes. For intermediate desktop widths the market/all layout uses fewer columns to avoid squeezing chart content. Existing focus-page behavior retained. Sidebar position follows header geometry on scroll and resize.
+Verification: original 1034 ID occurrences and 73 script tags/order retained (version query updates only). Node syntax 2/2. Chromium isolated navigation tests 90/90 on actual HTML with inline CSS, workspace CSS/JS and simulated sticky header at 1440x900, 1024x768, 768x1024 and 390x844. Other external styles and scripts not loaded; real full-app, iPad, PC, market/ML integration and theme tests remain acceptance tasks.
+Commit: feat: v0.2.31 Add Responsive Sidebar Navigation
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.31
