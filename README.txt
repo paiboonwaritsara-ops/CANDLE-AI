@@ -1,7 +1,20 @@
-CANDLE AI v0.2.8a Beta — Chart First Layout
-Requires deployed v0.2.8. Keep all existing files; stop auto-learning and back up data before updating.
-Upload index.html and beta-center.js to repository root. README is documentation only. No changes to signal-intelligence.js or any market, ML, paper trading or storage logic.
-Commit: fix: v0.2.8a Chart First Layout
-Test URL after deployment: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.8a
-Chart & Analysis: graph, chart controls and indicators now precede capture controls, market data bridge and recovery status. Chart title and focus button remain at top for easy access. Right analysis column unchanged. All original element IDs and script references retained except beta-center version query. Existing chart focus mode still restores controls below chart.
-Tests: 8 static HTML assertions; Node syntax check for beta-center.js; 6 isolated Chromium layout checks (820x1180, 1180x820, chart focus and Escape restore). No real market, full app, iPad Safari or deployment test. Branding and other existing files must be retained. No new API calls.
+CANDLE AI v0.2.9 BETA — Signal Performance Tracker
+Base: v0.2.8a (accepted by user). Upload index.html, beta-center.js,
+signal-intelligence.js, signal-tracker.js to the existing repository root.
+Keep all previous files and browser storage. README is optional to upload.
+
+วิธีใช้: กราฟ & วิเคราะห์ → โหลดตลาดจริง → ประเมินหลักฐานล่าสุด
+→ ติดตามผลวิเคราะห์จริง (อยู่ถัดจากกล่องรวมหลักฐาน) → ตรวจผลจากกราฟปัจจุบัน
+บันทึกครั้งแรกต่อสินทรัพย์/กรอบ/ผู้ให้บริการ/แท่งปิด/เป้าหมาย/เกณฑ์
+เมื่อกดประเมินขณะที่แท่งยังไม่ถึงแท่งถัดไป; Demo/CSV ไม่ถูกบันทึก
+ตรวจผลเมื่อมีแท่งปิดตรงเวลาและต่อเนื่องครบ โดยราคาเริ่มต้องตรงเดิม
+งดสรุปไม่ถูกนับเป็นทายถูกหรือผิด; แสดง coverage และตัวอย่างไม่ซ้อน
+ตรวจอัตโนมัติทุก 15 วินาทีขณะเปิดหน้า โดยไม่เรียก API เพิ่ม
+คลัง LocalStorage แยก 2,000 รายการ; เต็มแล้วหยุดเพิ่ม ไม่ลบรายการเดิม
+ส่งออก JSON แยกก่อนล้างข้อมูลเว็บ; ยังไม่รวมใน Complete Backup และยังไม่มี import
+ใช้แท็บเดียวเพื่อหลีกเลี่ยงการเขียนพร้อมกัน; ไม่เปลี่ยนโมเดลหรือบัญชีจำลอง
+ข้อจำกัด: ไม่มีการดึงย้อนหลังเพิ่มเพื่อเติมช่องว่าง; ขาดแท่งจะคงรอผล
+ผลสถิติจากครั้งที่ผู้ใช้กดประเมิน ไม่ใช่ backtest หรือผลกำไรจริง
+ทดสอบ Node 20/20, UI ID 10/10, syntax passed. Chromium navigation
+blocked by environment; not verified in actual browser, iPad, live market.
+Commit: feat: v0.2.9 Signal Performance Tracker
