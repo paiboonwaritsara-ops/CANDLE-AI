@@ -154,3 +154,60 @@ main[data-ui-workspace=ml] :is(#mlSection,#backtest,#probSection,#calSection,#ad
 main[data-ui-workspace=ml] :is(.mltable,.stats-table-wrap){max-width:100%;overflow-x:auto}
 main[data-ui-workspace=ml] :is(#mlTrain,#probRun,#calRun,#test){min-height:44px;max-width:100%;white-space:normal}
 @media(max-width:600px){.uiw-lab{padding:10px}.uiw-lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.uiw-lab-tabs button{font-size:12px;padding:7px}}
+
+/* UI-06: responsive workspace sizing, safe areas and local overflow.
+   No market, calculation, storage or trade changes. */
+body:not(.tw-focus-page) main[data-uiw-sidebar]{--uiw-edge-left:max(12px,env(safe-area-inset-left));--uiw-edge-right:max(12px,env(safe-area-inset-right));padding-bottom:max(24px,env(safe-area-inset-bottom))!important;min-width:0}
+body:not(.tw-focus-page) main[data-uiw-sidebar=false]{padding-left:var(--uiw-edge-left)!important;padding-right:var(--uiw-edge-right)!important}
+@media(min-width:900px) and (min-height:520px){body:not(.tw-focus-page) main[data-uiw-sidebar=true]{padding-left:calc(var(--uiw-edge-left) + var(--uiw-rail) + var(--uiw-gap))!important;padding-right:var(--uiw-edge-right)!important}}
+main[data-uiw-sidebar] :is(.card,.layout,.bottom-grid,.ud-grid,.ud-side,.ud-middle,.ud-right,.ud-box,.gd-grid,.gd-subgrid,.tw-grid,.tw-chart,.tw-panel,.beta-grid){min-width:0;max-width:100%}
+main[data-uiw-sidebar] .card :is(button,select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){min-width:0;max-width:100%}
+main[data-uiw-sidebar] .card :is(button,.file){white-space:normal;overflow-wrap:anywhere}
+main[data-uiw-sidebar] .card :is(p,dd,li,summary,a){overflow-wrap:anywhere}
+main[data-uiw-sidebar] .card :is(img,canvas,svg,iframe,video){max-width:100%}
+main[data-uiw-sidebar] .uiw-table-scroll{min-width:0!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-inline:contain;scrollbar-width:thin}
+main[data-uiw-sidebar] .uiw-table-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+main[data-uiw-sidebar] table.uiw-table-direct{display:block;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+main[data-uiw-sidebar] .card :is(.section-title,.charthead){flex-wrap:wrap}
+/* Base mobile styles stay usable without container-query support. */
+@media(max-width:899px){
+ main[data-uiw-sidebar] > header[data-uiw-menu] > #fpMainNav{position:static!important;overflow:visible!important;max-height:none!important;gap:6px}
+ main[data-uiw-sidebar] > header[data-uiw-menu] #fpMainNav .ws-group{min-width:0;max-width:100%}
+ main[data-uiw-sidebar] > header[data-uiw-menu] #fpMainNav .ws-menu{position:static!important;max-width:100%;min-width:0!important;max-height:none!important;box-shadow:none}
+ main[data-uiw-sidebar] > header[data-uiw-menu] #fpMainNav details:not([open])>.ws-menu{display:none!important}
+ main[data-uiw-sidebar] > header[data-uiw-menu] #fpMainNav .ws-menu a{white-space:normal;overflow-wrap:anywhere}
+ body:not(.tw-focus-page) main[data-uiw-sidebar] #unifiedDashboard:not(.tw-open) .ud-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px}
+ body:not(.tw-focus-page) main[data-uiw-sidebar] #unifiedDashboard:not(.tw-open) .ud-grid>*{grid-column:1!important;grid-row:auto!important}
+}
+@media(max-width:600px){
+ main[data-uiw-sidebar] > header[data-uiw-menu]{position:relative!important;top:auto!important;margin-bottom:10px!important}
+ main[data-uiw-sidebar] > header[data-uiw-menu] > .brand{gap:8px!important;flex:1 0 100%!important}
+ main[data-uiw-sidebar] > header[data-uiw-menu] > .brand h1{font-size:clamp(17px,5vw,21px)!important;line-height:1.25;overflow-wrap:anywhere}
+ main[data-uiw-sidebar] > header[data-uiw-menu] > .uiw-controls{flex-wrap:wrap;max-width:100%}
+ main[data-uiw-sidebar] > header[data-uiw-menu] :is(.uiw-controls button,#themeToggle){min-height:44px;white-space:normal}
+ main[data-uiw-sidebar] .card{padding:11px}
+ main[data-uiw-sidebar] .card :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file])){font-size:16px}
+ main[data-uiw-sidebar] .card :is(.bk-actions,.bridge-actions,.risk-actions,.cap-actions)>*{min-width:0;max-width:100%}
+ main[data-uiw-sidebar] .card :is(.gd-metrics,.ud-ohlc-grid,.tw-bal){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ main[data-uiw-sidebar] .card :is(.gd-subgrid,.ud-metrics,.beta-grid,.int-grid,.risk-grid,.sum-grid,.vision-grid,.cap-grid,.ocr-grid,.mm-grid,.ad-grid,.exp-grid){grid-template-columns:minmax(0,1fr)!important}
+ main[data-uiw-sidebar] .card .row{grid-template-columns:62px minmax(0,1fr) 46px;gap:5px}
+ main[data-uiw-sidebar] .card .row .value{font-size:16px}
+ main[data-uiw-sidebar] .uiw-lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){main[data-uiw-sidebar] .uiw-lab-tabs{grid-template-columns:minmax(0,1fr)}main[data-uiw-sidebar] .card .metrics{grid-template-columns:minmax(0,1fr)}main[data-uiw-sidebar] .card .chart-tools button{font-size:12px;min-width:0;white-space:normal}}
+/* Short landscape windows: release the sticky header and the side rail. */
+@media(max-height:519px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar] > header[data-uiw-menu]{position:relative!important;top:auto!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar] #fpMainNav .ws-menu{position:static!important;max-width:100%;min-width:0!important;max-height:none!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar] #fpMainNav details:not([open])>.ws-menu{display:none!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar][data-ui-workspace=chart]>.layout:not(.ws-chart-focus) #chart{height:clamp(240px,75vh,380px)!important}
+}
+/* Fit dashboard to available content, rather than the full viewport with rail. */
+@media(min-width:900px) and (max-width:1299px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.65fr)!important;gap:10px}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-side{grid-column:1/-1!important;grid-row:1!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-middle{grid-column:1!important;grid-row:2!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-right{grid-column:2!important;grid-row:2!important}
+}
+@media(min-width:900px) and (max-width:1099px){body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-grid{grid-template-columns:minmax(0,1fr)!important}body:not(.tw-focus-page) main[data-uiw-sidebar=true] #unifiedDashboard:not(.tw-open) .ud-right{grid-column:1!important;grid-row:3!important}}
+@media(prefers-reduced-motion:reduce){main[data-uiw-sidebar] .uiw-tabs button:active{transform:none}}

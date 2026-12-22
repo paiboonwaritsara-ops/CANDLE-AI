@@ -69,16 +69,25 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));});
 // Existing deep links should work on a fresh load, even into a different group.
 const initial=targetFor(location.hash);select('home');if(initial){fromHash();requestAnimationFrame(()=>initial.scrollIntoView({block:'start'}));}
+// UI-06: annotate existing scroll wrappers in place (no table or control replacement).
+for(const table of main.querySelectorAll('table')){
+ const wrap=table.parentElement;
+ if(wrap?.tagName==='DIV' && (wrap.children.length===1 || wrap.style.overflowX==='auto' || /(?:scroll|table-wrap|mltable|bk-table|adv-table)/.test(wrap.className))){
+  wrap.classList.add('uiw-table-scroll');
+  if(!wrap.hasAttribute('tabindex'))wrap.tabIndex=0;
+  if(!wrap.hasAttribute('aria-label'))wrap.setAttribute('aria-label','ตารางข้อมูล เลื่อนซ้ายขวาได้');
+ }else table.classList.add('uiw-table-direct');
+}
 nav.hidden=false;
 if(header&&controls&&modeButton&&collapseButton){
  let mode='workspace',collapsed=false;
- const wide=window.matchMedia('(min-width:900px)');
+ const wide=window.matchMedia('(min-width:900px) and (min-height:520px)');
  let geometryFrame=0, resizeFrame=0;
  function geometry(){
   geometryFrame=0;
   if(main.dataset.uiwSidebar!=='true')return;
-  const r=main.getBoundingClientRect(), h=header.getBoundingClientRect();
-  main.style.setProperty('--uiw-sidebar-left',Math.max(8,r.left+12)+'px');
+  const h=header.getBoundingClientRect();
+  main.style.setProperty('--uiw-sidebar-left',Math.max(8,h.left)+'px');
   main.style.setProperty('--uiw-sidebar-top',Math.max(8,h.bottom+10)+'px');
  }
  function queueGeometry(){if(!geometryFrame)geometryFrame=requestAnimationFrame(geometry);}
