@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CANDLE AI">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5e8ff"/><stop offset="1" stop-color="#3199e4"/></linearGradient></defs>
+<path d="M10 38A24 24 0 0 1 39 9" stroke="url(#a)" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g stroke-linecap="round" stroke-width="2.3"><path d="M16 27V47" stroke="#55c7ed"/><path d="M25 20V49" stroke="#f1ad69"/><path d="M34 15V48" stroke="#51d3ba"/><path d="M43 21V46" stroke="#599ce7"/><path d="M52 7V40" stroke="#ef807f"/></g>
+<rect x="12.5" y="32" width="7" height="12" rx="2" fill="#55c7ed"/><rect x="21.5" y="25" width="7" height="17" rx="2" fill="#f1ad69"/><rect x="30.5" y="21" width="7" height="23" rx="2" fill="#51d3ba"/><rect x="39.5" y="27" width="7" height="15" rx="2" fill="#599ce7"/><rect x="48.5" y="12" width="7" height="17" rx="2" fill="#ef807f"/>
+<path d="M7 42Q29 63 58 41Q49 57 31 58Q14 58 7 42Z" fill="url(#a)"/>
+</svg>
