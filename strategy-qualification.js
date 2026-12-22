@@ -1,6 +1,6 @@
 /* SQ-v2: descriptive, read-only review of prospective Shadow pairs. Never promotes a strategy. */
 (function(root){'use strict';
-const VERSION='0.2.18', SHADOW='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
+const VERSION='0.2.19', SHADOW='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
 const dep=(n,f)=>root[n]||(typeof module!=='undefined'?require(f):null);
 const sh=dep('CandleShadowStrategy','./shadow-strategy.js'), sm=dep('CandleStrategyManager','./signal-strategy-manager.js'), fb=dep('CandleSignalFeedback','./signal-feedback.js'), lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js');
 const RULES=Object.freeze({resolved:90,minMainCalls:30,minTrialCalls:45,perBlock:15,perBlockMain:5,perBlockTrial:10,blocks:3,delta:5,minCoverage:50,maxCoverageDrop:10});

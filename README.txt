@@ -1,26 +1,20 @@
-CANDLE AI v0.2.18 BETA — Strategy Evaluation Improvement (SQ-v2 / SR-v2 / CC-v2)
+CANDLE AI v0.2.19 BETA — Regime-Based Strategy Intelligence
+Base: v0.2.18 PATCH (retain every existing project file). Upload all files in this archive except README if desired, replacing same filenames. Do not delete previous files or browser storage. No worker/API changes. No live trading.
 
-ติดตั้ง: สำรอง Complete Backup และส่งออก Strategy / Shadow / Champion / Approval JSON แยกก่อน
-แตก ZIP แล้วอัปโหลดไฟล์ทั้งหมดทับ v0.2.17 ในตำแหน่งเดิม เก็บไฟล์อื่นทั้งหมดไว้
-Commit: fix: v0.2.18 Strategy Evaluation Improvement
-https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.18
+Commit: feat: v0.2.19 Regime-Based Strategy Intelligence
+Test URL: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.19
 
-หลักการ: ประเมินคู่ Shadow ที่ตรวจผลแล้วทุกคู่ รวมการงดสรุป ไม่ใช่เฉพาะคู่ที่ทั้งสองออกทิศ
-คะแนนถูก +1 ผิด -1 งดสรุป 0; คะแนนสุทธิ = 100*(ถูก-ผิด)/จำนวนผลตรวจร่วม
-Accuracy และ Coverage ยังคงแสดงแยก; งดสรุปแยกผลจริงออกข้าง / มีทิศ
-คะแนนไม่ใช่เปอร์เซ็นต์ความแม่นยำ ไม่ใช่กำไร และไม่ใช่คำแนะนำซื้อขาย
-SQ-v2: ผลตรวจร่วม >=90, หลักออกทิศ >=30, ทดลอง >=45; 3 ช่วง แต่ละช่วง >=15 ผล หลัก >=5 ทดลอง >=10;
-คะแนนสุทธิทดลองเหนือหลัก >=5 ต่อ 100 ผล และไม่ด้อยกว่าในทุกช่วง; coverage ทดลอง >=50% และลดไม่เกิน 10 pp
-SR-v2: จัดอันดับคะแนนสุทธิบนผลตรวจร่วมเดียวกัน >=90 แต่ละช่วง >=15; หลัก >=30, ทดลองทุกสูตร >=45; คะแนนเท่ากันอันดับร่วม
-CC-v2: เริ่มการแข่งขันจากข้อมูลใหม่เท่านั้น; ตรวจสุขภาพคะแนนสุทธิ 30 ผลก่อนหน้าและ 30 ล่าสุด เตือนเมื่อคะแนนลด >=10
-รอบ CC-v1 เดิมไม่ถูกลบ แต่ไม่สามารถส่งตรวจหรืออนุมัติด้วยเกณฑ์ใหม่ได้ ให้ถอนรอบที่ยังทำงานแล้วเริ่มรอบ CC-v2 ใหม่
-SA-v2: ตรวจการแข่งขันใหม่ก่อนอนุมัติ บันทึก ruleVersion SQ-v2; อ่านประวัติอนุมัติเก่าได้; ไม่เปลี่ยนสูตรอัตโนมัติ
-ไม่มีการแก้กฎทำนาย SI-v1 หรือ AW-v1 หรือฐานข้อมูลเดิม และไม่เรียก API เพิ่มเติม
+RI-01 Capture structured regime with a new Shadow prediction, before future outcome.
+RI-02 Trend: existing EMA9/21 gap >0.1% up, <-0.1% down, otherwise flat.
+RI-03 Volatility: existing ATR percentile (previous up to 100 ATR values, at least 30); >=80 high, <=20 low, else normal. Unknown if unavailable.
+RI-04 Compare original and experimental predictions within same stored strategy/group/period, removing overlapping target windows before bucketing, including pending rows in cohort selection.
+RI-05 Compare accuracy, coverage and SQ-v2 net score (+1 correct, -1 incorrect, 0 abstain), per 100 resolved. No money-return interpretation.
+RI-06 Descriptive readiness: >=30 resolved and >=15 directional predictions per formula per bucket. Unknown never ready. Thresholds are exploratory, not significance tests. Two dimensions are separate, do not add totals together.
+RI-07 Old Shadow entries without regime metadata remain readable and are counted as unknown. No retroactive labels and no new storage key. Invalid regime tags are treated as unknown. Report does not change approval or strategy selection.
+RI-08 JSON export; export Shadow archive separately as before to retain labels. No import or backup migration added.
 
-ผลทดสอบ: Node.js 23/23 ด้วยข้อมูลสังเคราะห์ (รวมกรณีทั้งสองสูตรออกทิศตรงกัน แต่สูตรทดลองออกทิศเพิ่มแล้วถูก/ผิด)
-ตรวจ syntax JS 11 ไฟล์; HTML ไม่มี ID ซ้ำ ตรวจ 36 direct ID references ใน 4 โมดูล
-ยังไม่ยืนยันเบราว์เซอร์จริง/iPad/ตลาดจริง; เกณฑ์เป็น heuristic ทดลอง ไม่รับรองผลกำไรหรือนัยสำคัญทางสถิติ
+Use: กราฟ & วิเคราะห์ → ประเมินสูตรแยกตามสภาวะตลาด. Select a saved strategy. Enable Shadow for new observations or manually evaluate live signal. Wait for matching target candles; no extra API requests. Old data and pending records are retained.
 
-ตรวจรับ: เวอร์ชัน / กราฟ / คลังเดิม / SQ คะแนนสุทธิและ Accuracy / จำนวนงดสรุป / SR / CC รอบเก่าและใหม่ / SA ป้องกันรอบเก่า / JSON / ML / Paper Trading
-หากข้อมูลไม่พอ ให้พักการทดสอบผลคะแนนและการอนุมัติจริง ไม่ถือว่าผ่านจากหน้าจออย่างเดียว
-XM-01 รอตรวจรับ PC วันที่ 25 ธันวาคม ไม่เกี่ยวกับแพตช์นี้
+Actual checks in this delivery: Node.js 22/22 (synthetic fixtures incl. capture and mocked analyzer dependencies, old data compatibility, timestamp/EMA mismatch, unknown, overlap, pending, duplicate, future outcome, weights, sample limits, score, other strategy, immutability); node --check 12 JS; 8 new UI ID references and unique HTML IDs (943), script order verified; ZIP CRC. Chromium smoke launch did not finish within test timeout; full browser, real data, iPad and deployment not tested.
+
+Next: Regime Strategy Comparison Lab (same-market, same-period comparison across saved formulas). No automatic switching. XM-01 remains separate, PC acceptance December 25.

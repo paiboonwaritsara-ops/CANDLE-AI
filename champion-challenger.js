@@ -1,6 +1,6 @@
 /* CC-v2: frozen challenger review, prospective Shadow only. No activation or orders. */
 (function(root){'use strict';
-const VERSION='0.2.18',STORE='candle.signal.champion.v1',SHADOW='candle.signal.shadow.v1',STRATEGIES='candle.signal.strategy.v1',LIMIT=20;
+const VERSION='0.2.19',STORE='candle.signal.champion.v1',SHADOW='candle.signal.shadow.v1',STRATEGIES='candle.signal.strategy.v1',LIMIT=20;
 const dep=(n,f)=>root[n]||(typeof module!=='undefined'?require(f):null),sm=dep('CandleStrategyManager','./signal-strategy-manager.js'),sh=dep('CandleShadowStrategy','./shadow-strategy.js'),sq=dep('CandleStrategyQualification','./strategy-qualification.js'),fb=dep('CandleSignalFeedback','./signal-feedback.js'),lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js');
 const RULES=Object.freeze({window:30,drop:10,minPairs:60,minResolved:90});
 const copy=x=>JSON.parse(JSON.stringify(x));

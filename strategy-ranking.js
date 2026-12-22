@@ -1,6 +1,6 @@
 /* SR-v2: shared chronological cohort, descriptive ranking only. No writes or orders. */
 (function(root){'use strict';
-const VERSION='0.2.18', STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
+const VERSION='0.2.19', STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1';
 const dep=(n,f)=>root[n]||(typeof module!=='undefined'?require(f):null);
 const sh=dep('CandleShadowStrategy','./shadow-strategy.js'),sm=dep('CandleStrategyManager','./signal-strategy-manager.js'),fb=dep('CandleSignalFeedback','./signal-feedback.js'),lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js'),sq=dep('CandleStrategyQualification','./strategy-qualification.js');
 const RULES=Object.freeze({resolved:90,minCalls:45,perBlock:15,blocks:3});

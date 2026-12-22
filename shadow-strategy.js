@@ -1,6 +1,6 @@
 /* SS-01–08: prospective shadow predictions. No orders, no changes to active strategy. */
 (function(root){'use strict';
-const STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1', LIMIT=2000, VERSION='0.2.18';
+const STORE='candle.signal.shadow.v1', STRATEGIES='candle.signal.strategy.v1', LIMIT=2000, VERSION='0.2.19';
 const dep=(name,file)=>root[name]||(typeof module!=='undefined'?require(file):null);
 const tracker=dep('CandleSignalTracker','./signal-tracker.js'), feedback=dep('CandleSignalFeedback','./signal-feedback.js'), lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js'), manager=dep('CandleStrategyManager','./signal-strategy-manager.js');
 const dirs=['up','down','hold'], names=lab.weights([]).map(w=>w.name);
@@ -12,7 +12,7 @@ function capture(rows,s,result,strategies,now=Date.now()){
  const base=tracker.capture(s,result,now);if(!base)return {rows,added:0,duplicates:0,full:0,status:'invalid'};
  const candidates=eligible(s,strategies,now),seen=new Set(rows.map(r=>r.shadowId));let added=0,duplicates=0,full=0;const next=rows.slice();
  for(const strategy of candidates){const shadowId=key(strategy.id,base);if(seen.has(shadowId)){duplicates++;continue;}if(next.length>=LIMIT){full++;continue;}
-  const weights=strategy.weights.map(x=>x.weight),candidate=lab.predict(base,weights);const row={...base,evidence:base.evidence.filter(e=>names.includes(e.name)).map(e=>({name:e.name,dir:e.dir})),strategyId:strategy.id,strategyName:strategy.name,savedAt:strategy.savedAt,method:strategy.method,weights,candidate,shadowId};next.push(row);seen.add(shadowId);added++;
+  const weights=strategy.weights.map(x=>x.weight),candidate=lab.predict(base,weights);const m=result.regime,regime=m?.method==='RI-v1'&&m.closedAt===base.closedAt&&['up','down','flat'].includes(m.trend)&&['high','normal','low','unknown'].includes(m.volatility)&&base.evidence.filter(e=>e.name==='EMA 9/21').length===1&&base.evidence.some(e=>e.name==='EMA 9/21'&&e.dir===m.trend)?{method:m.method,closedAt:m.closedAt,trend:m.trend,volatility:m.volatility}:null;const row={...base,evidence:base.evidence.filter(e=>names.includes(e.name)).map(e=>({name:e.name,dir:e.dir})),strategyId:strategy.id,strategyName:strategy.name,savedAt:strategy.savedAt,method:strategy.method,weights,candidate,shadowId,regime};next.push(row);seen.add(shadowId);added++;
  }
  return {rows:added?next:rows,added,duplicates,full,status:candidates.length?'checked':'no-strategy'};
 }

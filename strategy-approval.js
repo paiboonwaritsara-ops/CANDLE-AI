@@ -1,6 +1,6 @@
 /* SA-v2: explicit local approval of reviewed AW strategy; baseline archive remains separate. */
 (function(root){'use strict';
-const VERSION='0.2.18',STORE='candle.signal.approval.v1',CC='candle.signal.champion.v1',SH='candle.signal.shadow.v1',LIMIT=100;
+const VERSION='0.2.19',STORE='candle.signal.approval.v1',CC='candle.signal.champion.v1',SH='candle.signal.shadow.v1',LIMIT=100;
 const dep=(n,f)=>root[n]||(typeof module!=='undefined'?require(f):null),cc=dep('CandleChampionChallenger','./champion-challenger.js'),sm=dep('CandleStrategyManager','./signal-strategy-manager.js'),sh=dep('CandleShadowStrategy','./shadow-strategy.js'),lab=dep('CandleAdaptiveSignalLab','./adaptive-signal-lab.js'),tracker=dep('CandleSignalTracker','./signal-tracker.js');
 const copy=x=>JSON.parse(JSON.stringify(x)),finite=Number.isFinite;
 function validKey(k){try{const a=JSON.parse(k);return Array.isArray(a)&&a.length===6&&a.slice(0,3).every(x=>typeof x==='string'&&x.length)&&Number.isInteger(a[3])&&a[3]>0&&Number.isInteger(a[4])&&a[4]>=1&&a[4]<=100&&finite(a[5])&&a[5]>=0&&a[5]<=100&&JSON.stringify(a)===k;}catch{return false;}}

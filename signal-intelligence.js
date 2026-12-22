@@ -6,8 +6,8 @@ const direction=(v,t)=>v>t?'up':v< -t?'down':'flat';
 function winner(p){if(!p||!keys.every(k=>finite(p[k])&&p[k]>=0&&p[k]<=100)||Math.abs(keys.reduce((s,k)=>s+p[k],0)-100)>1)return 'unknown';const a=keys.slice().sort((x,y)=>p[y]-p[x]);return p[a[0]]-p[a[1]]>=10?a[0]:'flat';}
 function mlGate(m){return !!m&&finite(m.paired)&&m.paired>=30&&[m.pairedML,m.pairedOld,m.pairedMLBrier,m.pairedOldBrier].every(finite)&&m.pairedML>m.pairedOld&&m.pairedMLBrier<m.pairedOldBrier&&winner(m.pct)!=='unknown';}
 function analyze(s,n,deps,now=Date.now()){
- const evidence=[],warnings=[];const add=(name,dir,detail,vote=false)=>evidence.push({name,dir,detail,vote});
- const out=(state,reason)=>({state,reason,evidence,warnings,pair:s?.pair||null,frame:s?.frame||null,provider:s?.provider||null,closedAt:s?.closedAt||null,horizon:s?.horizon??null,threshold:s?.threshold??null});
+ const evidence=[],warnings=[];let regime=null;const add=(name,dir,detail,vote=false)=>evidence.push({name,dir,detail,vote});
+ const out=(state,reason)=>({state,reason,evidence,warnings,regime,pair:s?.pair||null,frame:s?.frame||null,provider:s?.provider||null,closedAt:s?.closedAt||null,horizon:s?.horizon??null,threshold:s?.threshold??null});
  if(!s||s.mode!=='market')return out('hold','เลือกข้อมูลตลาดอ้างอิงจริงก่อน ไม่สรุปจาก Demo หรือ CSV');
  if(s.blocked||s.state!=='ok'||!finite(s.closedAt)||!finite(s.interval)||s.interval<=0||s.closedAt>now||now-s.closedAt>2*s.interval)return out('hold','ข้อมูลตลาดยังไม่พร้อม เก่า หรือไม่ตรงกับตลาดที่เลือก');
  let r=Array.isArray(s.candles)?s.candles.slice(-300):[];if(r.length<60)return out('hold','ต้องมีแท่งปิดอย่างน้อย 60 แท่ง');
@@ -21,6 +21,7 @@ function analyze(s,n,deps,now=Date.now()){
  add('รูปแบบแท่งล่าสุด',ds.length>1?'mixed':ds[0]||'flat',pats.map(x=>deps.P.catalog[x.id]?.name).filter(Boolean).join(', ')||'ไม่พบรูปแบบตามกฎ',true);
  const zones=deps.SR.nearby(deps.SR.levels(r),c),sup=zones.find(x=>x.role==='support'),res=zones.find(x=>x.role==='resistance');
  add('แนวรับ / แนวต้าน','flat',`แนวรับ ${fmt(sup?.price)} • แนวต้าน ${fmt(res?.price)} (pivot ยืนยันแล้ว)`);
+ regime={method:'RI-v1',closedAt:s.closedAt,trend,volatility:['high','normal','low'].includes(atr.level)?atr.level:'unknown'};
  add('สภาวะตลาด',trend,`แนวโน้มจาก EMA • ATR ${fmt(atr.pct)}% • ความผันผวน ${atr.level||'unknown'}`);
  if(atr.level==='high')warnings.push('ความผันผวนสูงตามอันดับ ATR ย้อนหลัง');
  if(f.rsi>=70||f.rsi<=30)warnings.push('RSI อยู่ในเขตสุดโต่ง ไม่ได้ยืนยันการกลับตัว');
@@ -46,5 +47,5 @@ function show(r){$('siResult').textContent=({up:'หลักฐานเอน�
 btn.onclick=()=>{try{const s=snap();result=analyze(s,root.CandleDailySummary?.snapshot?.(),deps());signature=key(s);show(result);document.dispatchEvent(new CustomEvent('candle:signal-evaluated',{detail:{snapshot:s,result,at:Date.now()}}));}catch(e){result=null;signature=null;show({state:'hold',reason:'ประเมินไม่ได้: '+e.message,evidence:[],warnings:[]});}};
 function invalidate(){if(result){try{if(key(snap())===signature)return;}catch{}result=null;signature=null;show({state:'hold',reason:'ชุดข้อมูลหรือผล ML เปลี่ยนแล้ว • กดประเมินใหม่',evidence:[],warnings:[]});}}
 setInterval(()=>{if(!document.hidden)invalidate();},3000);document.addEventListener('visibilitychange',invalidate);
-$('siExport').onclick=()=>{invalidate();if(!result||!result.evidence.length)return;const u=URL.createObjectURL(new Blob([JSON.stringify({version:'0.2.18',...result},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='CANDLE-signal-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
+$('siExport').onclick=()=>{invalidate();if(!result||!result.evidence.length)return;const u=URL.createObjectURL(new Blob([JSON.stringify({version:'0.2.19',...result},null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='CANDLE-signal-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);};
 })(typeof globalThis!=='undefined'?globalThis:this);
