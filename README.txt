@@ -1,6 +1,6 @@
-CANDLE AI v0.2.31 BETA | UI-02 Sidebar Navigation
-Base: v0.2.30a. Upload all 5 files to existing repository root, preserving every other file. No Cloudflare changes.
-UI: workspace navigation displays as a left vertical sidebar at viewport widths >=900 CSS pixels, with accessible text and decorative SVG icons. Smaller screens retain horizontal scrollable navigation. Collapse hides sidebar and restores width. Legacy mode retains original navigation and restores width. No market, ML, strategy, storage, or trading changes. For intermediate desktop widths the market/all layout uses fewer columns to avoid squeezing chart content. Existing focus-page behavior retained. Sidebar position follows header geometry on scroll and resize.
-Verification: original 1034 ID occurrences and 73 script tags/order retained (version query updates only). Node syntax 2/2. Chromium isolated navigation tests 90/90 on actual HTML with inline CSS, workspace CSS/JS and simulated sticky header at 1440x900, 1024x768, 768x1024 and 390x844. Other external styles and scripts not loaded; real full-app, iPad, PC, market/ML integration and theme tests remain acceptance tasks.
-Commit: feat: v0.2.31 Add Responsive Sidebar Navigation
-Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.31
+CANDLE AI v0.2.31a BETA | UI-02a Chart & Analysis Sidebar
+Base: v0.2.31. Upload the 5 included files to the existing repository root. Preserve all other files and local browser data. No Cloudflare changes.
+Adds a dedicated กราฟ & วิเคราะห์ workspace reusing the original liveAnalysisNav / chartSection route. It shows the original market source, chart, patterns, historical forecast, signals, levels, indicators, integrated analysis and risk panels. Existing market workspace remains. Both navigation styles use a left rail on screens >=900 CSS px; narrower screens retain horizontal menus. On intermediate widths the source/chart are side by side, with analysis below, to avoid crowding. On >=1450 CSS px the analysis column is alongside the chart. No formula, market, ML, account or storage changes.
+Verification: HTML ID order 1034/1034, script order 73/73, Node syntax 2/2, isolated Chromium navigation checks 142/142 (1600,1180,1024,768,390 CSS px). Tests load original HTML with inline CSS and workspace CSS/JS plus simulated sticky header; external app scripts and styles are not loaded. Real iPad and full integration remain acceptance tasks.
+Commit: fix: v0.2.31a Add Chart Analysis to Left Navigation
+Test: https://paiboonwaritsara-ops.github.io/CANDLE-AI/?v=0.2.31a

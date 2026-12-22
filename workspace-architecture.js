@@ -4,6 +4,7 @@ function init(){
 const groups={
  home:{label:'หน้าแรก',ids:'unifiedDashboard'},
  market:{label:'วิเคราะห์ตลาด',ids:'goldDashboard stockLab tvLiveSection visionSection captureSection data chartSection patternSection forecast signalSection srSection integratedSection riskSection technicalIndicators'},
+ chart:{label:'กราฟ & วิเคราะห์',ids:'data chartSection patternSection forecast signalSection srSection technicalIndicators systemStatus integratedSection riskSection'},
  trade:{label:'ซ้อมซื้อขาย',ids:'unifiedDashboard paperSection'},
  ml:{label:'ห้องทดลอง ML',ids:'mlSection backtest probSection calSection adaptiveSection autoLearnSection experienceSection experienceTrainSection learningEvalSection mlAlertsSection safeSelectionSection modelSection'},
  strategy:{label:'การแข่งขันสูตร',ids:'sfSection awSection smSection shSection rgSection rcSection rdSection raSection sqSection rqSection rccSection rpdSection srmSection slmSection sRankSection ccSection saSection'},
@@ -17,12 +18,13 @@ const layout=main.querySelector(':scope > .layout'), columns=layout?Array.from(l
 const parts=[...main.querySelectorAll(':scope > section'),...main.querySelectorAll(':scope > .layout > * > section'),...main.querySelectorAll(':scope > .layout > .center > .bottom-grid > section')];
 const keys=new Map();
 for(const part of parts){let id=part.id;const eyebrow=part.querySelector(':scope > .eyebrow');if(!id&&eyebrow&&eyebrow.textContent.trim()==='TECHNICAL INDICATORS')id='technicalIndicators';
-if(id){const matching=Object.entries(groups).filter(([,g])=>g.ids.split(' ').includes(id)).map(([k])=>k);keys.set(part,matching.length?matching:['all']);}else if(part.classList.contains('quicklinks'))keys.set(part,['market']);else keys.set(part,['market']);}
+if(!id&&eyebrow&&eyebrow.textContent.trim()==='SYSTEM STATUS')id='systemStatus';
+if(id){const matching=Object.entries(groups).filter(([,g])=>g.ids.split(' ').includes(id)).map(([k])=>k);keys.set(part,matching.length?matching:['all']);}else if(part.classList.contains('quicklinks'))keys.set(part,['market','chart']);else keys.set(part,['market']);}
 const header=nav.closest('header'), controls=document.getElementById('uiWorkspaceControls'), modeButton=document.getElementById('uiWorkspaceMode'), collapseButton=document.getElementById('uiWorkspaceCollapse');
 const buttons=Array.from(nav.querySelectorAll('button[data-workspace]'));const status=document.getElementById('uiWorkspaceStatus');
 let active='all';let resizeId=0;
 function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
-function groupFor(target){if(!target)return null;for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;return ks[0];}}return null;}
+function groupFor(target){if(!target)return null;if(target.id==='chartSection')return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;return ks[0];}}return null;}
 function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.dataset.uiWorkspace=key;
  for(const [part,ks] of keys)part.classList.toggle('uiw-off',key!=='all'&&!ks.includes(key));
  for(const col of columns){const visible=parts.some(p=>col.contains(p)&&!p.classList.contains('uiw-off'));col.classList.toggle('uiw-off',!visible);}
@@ -34,7 +36,7 @@ function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.datase
  cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
 }
 function fromHash(){const t=targetFor(location.hash);if(!t)return;const k=groupFor(t);if(k&&k!==active)select(k);}
-nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);window.scrollTo(0,0);});
+nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);if(b.dataset.workspace==='chart'){const a=document.getElementById('liveAnalysisNav');if(a)a.click();else window.scrollTo(0,0);}else window.scrollTo(0,0);});
 // Existing links retain their own handlers and default anchor behavior.
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const t=targetFor(a.getAttribute('href'));const k=groupFor(t);if(k&&k!==active)select(k);},true);
 window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));});
@@ -53,14 +55,14 @@ if(header&&controls&&modeButton&&collapseButton){
   main.style.setProperty('--uiw-sidebar-top',Math.max(8,h.bottom+10)+'px');
  }
  function queueGeometry(){if(!geometryFrame)geometryFrame=requestAnimationFrame(geometry);}
- function syncSidebar(){main.dataset.uiwSidebar=String(wide.matches&&mode==='workspace'&&!collapsed);queueGeometry();}
+ function syncSidebar(){main.dataset.uiwSidebar=String(wide.matches&&!collapsed);queueGeometry();}
  function layoutChanged(){syncSidebar();cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
  window.addEventListener('scroll',queueGeometry,{passive:true});
  window.addEventListener('resize',queueGeometry);
  if(wide.addEventListener)wide.addEventListener('change',layoutChanged);else wide.addListener(layoutChanged);
  if(typeof ResizeObserver==='function')new ResizeObserver(queueGeometry).observe(header);
 
- function paint(){header.dataset.uiwMenu=mode;header.dataset.uiwCollapsed=String(collapsed);modeButton.textContent=mode==='workspace'?'เมนูเดิม':'เมนูใหม่';modeButton.setAttribute('aria-pressed',String(mode==='legacy'));collapseButton.textContent=collapsed?'▾ ขยายเมนู':'▴ ย่อเมนู';collapseButton.setAttribute('aria-expanded',String(!collapsed));layoutChanged();}
+ function paint(){const legacy=document.getElementById('fpMainNav');if(legacy)legacy.hidden=mode!=='legacy'||collapsed;header.dataset.uiwMenu=mode;header.dataset.uiwCollapsed=String(collapsed);modeButton.textContent=mode==='workspace'?'เมนูเดิม':'เมนูใหม่';modeButton.setAttribute('aria-pressed',String(mode==='legacy'));collapseButton.textContent=collapsed?'▾ ขยายเมนู':'▴ ย่อเมนู';collapseButton.setAttribute('aria-expanded',String(!collapsed));layoutChanged();}
  modeButton.addEventListener('click',()=>{mode=mode==='workspace'?'legacy':'workspace';collapsed=false;paint();});
  collapseButton.addEventListener('click',()=>{collapsed=!collapsed;paint();});
  controls.hidden=false;paint();

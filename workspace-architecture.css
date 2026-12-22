@@ -6,9 +6,9 @@ main[data-ui-workspace] .uiw-off{display:none!important}
 .uiw-tabs button{white-space:nowrap;min-height:44px;padding:7px 12px;font-size:13px;flex:0 0 auto;box-shadow:none}
 .uiw-tabs button[aria-pressed=true]{background:#12518a;color:#fff;border-color:#77bbff;font-weight:700}
 .uiw-status{display:block;color:var(--muted);font-size:11px;margin:0 2px}
-main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout{display:block;grid-template-columns:none}
-main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout > *:not(.uiw-off){display:block;width:100%}
-main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout .bottom-grid:not(.uiw-off){display:block}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]):not([data-ui-workspace=chart]) > .layout{display:block;grid-template-columns:none}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]):not([data-ui-workspace=chart]) > .layout > *:not(.uiw-off){display:block;width:100%}
+main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]):not([data-ui-workspace=chart]) > .layout .bottom-grid:not(.uiw-off){display:block}
 @media(max-width:679px){.uiw-tabs button{font-size:12px;padding:6px 10px}.uiw-status{font-size:10px}}
 
 /* UI-01a: exactly one navigation surface at a time. Original nav is retained. */
@@ -50,4 +50,24 @@ main > header[data-uiw-menu] .uiw-status{margin-top:2px}
 @media(min-width:1300px) and (max-width:1499px){
  body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=market] > .layout,body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=all] > .layout{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
  body:not(.tw-focus-page) main[data-uiw-sidebar=true] > .layout > .sidebar{grid-column:1/-1!important}
+}
+
+/* UI-02a: direct chart workspace and one left rail in either menu mode. */
+@media(min-width:900px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > header[data-uiw-menu=legacy]{margin-left:calc(0px - var(--uiw-rail) - var(--uiw-gap))!important;width:auto!important;max-width:none!important;overflow:visible!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] > header[data-uiw-menu=legacy][data-uiw-collapsed=false] > #fpMainNav{position:fixed!important;left:var(--uiw-sidebar-left,12px)!important;top:var(--uiw-sidebar-top,90px)!important;bottom:auto!important;width:var(--uiw-rail)!important;max-width:var(--uiw-rail)!important;max-height:calc(100vh - var(--uiw-sidebar-top,90px) - 12px);max-height:calc(100dvh - var(--uiw-sidebar-top,90px) - 12px);overflow:auto;overscroll-behavior:contain;display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;align-items:stretch!important;gap:6px;padding:9px!important;border:1px solid var(--line);border-radius:13px;background:var(--card);z-index:30}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav>a,body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav .ws-group,body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav .ws-group>summary{width:100%!important;min-width:0;max-width:100%;flex:none;justify-content:flex-start;text-align:left;white-space:normal}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav .ws-menu{position:static!important;display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-height:none;box-shadow:none;padding:4px;border:0;overflow:visible;gap:4px}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav details:not([open])>.ws-menu{display:none!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true] #fpMainNav .ws-menu a{white-space:normal;overflow-wrap:anywhere;min-width:0;font-size:12px;padding:7px}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=false]{padding-left:12px!important;padding-right:12px!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=false]>header[data-uiw-menu]{margin-left:0!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus){display:grid;grid-template-columns:minmax(145px,.48fr) minmax(0,1.6fr)!important;align-items:start}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus)>.sidebar{grid-column:1!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus)>.center{grid-column:2!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus)>.right{grid-column:1/-1!important}
+}
+@media(min-width:1450px){
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus){grid-template-columns:minmax(150px,.48fr) minmax(0,1.6fr) minmax(220px,.85fr)!important}
+ body:not(.tw-focus-page) main[data-uiw-sidebar=true][data-ui-workspace=chart]>.layout:not(.ws-chart-focus)>.right{grid-column:3!important}
 }
