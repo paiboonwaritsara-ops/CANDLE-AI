@@ -29,7 +29,7 @@ function evaluate(rows,s,now=Date.now()){
 }
 const api={evaluate,RULES};root.CandleRDQualification=api;if(typeof module!=='undefined')module.exports=api;if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);if(!$('rqSection'))return;
-const labels={review:'เข้าเกณฑ์เบื้องต้น • พร้อมพิจารณาเข้าแข่งขัน RD ในรุ่นถัดไป',integrity:'ข้อมูลไม่สอดคล้อง • ห้ามสรุป',insufficient:'ข้อมูลยังไม่เพียงพอ','not-qualified':'ยังไม่เข้าเกณฑ์เบื้องต้น'};
+const labels={review:'เข้าเกณฑ์เบื้องต้น • พร้อมพิจารณาเริ่มแข่งขัน RD',integrity:'ข้อมูลไม่สอดคล้อง • ห้ามสรุป',insufficient:'ข้อมูลยังไม่เพียงพอ','not-qualified':'ยังไม่เข้าเกณฑ์เบื้องต้น'};
 const bucket={up:'ขาขึ้น',down:'ขาลง',flat:'ออกข้าง',high:'ผันผวนสูง',normal:'ผันผวนปกติ',low:'ผันผวนต่ำ'};
 const fmt=x=>x==null?'—':typeof x==='number'?x.toFixed(1):String(x),date=x=>x==null?'—':new Date(x).toLocaleString('th-TH');let current=null;
 function table(id,data){const b=$(id);b.replaceChildren();for(const row of data){const tr=document.createElement('tr');for(const v of row){const td=document.createElement('td');td.textContent=v;tr.append(td);}b.append(tr);}}
