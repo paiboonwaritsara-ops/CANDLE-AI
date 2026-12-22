@@ -23,6 +23,16 @@ if(id){const matching=Object.entries(groups).filter(([,g])=>g.ids.split(' ').inc
 const header=nav.closest('header'), controls=document.getElementById('uiWorkspaceControls'), modeButton=document.getElementById('uiWorkspaceMode'), collapseButton=document.getElementById('uiWorkspaceCollapse');
 const buttons=Array.from(nav.querySelectorAll('button[data-workspace]'));const status=document.getElementById('uiWorkspaceStatus');
 let active='all';let resizeId=0;
+// UI-03: collapse only presentation of the chart source panel. Never change its controls or values.
+const source=document.getElementById('data'),sourceToggle=document.getElementById('uiwSourceToggle'),sourceJump=document.getElementById('uiwSourceJump');
+let sourceOpen=false;
+function chartResize(){cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));}
+function setSource(open){sourceOpen=Boolean(open);main.dataset.uiwSourceOpen=String(sourceOpen);if(sourceToggle){sourceToggle.setAttribute('aria-expanded',String(sourceOpen));sourceToggle.textContent=sourceOpen?'▾ ย่อแหล่งข้อมูลและการตั้งค่ากราฟ':'▸ เปิดแหล่งข้อมูลและการตั้งค่ากราฟ';}if(sourceJump)sourceJump.setAttribute('aria-expanded',String(sourceOpen));chartResize();}
+if(sourceToggle)sourceToggle.addEventListener('click',()=>setSource(!sourceOpen));
+if(sourceJump)sourceJump.addEventListener('click',()=>{setSource(true);if(sourceToggle){sourceToggle.focus({preventScroll:true});sourceToggle.scrollIntoView({block:'center'});}});
+setSource(false);
+function revealSource(target){if(source&&target&&(source===target||source.contains(target)))setSource(true);}
+
 function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
 function groupFor(target){if(!target)return null;if(target.id==='chartSection')return 'chart';for(const [part,ks] of keys){if(part===target||part.contains(target)){if(active==='all'||ks.includes(active))return active;return ks[0];}}return null;}
 function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.dataset.uiWorkspace=key;
@@ -35,10 +45,10 @@ function select(key){if(!Object.hasOwn(groups,key))return;active=key;main.datase
  // Canvas may have resized to zero while off-screen; request existing resize handlers when shown.
  cancelAnimationFrame(resizeId);resizeId=requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
 }
-function fromHash(){const t=targetFor(location.hash);if(!t)return;const k=groupFor(t);if(k&&k!==active)select(k);}
+function fromHash(){const t=targetFor(location.hash);if(!t)return;const k=groupFor(t);if(k&&k!==active)select(k);revealSource(t);}
 nav.addEventListener('click',e=>{const b=e.target.closest('button[data-workspace]');if(!b)return;select(b.dataset.workspace);if(location.hash)history.replaceState(history.state,'',location.pathname+location.search);if(b.dataset.workspace==='chart'){const a=document.getElementById('liveAnalysisNav');if(a)a.click();else window.scrollTo(0,0);}else window.scrollTo(0,0);});
 // Existing links retain their own handlers and default anchor behavior.
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const t=targetFor(a.getAttribute('href'));const k=groupFor(t);if(k&&k!==active)select(k);},true);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;const t=targetFor(a.getAttribute('href'));const k=groupFor(t);if(k&&k!==active)select(k);revealSource(t);},true);
 window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.hash);if(t)requestAnimationFrame(()=>t.scrollIntoView({block:'start'}));});
 // Existing deep links should work on a fresh load, even into a different group.
 const initial=targetFor(location.hash);select('home');if(initial){fromHash();requestAnimationFrame(()=>initial.scrollIntoView({block:'start'}));}
