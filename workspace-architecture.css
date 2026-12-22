@@ -10,3 +10,21 @@ main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=mark
 main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout > *:not(.uiw-off){display:block;width:100%}
 main[data-ui-workspace]:not([data-ui-workspace=all]):not([data-ui-workspace=market]) > .layout .bottom-grid:not(.uiw-off){display:block}
 @media(max-width:679px){.uiw-tabs button{font-size:12px;padding:6px 10px}.uiw-status{font-size:10px}}
+
+/* UI-01a: exactly one navigation surface at a time. Original nav is retained. */
+.uiw-controls[hidden]{display:none!important}
+main > header[data-uiw-menu]{display:flex!important;flex-flow:row wrap!important;align-items:center!important;justify-content:flex-start!important;gap:6px 10px!important;padding:10px 12px!important;min-height:0!important}
+main > header[data-uiw-menu] > .brand{order:0!important;flex:1 1 260px!important;width:auto!important;min-width:0!important;margin:0!important}
+main > header[data-uiw-menu] > .brand > div:last-child{min-width:0}
+main > header[data-uiw-menu] > #themeToggle{order:1!important;flex:0 0 auto!important;width:auto!important;margin:0!important;min-height:40px;padding:6px 10px;font-size:13px;white-space:nowrap}
+main > header[data-uiw-menu] > .uiw-controls{order:2!important;display:flex!important;gap:6px;flex:0 0 auto;align-items:center}
+main > header[data-uiw-menu] > .uiw-controls button{min-height:40px;padding:6px 10px;font-size:13px;white-space:nowrap}
+main > header[data-uiw-menu] > .version{order:3!important;flex:0 0 auto!important;width:auto!important;margin:0!important}
+main > header[data-uiw-menu] > #fpMenuToggle{display:none!important}
+main > header[data-uiw-menu] > #uiWorkspaceNav,main > header[data-uiw-menu] > #fpMainNav{order:4!important;flex:1 0 100%!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+main > header[data-uiw-menu=workspace] > #fpMainNav,main > header[data-uiw-menu=legacy] > #uiWorkspaceNav,main > header[data-uiw-collapsed=true] > #uiWorkspaceNav,main > header[data-uiw-collapsed=true] > #fpMainNav{display:none!important}
+main > header[data-uiw-menu=legacy][data-uiw-collapsed=false] > #fpMainNav{display:flex!important;flex-wrap:wrap!important}
+main > header[data-uiw-menu=workspace][data-uiw-collapsed=false] > #uiWorkspaceNav{display:block!important;padding-top:5px}
+main > header[data-uiw-menu] .uiw-tabs{padding-bottom:2px;max-width:100%}
+main > header[data-uiw-menu] .uiw-status{margin-top:2px}
+@media(max-width:600px){main > header[data-uiw-menu]{padding:8px!important;gap:5px!important}main > header[data-uiw-menu] > .brand{flex:1 0 100%!important}main > header[data-uiw-menu] > .brand h1{font-size:20px}main > header[data-uiw-menu] > .version{font-size:10px;padding:4px 6px}main > header[data-uiw-menu] > .uiw-controls button,main > header[data-uiw-menu] > #themeToggle{font-size:12px;padding:6px 8px}}

@@ -18,6 +18,7 @@ const parts=[...main.querySelectorAll(':scope > section'),...main.querySelectorA
 const keys=new Map();
 for(const part of parts){let id=part.id;const eyebrow=part.querySelector(':scope > .eyebrow');if(!id&&eyebrow&&eyebrow.textContent.trim()==='TECHNICAL INDICATORS')id='technicalIndicators';
 if(id){const matching=Object.entries(groups).filter(([,g])=>g.ids.split(' ').includes(id)).map(([k])=>k);keys.set(part,matching.length?matching:['all']);}else if(part.classList.contains('quicklinks'))keys.set(part,['market']);else keys.set(part,['market']);}
+const header=nav.closest('header'), controls=document.getElementById('uiWorkspaceControls'), modeButton=document.getElementById('uiWorkspaceMode'), collapseButton=document.getElementById('uiWorkspaceCollapse');
 const buttons=Array.from(nav.querySelectorAll('button[data-workspace]'));const status=document.getElementById('uiWorkspaceStatus');
 let active='all';let resizeId=0;
 function targetFor(hash){if(!hash||hash==='#')return null;try{return document.getElementById(decodeURIComponent(hash.slice(1)));}catch{return null;}}
@@ -40,6 +41,14 @@ window.addEventListener('hashchange',()=>{fromHash();const t=targetFor(location.
 // Existing deep links should work on a fresh load, even into a different group.
 const initial=targetFor(location.hash);select('home');if(initial){fromHash();requestAnimationFrame(()=>initial.scrollIntoView({block:'start'}));}
 nav.hidden=false;
+if(header&&controls&&modeButton&&collapseButton){
+ let mode='workspace',collapsed=false;
+ function paint(){header.dataset.uiwMenu=mode;header.dataset.uiwCollapsed=String(collapsed);modeButton.textContent=mode==='workspace'?'เมนูเดิม':'เมนูใหม่';modeButton.setAttribute('aria-pressed',String(mode==='legacy'));collapseButton.textContent=collapsed?'▾ ขยายเมนู':'▴ ย่อเมนู';collapseButton.setAttribute('aria-expanded',String(!collapsed));}
+ modeButton.addEventListener('click',()=>{mode=mode==='workspace'?'legacy':'workspace';collapsed=false;paint();});
+ collapseButton.addEventListener('click',()=>{collapsed=!collapsed;paint();});
+ controls.hidden=false;paint();
+}
+
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
