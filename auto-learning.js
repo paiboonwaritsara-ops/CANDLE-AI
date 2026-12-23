@@ -30,9 +30,12 @@ function selection(){return {...root.CandleMarket.config($('marketPair').value,N
 function choice(){try{let c=active?cfg:selection();txt('alChoice',`${c.label} • ${c.frame} • ${c.provider} • หลัง ${c.horizon} แท่ง / ±${c.threshold}%`);}catch(e){txt('alChoice',e.message);}}
 function tell(s){txt('alStatus',s);}
 function counters(){txt('alSaved',saved);txt('alJournal',journal);txt('alSkipped',skipped);}
-function stop(reason='หยุดโดยผู้ใช้'){if(active&&startedAt!==null)elapsed=Math.max(0,Date.now()-startedAt);active=false;startedAt=null;cfg=null;$('alStart').disabled=false;$('alStop').disabled=true;if($('liveAuto').checked){$('liveAuto').checked=false;$('liveAuto').dispatchEvent(new Event('change'));}tell(reason);choice();}
-function start(){if(active)return;try{cfg=selection();if(!J||!X)throw Error('คลังข้อมูลไม่พร้อม');const a=root.CandleJournalSnapshot();if(![J.state(a),X.state(a)].every(s=>s.ok&&!s.full))throw Error('คลังเต็มหรือไม่พร้อม กรุณาตรวจคลังก่อน');active=true;startedAt=Date.now();elapsed=0;attempts=new Set();done=new Set();saved=journal=skipped=0;counters();txt('alLast','ยังไม่ได้บันทึกในรอบนี้');$('alStart').disabled=true;$('alStop').disabled=false;choice();tell('เริ่มแล้ว • รอแท่งปิดจากตลาด');if(!$('liveAuto').checked){$('liveAuto').checked=true;$('liveAuto').dispatchEvent(new Event('change'));}tick();}catch(e){stop('เริ่มไม่ได้: '+e.message);}}
-function tick(){if(!active)return;if(document.hidden){tell('พักเมื่อหน้าเว็บไม่แสดง • ไม่ทำงานเบื้องหลัง');return;}if(!$('liveAuto').checked){stop('หยุดแล้ว • การรีเฟรชตลาดถูกปิดหรือเปลี่ยนแหล่งข้อมูล');return;}
+let lastEvent=null,lastStop=null,sequence=0;
+function diagnostic(type,source,reason=''){const e={seq:++sequence,at:Date.now(),type,source,reason:String(reason).slice(0,240)};lastEvent=e;if(type==='stop')lastStop=e;try{root.dispatchEvent(new CustomEvent('candle:auto-diagnostic',{detail:{...e}}));}catch{} }
+root.CandleAutoLearningStatus=()=>({active,lastEvent:lastEvent?{...lastEvent}:null,lastStop:lastStop?{...lastStop}:null});
+function stop(reason='หยุดโดยผู้ใช้',source='safety'){const wasActive=active;if(active&&startedAt!==null)elapsed=Math.max(0,Date.now()-startedAt);active=false;startedAt=null;cfg=null;$('alStart').disabled=false;$('alStop').disabled=true;if($('liveAuto').checked){$('liveAuto').checked=false;$('liveAuto').dispatchEvent(new Event('change'));}tell(reason);choice();if(wasActive||source==='start-failed')diagnostic('stop',source,reason);}
+function start(){if(active)return;try{cfg=selection();if(!J||!X)throw Error('คลังข้อมูลไม่พร้อม');const a=root.CandleJournalSnapshot();if(![J.state(a),X.state(a)].every(s=>s.ok&&!s.full))throw Error('คลังเต็มหรือไม่พร้อม กรุณาตรวจคลังก่อน');active=true;startedAt=Date.now();elapsed=0;attempts=new Set();done=new Set();saved=journal=skipped=0;counters();txt('alLast','ยังไม่ได้บันทึกในรอบนี้');$('alStart').disabled=true;$('alStop').disabled=false;choice();tell('เริ่มแล้ว • รอแท่งปิดจากตลาด');diagnostic('start','alStart');if(!$('liveAuto').checked){$('liveAuto').checked=true;$('liveAuto').dispatchEvent(new Event('change'));}tick();}catch(e){stop('เริ่มไม่ได้: '+e.message,'start-failed');}}
+function tick(){if(!active)return;if(document.hidden){tell('พักเมื่อหน้าเว็บไม่แสดง • ไม่ทำงานเบื้องหลัง');return;}if(!$('liveAuto').checked){stop('หยุดแล้ว • การรีเฟรชตลาดถูกปิดหรือเปลี่ยนแหล่งข้อมูล','refresh-disabled');return;}
  try{const a=root.CandleJournalSnapshot(),g=gate(a,cfg);if(g){const diag=root.CandleMarketRecoveryStatus?.();tell(g+(diag?.match&&diag.state==='ok'&&a.blocked?' • '+diag.reason:''));return;}const k=key(a);if(done.has(k)){tell('กำลังเฝ้าตลาด • รอแท่งปิดใหม่');return;}if($('mlTrain').disabled){tell('กำลังฝึก ML บนอุปกรณ์');return;}
  const d=decision(a,cfg,[J.state(a),X.state(a)],attempts.has(k));
  if(d.action==='stop'){stop(d.reason);return;}if(d.action==='wait'){tell(d.reason);return;}if(d.action==='skip'){done.add(k);skipped++;counters();txt('alLast',d.reason);tell('เฝ้าตลาด • '+d.reason);return;}
@@ -42,11 +45,14 @@ function tick(){if(!active)return;if(document.hidden){tell('พักเมื�
  const j=J.save();if(j.added)journal++;counters();if(!j.added){stop('หยุด: เก็บประสบการณ์แล้ว แต่เก็บสถิติไม่สำเร็จ • ไม่ย้อนลบข้อมูล');return;}
  done.add(k);txt('alLast','เก็บทั้งสองคลังแล้ว • แท่งปิด '+new Date(a.closedAt).toLocaleString('th-TH',{timeZone:'Asia/Bangkok'})+' (ไทย)');tell('บันทึกสำเร็จ • รอตรวจผลตลาดและแท่งถัดไป');
  }catch(e){stop('หยุดเพื่อความปลอดภัย: '+e.message);}}
-$('alStart').onclick=start;$('alStop').onclick=()=>stop();
-for(const id of ['marketPair','marketFrame','horizon','threshold','file'])$(id).addEventListener('change',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการตั้งค่าหรือข้อมูล • กดเริ่มใหม่');else choice();});
-for(const id of ['demo','liveStop','bridgeLive'])$(id).addEventListener('click',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการเชื่อมต่อ • กดเริ่มใหม่');},true);
-$('liveAuto').addEventListener('change',()=>{if(active&&!$('liveAuto').checked)stop('หยุดการรีเฟรชโดยผู้ใช้');});
-root.addEventListener('storage',e=>{if(active&&(e.key===null||['candle.ml.journal.v1','candle.ml.experience.v1'].includes(e.key)))stop('หยุด: คลังถูกแก้ไขจากอีกแท็บ • เปิดหน้าใหม่ก่อนเริ่ม');});
+$('alStart').onclick=start;$('alStop').onclick=()=>stop('หยุดโดยผู้ใช้','alStop');
+for(const id of ['marketPair','marketFrame','horizon','threshold','file'])$(id).addEventListener('change',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการตั้งค่าหรือข้อมูล • กดเริ่มใหม่',id);else choice();});
+// A bridge request for the SAME canonical selection must not stop collection.
+// Actual pair/frame changes already stop via the canonical change handlers above.
+for(const id of ['demo','liveStop'])$(id).addEventListener('click',()=>{if(active)stop('หยุดเมื่อเปลี่ยนการเชื่อมต่อ • กดเริ่มใหม่',id);},true);
+for(const id of ['bridgeLive','bridgeAnalysis','liveLoad'])$(id).addEventListener('click',()=>{if(active)diagnostic('refresh-request',id);},true);
+$('liveAuto').addEventListener('change',()=>{if(active&&!$('liveAuto').checked)stop('หยุดการรีเฟรชโดยผู้ใช้','liveAuto');});
+root.addEventListener('storage',e=>{if(active&&(e.key===null||['candle.ml.journal.v1','candle.ml.experience.v1'].includes(e.key)))stop('หยุด: คลังถูกแก้ไขจากอีกแท็บ • เปิดหน้าใหม่ก่อนเริ่ม','storage');});
 document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)tell('พักเมื่อหน้าเว็บไม่แสดง');});
 // The controls are mirrors of the canonical chart controls. Native change handlers
 // cancel outstanding requests and stop the collector; no extra market fetch here.
