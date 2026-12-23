@@ -17,7 +17,7 @@ function audit(rows,api,train,now=Date.now()){
 function summarize(rows){const matrix=Array.from({length:3},()=>[0,0,0,0]),bins=[{label:'ต่ำกว่า 50%',n:0,correct:0,sum:0},{label:'50–ต่ำกว่า 70%',n:0,correct:0,sum:0},{label:'70–100%',n:0,correct:0,sum:0}],errors=[];let correct=0,wrong=0,ties=0,brier=0,loss=0;
  for(const r of rows){const y=DIR.indexOf(r.actual),x=DIR.indexOf(r.pred),p=r.prob;matrix[y][x<0?3:x]++;brier+=p.reduce((s,v,i)=>s+(v-Number(i===y))**2,0);loss-=Math.log(Math.max(1e-12,p[y]));if(x<0){ties++;continue;}const c=p[x],b=bins[c<.5?0:c<.7?1:2];b.n++;b.sum+=c;if(x===y){correct++;b.correct++;}else{wrong++;errors.push({at:r.closedAt,pred:names[x],actual:names[y],confidence:c});}}
  const n=rows.length,decided=correct+wrong;errors.sort((a,b)=>b.confidence-a.confidence||b.at-a.at);return {n,correct,wrong,ties,matrix,bins,errors:errors.slice(0,12),highWrong:bins[2].n-bins[2].correct,accuracy:decided?100*correct/decided:null,brier:n?brier/n:null,loss:n?loss/n:null};}
-if(typeof module!=='undefined')module.exports={audit,summarize};if(typeof document==='undefined')return;
+root.CandlePredictionError={audit,summarize};if(typeof module!=='undefined')module.exports={audit,summarize};if(typeof document==='undefined')return;
 const $=id=>document.getElementById(id);if(!$('peAudit'))return;let report=null;const put=(id,v)=>$(id).textContent=String(v),pct=x=>x===null?'—':x.toFixed(1)+'%',fmt=x=>x===null?'—':x.toFixed(3);
 function append(id,values){const tr=document.createElement('tr');for(const v of values){const td=document.createElement('td');td.textContent=String(v);tr.append(td);}$(id).append(tr);}
 function clear(){for(const id of ['peMatrix','peBins','peErrors'])$(id).replaceChildren();for(const id of ['peMetrics','peHint'])put(id,'—');}
